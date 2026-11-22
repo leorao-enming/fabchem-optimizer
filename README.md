@@ -55,7 +55,8 @@ scripts/          # reproduce_cases, export_figures, build_report
 ## Commands
 
 ```bash
-make setup     # create venv, install project + dev deps (does NOT install IDAES binary extensions — see docs/adr/0001)
+make setup     # create venv, install pinned deps from requirements.lock + project (does NOT install IDAES binary extensions — see docs/adr/0001)
+make lock      # regenerate requirements.lock from pyproject.toml (uv)
 make test      # fast unit tests, no network — PR gate
 make validate  # run engineering validation, write evidence/validation-summary.json
 make cases     # rebuild all frozen case tables/figures from configs

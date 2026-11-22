@@ -7,8 +7,6 @@
 #
 # TODO: pin the base image by digest (python:3.11-slim-bookworm@sha256:...) once a first
 #       build has been done and the digest recorded. The tag is pinned for now.
-# TODO: there is no lock file, so `pip install -e .` resolves floating ranges from
-#       pyproject.toml. Generate a lock (pip-compile / uv) and install from it.
 FROM python:3.11-slim-bookworm
 
 # Shared libraries the IDAES IPOPT binary needs (Finding 6). The binary is built for
@@ -21,7 +19,8 @@ WORKDIR /app
 COPY . /app
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -e . \
+    && pip install --no-cache-dir -r requirements.lock \
+    && pip install --no-cache-dir -e . --no-deps \
     && idaes get-extensions --distro ubuntu2204
 
 CMD ["python", "scripts/container_smoke.py"]

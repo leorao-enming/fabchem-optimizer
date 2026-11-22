@@ -19,7 +19,7 @@ gate; that is the owner's judgement. Numbers are copied from `docs/model-basis-m
 | Solver/container smoke, release runtime | `Dockerfile`, `.dockerignore`, `scripts/container_smoke.py`, manual CI job `docker-smoke` in `.github/workflows/solver.yml`. **The image has not been built and the job has not been run.** `solver.yml` (the `solver` job) has not been run on GitHub either | **open** |
 
 Other limits: no flowsheet (C2); no comparison with real column data; the initializer handles
-the binary only; no dependency lock file; base image pinned by tag, not digest.
+the binary only; dependencies locked in `requirements.lock` (uv, universal, py3.11); base image pinned by tag, not digest.
 
 ## Decision needed (owner)
 
