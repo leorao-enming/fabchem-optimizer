@@ -6,6 +6,10 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 license = { text = "MIT" }
 authors = [{ name = "Leo", email = "leorao2004@gmail.com" }]
+# Upper bounds keep a re-compile of requirements.lock on the versions ADR 0001 validated
+# (Pyomo 6.10.1, IDAES 2.13.0); Pyomo 6.11.0 is newer and unvalidated. Raise deliberately.
+# Upper bounds keep a re-compile of requirements.lock on the versions ADR 0001 validated
+# (Pyomo 6.10.1, IDAES 2.13.0); Pyomo 6.11.0 is newer and unvalidated. Raise deliberately.
 dependencies = [
     "numpy>=1.26",
     "pandas>=2.2",
@@ -13,8 +17,8 @@ dependencies = [
     "streamlit>=1.37",
     "pydantic>=2.7",
     "matplotlib>=3.9",
-    "pyomo>=6.7",
-    "idaes-pse>=2.12",
+    "pyomo>=6.7,<6.11",
+    "idaes-pse>=2.12,<2.14",
 ]
 
 [project.optional-dependencies]

@@ -4,6 +4,22 @@ All notable changes to this project are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses `vX.Y.Z` tags
 only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
+## [Dependency lock] - 2026-11-22
+
+### Added
+
+- `requirements.lock`, generated with `uv pip compile pyproject.toml --extra dev
+  --universal --python-version 3.11` (same recipe as fabtwin). Pins idaes-pse 2.13.0 and
+  pyomo 6.10.1, the versions ADR 0001 validated. `make lock` regenerates it.
+
+### Changed
+
+- `pyproject.toml`: `pyomo>=6.7,<6.11` and `idaes-pse>=2.12,<2.14`. Without the Pyomo cap the
+  resolver picks 6.11.0, which ADR 0001 did not validate.
+- `make setup`, `Dockerfile`, `ci.yml` and `solver.yml` install from the lock, then
+  `pip install -e . --no-deps`. Removes the Dockerfile "no lock file" TODO. The Docker image
+  is still not built.
+
 ## [Unreleased]
 
 ### Added
@@ -188,3 +204,28 @@ Not done: the C1 Gate is still open (Gate B failed and stays failed; see memo). 
   +0.36 to +0.86 K above the Marzal prediction at every point, 4-17 times the stated
   uncertainty. With two other labs agreeing, the likeliest reading is a bias in Barbieri's
   60 kPa mixture temperatures (inference).
+
+## [C1 close-out material] - 2026-11-22
+
+Material for the project owner's C1 gate decision. This does not pass or fail the gate.
+
+### Added
+
+- `Dockerfile` (release reference runtime, ADR 0001 Findings 5-6): `python:3.11-slim-bookworm`,
+  apt `libgfortran5 liblapack3 libblas3 libgomp1`, `pip install -e .`,
+  `idaes get-extensions --distro ubuntu2204`; default command is the solver smoke test.
+  **The image has not been built yet** (no Docker on the authoring machine). Open TODOs:
+  pin the base image by digest; there is no dependency lock file.
+- `.dockerignore`.
+- `scripts/container_smoke.py`: one T-dependent NRTL flash (Barbieri 2024, 60 kPa,
+  z_IPA = 0.4, T at mid-window), initialized with `fabchem.nrtl_start`, checked with
+  `nrtl_start.is_valid`; prints solver version and termination, exits non-zero on failure.
+  Run locally on macOS arm64 (IPOPT 3.13.2): `optimal`, PASS, exit 0. Not yet run in the
+  container.
+- `.github/workflows/solver.yml`: manual `docker-smoke` job (`docker build -t fabchem . &&
+  docker run --rm fabchem`). Not yet run on GitHub.
+- `docs/c1-gate-evidence.md`: per-deliverable evidence and the decisions left to the owner.
+
+### Not done
+
+C1 is not declared passed. Gate B still failed; container image unbuilt.

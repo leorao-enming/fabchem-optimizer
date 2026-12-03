@@ -55,7 +55,8 @@ scripts/          # reproduce_cases, export_figures, build_report
 ## Commands
 
 ```bash
-make setup     # create venv, install project + dev deps (does NOT install IDAES binary extensions — see docs/adr/0001)
+make setup     # create venv, install pinned deps from requirements.lock + project (does NOT install IDAES binary extensions — see docs/adr/0001)
+make lock      # regenerate requirements.lock from pyproject.toml (uv)
 make test      # fast unit tests, no network — PR gate
 make validate  # run engineering validation, write evidence/validation-summary.json
 make cases     # rebuild all frozen case tables/figures from configs
@@ -63,7 +64,10 @@ make app       # run the Streamlit dashboard
 make report    # build the technical report from evidence + cases only
 ```
 
-Docker/Linux is the reference runtime for anything solver-related; macOS/Windows
+Docker/Linux is the reference runtime for anything solver-related (`Dockerfile`; default
+command `scripts/container_smoke.py`). **The image has not been built yet** - Docker was not
+available where it was written; run the manual `docker-smoke` job in
+`.github/workflows/solver.yml` for the first build. macOS/Windows
 are development-only environments and IDAES binary extension availability is
 not guaranteed there (section 5.6 of the Overview doc).
 
@@ -72,7 +76,7 @@ not guaranteed there (section 5.6 of the Overview doc).
 | Gate | Deliverable | Status |
 |---|---|---|
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
-| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 in progress: solver smoke test done (ADR 0001); three sourced NRTL sets with a cross-lab check (Gate A pass, Gate B fail - see `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG). Gate not passed |
+| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 close-out material assembled, owner decision pending: VLE comparison and sources done (Gate A pass, Gate B fail, Gate C pass - `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG); solver smoke verified locally on macOS and in a Debian 12 container by hand (ADR 0001). The reference-runtime `Dockerfile` exists but **the image has not been built yet** (first build: manual CI job `docker-smoke`). Evidence and open decisions: `docs/c1-gate-evidence.md`. Gate not passed - that is the owner's call |
 | C2 | Baseline flowsheet, mass/energy closure | ⬜ not started |
 | C3 | Optimization + TEA | ⬜ not started |
 | C4 | Scenarios + demo + 3 cases | ⬜ not started |

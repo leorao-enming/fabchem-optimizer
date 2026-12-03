@@ -26,7 +26,8 @@ jobs:
       - name: Install project and IDAES extensions
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -r requirements.lock
+          pip install -e . --no-deps
           idaes get-extensions --distro ubuntu2204
           python -c "import idaes; from pyomo.environ import SolverFactory as S; v = S('ipopt').version(); assert v, 'ipopt does not run'; print('ipopt', v)"
 
@@ -47,3 +48,13 @@ jobs:
         with:
           name: solver-evidence
           path: evidence/*.json
+
+  docker-smoke:
+    # First build of the release reference runtime (Dockerfile). The image had never been
+    # built before this job existed; a pass here is the first evidence that it works.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image and run the solver smoke test
+        run: docker build -t fabchem . && docker run --rm fabchem
