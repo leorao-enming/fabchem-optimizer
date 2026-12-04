@@ -16,7 +16,7 @@ gate; that is the owner's judgement. Numbers are copied from `docs/model-basis-m
 | Post-hoc diagnosis of Gate B (not a gate) | Marzal(60) residuals on Barbieri 60 kPa: x_IPA < 0.10 within about 2.4 u; x_IPA 0.14-0.90 all positive, +0.36 to +0.86 K, 4-17 u. Likeliest reading: bias in Barbieri's 60 kPa mixture temperatures; an inference from three laboratories, not a demonstrated cause | open (inference) |
 | Solver smoke, local | ADR 0001 (GO): Windows 11 and Debian 12 container run by hand, IPOPT 3.13.2, IDAES 2.13.0, Pyomo 6.10.1. macOS arm64 re-run: 10/10 cold starts, 8/8 sweep. `scripts/container_smoke.py` on macOS: optimal, PASS | verified |
 | T-dependent NRTL in IDAES (implementation check) | `src/fabchem/nrtl_tdep.py`, `nrtl_start.py`; `scripts/c1_tdep_nrtl_check.py`: 72/72 valid, worst difference to reference 1.2e-6 (tol 1e-5). `scripts/c1_tdep_init_check.py`: new initializer 140/140; IDAES `initialize()` + one solve 95/140 (37 are IPOPT `optimal` with a wrong answer, 8 initialization failures). Worst agreement 8.6e-6, close to the 1e-5 tolerance (smoothing, ADR 0001 Finding 4). Verifies the implementation, not the parameters | verified (macOS only) |
-| Solver/container smoke, release runtime | `Dockerfile`, `.dockerignore`, `scripts/container_smoke.py`, manual CI job `docker-smoke` in `.github/workflows/solver.yml`. **The image has not been built and the job has not been run.** `solver.yml` (the `solver` job) has not been run on GitHub either | **open** |
+| Solver/container smoke, release runtime | `Dockerfile`, `.dockerignore`, `scripts/container_smoke.py`, manual CI job `docker-smoke` in `.github/workflows/solver.yml`. Verified in GitHub Actions run 47052595990 (2026-12-03): `docker-smoke` built the image and the container smoke test passed (IPOPT 3.13.2, `optimal`, RESULT: PASS); the `solver` job ran all 50 tests with IPOPT on Linux, the T-dependence check (72/72) and `validate.py`. Base image pinned by digest | **verified** |
 
 Other limits: no flowsheet (C2); no comparison with real column data; the initializer handles
 the binary only; dependencies locked in `requirements.lock` (uv, universal, py3.11); base image pinned by tag, not digest.
@@ -28,6 +28,5 @@ the binary only; dependencies locked in `requirements.lock` (uv, universal, py3.
    rather than tuned away), or treat it as blocking C1?
 2. Accept both Barbieri 2024 and Marzal 1996 as the parameter sets for the sensitivity
    analysis (Overview 5.5), given Gate A and Gate C passing and Gate B failing?
-3. Container smoke test: hold the C1 solver/container deliverable open until a first
-   `docker build` has succeeded (run the `docker-smoke` job), or accept the existing ADR 0001
-   Debian 12 run as sufficient evidence for C1?
+3. ~~Container smoke test: hold open until a first `docker build` has succeeded?~~ Resolved
+   by evidence, not by decision: the image built and the smoke test passed in GitHub Actions run 47052595990 (2026-12-03).

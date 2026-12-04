@@ -229,3 +229,14 @@ Material for the project owner's C1 gate decision. This does not pass or fail th
 ### Not done
 
 C1 is not declared passed. Gate B still failed; container image unbuilt.
+
+## [Container verified in CI] - 2026-12-03
+
+- First run of the manual `solver.yml` on GitHub (run 47052595990, after PRs #1-#3 were merged):
+  the `solver` job installed IDAES extensions (IPOPT 3.13.2) on ubuntu-22.04 and ran all 50 tests
+  with none skipped, the T-dependence check (72/72) and `validate.py`; the `docker-smoke` job
+  built the image for the first time and the container smoke test passed (`optimal`, PASS).
+- `Dockerfile` base pinned to the digest that build resolved
+  (`python:3.11-slim-bookworm@sha256:ef56ae98...`); README, Dockerfile header and
+  `docs/c1-gate-evidence.md` no longer say the image was never built. The container question is
+  removed from the owner decisions; Gate B and the parameter-set choice remain the owner's.
