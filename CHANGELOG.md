@@ -22,6 +22,10 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 ## [Unreleased]
 
+- Independently reproduced the frozen Gate B failure and added a reproducible Barbieri
+  vs. Marzal(60) binary VLE sensitivity screen at 60/80 kPa (Marzal at 80 kPa is
+  extrapolation). No changes to the original benchmark or limits.
+
 ### Added
 
 - P0 repo skeleton: directory layout, Makefile command surface, CI (ruff + mypy +
