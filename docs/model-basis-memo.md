@@ -182,8 +182,9 @@ there by up to ~3 K. Restricting to x_IPA >= 0.10 (a post-hoc choice made after 
 gate result, labelled as such in the script): A 0.21 K / 0.0029, B 0.52 K / 0.0322,
 Barbieri's own params on its own data 0.15 K / 0.0309. So B's interior misfit is a ~0.4 K
 systematic offset between the two laboratories' 60 kPa temperatures near the azeotrope
-(Marzal's T are lower), and Barbieri's y values sit ~0.03-0.04 above any NRTL fit in
-x_IPA 0.3-0.6, even with its own parameters.
+(Marzal's T are lower), and Barbieri's measured y_IPA values sit below both
+project NRTL predictions at the four measured points in x_IPA 0.3-0.6: observed
+minus predicted is about -0.043 to -0.026 (Marzal) and -0.042 to -0.032 (Barbieri).
 
 Third parameter set, informational (read and added **after** the gates above were frozen and
 run, so it cannot be a gate): Lin & Tu, *Fluid Phase Equilib.* 368 (2014) 104-111, Table 5,
@@ -269,12 +270,12 @@ Gate B is unchanged: it failed and stays failed.
 Post-hoc diagnosis of Gate B (after Gate B and Gate C; not a gate). This corrects the
 explanation written at the top of the Gate C section, which put the failure on the dilute
 end alone. Measured against Barbieri's own stated uncertainty (u(x) = 0.0215/2 propagated
-through dT_bubble/dx, u(T) = 0.073/2 K), Marzal(60)'s residuals on Barbieri 60 kPa split in
-two:
+through dT_bubble/dx, u(T) = 0.073/2 K), Marzal(60)'s temperature residuals (observed minus predicted) on the 18 interior
+Barbieri 60 kPa points split in two:
 
-- x_IPA < 0.10 (7 points): residuals up to +2.4 K but within about 2.4 u - large, and
+- 0 < x_IPA < 0.10 (8 points): residuals up to +2.4 K but within about 2.4 u - large, and
   consistent with the stated composition uncertainty;
-- x_IPA 0.14-0.90 (11 points): every residual is positive, +0.36 to +0.86 K, i.e. 4-17 u -
+- x_IPA 0.14-0.90 (10 points): every residual is positive, +0.36 to +0.86 K, i.e. 4-17 u -
   a systematic offset that the stated uncertainty does not cover.
 
 Barbieri's pure-component temperatures agree with the Wagner vapor pressures within 0.10 K,
@@ -287,6 +288,33 @@ For 5.5 this means (judgement still Leo's): both sourced sets reproduce an indep
 laboratory's 101.3 kPa data within the frozen limits, so both are defensible inputs to the
 sensitivity analysis; the Barbieri 60 kPa offset is a finding to report, not something to
 tune away.
+
+### Gate B independent recheck and two-parameter sensitivity (2026-12-07)
+
+Reproduce with `.venv/bin/python scripts/c1_gate_b_sensitivity.py`. The original Gate B
+script, the Barbieri 60 kPa measurements, exclusions and pre-set thresholds are unchanged.
+An independent general NRTL summation plus bisection reproduced the original binary
+calculation on all 18 interior points (maximum differences 3.5e-13 K and 8e-15 in
+vapor mole fraction). Gate B remains **FAIL**: 0.828112 K and 0.038522 against 0.60 K
+and 0.030. This is an implementation cross-check on the same benchmark, not new
+laboratory data or an explanation of the in-sample Barbieri discrepancy.
+
+Owner direction: use **Barbieri 2024 and Marzal 1996** as separate sensitivity inputs,
+not interchangeable fits. For this thermodynamic screen, hold the Wagner vapor pressures,
+ideal vapor, and NRTL temperature dependence fixed. Evaluate both versions at
+x_IPA = 0.01 to 0.99 (0.01 steps) at 60 and 80 kPa. The same Marzal(60) fit is held
+fixed to isolate the difference between parameter sets, so its 80 kPa run is explicitly
+an extrapolation. Solve the internal azeotrope separately from the grid.
+
+| Pressure | Max bubble ΔT (K) | Max vapor Δy_IPA | Azeotrope wt% IPA, Barbieri / Marzal(60) |
+|---|---:|---:|---:|
+| 60 kPa | 0.866 (x = 0.18) | 0.0241 (x = 0.01) | 87.93 / 86.61 |
+| 80 kPa (Marzal extrapolated) | 1.174 (x = 0.02) | 0.0327 (x = 0.02) | 88.13 / 86.90 |
+
+The pure-VLE predictions differ by roughly 1.2–1.3 percentage points in azeotropic
+IPA mass fraction. This is a two-model spread, not a confidence interval, a Gate B
+pass, a flowsheet/cost sensitivity result, or an overall C1 acceptance. Keep the
+sets separate and report the pressure basis in later cases rather than averaging them.
 
 ## 5. Cost-basis placeholders (values TBD at C3, structure locked now)
 

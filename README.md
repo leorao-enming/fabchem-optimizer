@@ -65,9 +65,9 @@ make report    # build the technical report from evidence + cases only
 ```
 
 Docker/Linux is the reference runtime for anything solver-related (`Dockerfile`; default
-command `scripts/container_smoke.py`). **The image has not been built yet** - Docker was not
-available where it was written; run the manual `docker-smoke` job in
-`.github/workflows/solver.yml` for the first build. macOS/Windows
+command `scripts/container_smoke.py`). The image was first built and smoke-tested by the manual
+`docker-smoke` job in `.github/workflows/solver.yml` (GitHub Actions run 47052595990 (2026-12-03)); the base image is pinned by
+digest. macOS/Windows
 are development-only environments and IDAES binary extension availability is
 not guaranteed there (section 5.6 of the Overview doc).
 
@@ -76,7 +76,7 @@ not guaranteed there (section 5.6 of the Overview doc).
 | Gate | Deliverable | Status |
 |---|---|---|
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
-| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 close-out material assembled, owner decision pending: VLE comparison and sources done (Gate A pass, Gate B fail, Gate C pass - `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG); solver smoke verified locally on macOS and in a Debian 12 container by hand (ADR 0001). The reference-runtime `Dockerfile` exists but **the image has not been built yet** (first build: manual CI job `docker-smoke`). Evidence and open decisions: `docs/c1-gate-evidence.md`. Gate not passed - that is the owner's call |
+| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 close-out material assembled, owner decision pending: VLE comparison and sources done (Gate A pass, Gate B fail, Gate C pass - `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG); solver smoke verified locally on macOS and in a Debian 12 container by hand (ADR 0001). The reference-runtime image builds and passes its solver smoke test in CI (GitHub Actions run 47052595990 (2026-12-03)), and the `solver` job ran all solver-dependent tests on Linux. Evidence and open decisions: `docs/c1-gate-evidence.md`. Gate not passed - that is the owner's call |
 | C2 | Baseline flowsheet, mass/energy closure | ⬜ not started |
 | C3 | Optimization + TEA | ⬜ not started |
 | C4 | Scenarios + demo + 3 cases | ⬜ not started |
