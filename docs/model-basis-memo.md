@@ -182,8 +182,9 @@ there by up to ~3 K. Restricting to x_IPA >= 0.10 (a post-hoc choice made after 
 gate result, labelled as such in the script): A 0.21 K / 0.0029, B 0.52 K / 0.0322,
 Barbieri's own params on its own data 0.15 K / 0.0309. So B's interior misfit is a ~0.4 K
 systematic offset between the two laboratories' 60 kPa temperatures near the azeotrope
-(Marzal's T are lower), and Barbieri's y values sit ~0.03-0.04 above any NRTL fit in
-x_IPA 0.3-0.6, even with its own parameters.
+(Marzal's T are lower), and Barbieri's measured y_IPA values sit below both
+project NRTL predictions at the four measured points in x_IPA 0.3-0.6: observed
+minus predicted is about -0.043 to -0.026 (Marzal) and -0.042 to -0.032 (Barbieri).
 
 Third parameter set, informational (read and added **after** the gates above were frozen and
 run, so it cannot be a gate): Lin & Tu, *Fluid Phase Equilib.* 368 (2014) 104-111, Table 5,
@@ -269,12 +270,12 @@ Gate B is unchanged: it failed and stays failed.
 Post-hoc diagnosis of Gate B (after Gate B and Gate C; not a gate). This corrects the
 explanation written at the top of the Gate C section, which put the failure on the dilute
 end alone. Measured against Barbieri's own stated uncertainty (u(x) = 0.0215/2 propagated
-through dT_bubble/dx, u(T) = 0.073/2 K), Marzal(60)'s residuals on Barbieri 60 kPa split in
-two:
+through dT_bubble/dx, u(T) = 0.073/2 K), Marzal(60)'s temperature residuals (observed minus predicted) on the 18 interior
+Barbieri 60 kPa points split in two:
 
-- x_IPA < 0.10 (7 points): residuals up to +2.4 K but within about 2.4 u - large, and
+- 0 < x_IPA < 0.10 (8 points): residuals up to +2.4 K but within about 2.4 u - large, and
   consistent with the stated composition uncertainty;
-- x_IPA 0.14-0.90 (11 points): every residual is positive, +0.36 to +0.86 K, i.e. 4-17 u -
+- x_IPA 0.14-0.90 (10 points): every residual is positive, +0.36 to +0.86 K, i.e. 4-17 u -
   a systematic offset that the stated uncertainty does not cover.
 
 Barbieri's pure-component temperatures agree with the Wagner vapor pressures within 0.10 K,
