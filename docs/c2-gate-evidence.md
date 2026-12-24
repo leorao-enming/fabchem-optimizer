@@ -1,6 +1,7 @@
 # C2 gate evidence: baseline IPA/water flowsheet
 
-**Status: evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收).** This page does not pass the gate.
+**Status: accepted by Leo on 2026-12-24.** Accepted with the limits and open items listed at the end of this page;
+they stay open and are not resolved by the acceptance.
 
 Every number between `c2:` markers is written by `scripts/c2_report.py` from `evidence/c2-*.json`;
 a unit test fails if they differ. Rebuild with `make evidence-c2` (needs IPOPT).

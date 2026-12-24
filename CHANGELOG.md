@@ -22,7 +22,7 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 ## [Unreleased]
 
-### Gate C2: baseline flowsheet - evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收)
+### Gate C2: baseline flowsheet - accepted by Leo on 2026-12-24
 
 - Recorded the owner decision on C1: closed out, Gate B stays FAIL, both NRTL sets are used for
   sensitivity.

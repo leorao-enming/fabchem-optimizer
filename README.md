@@ -5,7 +5,7 @@ optimized for minimum total annualized cost, with a screening-level TEA layer.
 Built to demonstrate chemical process modeling, thermodynamics, and
 techno-economic analysis competency.
 
-**Status: C2 (baseline flowsheet) - evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收).**
+**Status: C2 (baseline flowsheet) accepted by the owner on 2026-12-24, with its open items kept open.**
 C1 is closed out by owner decision with Gate B kept as FAIL (`docs/c1-gate-evidence.md`). A
 baseline flowsheet runs through `simulate(scenario) -> RunResult` and is checked by an
 independent verifier. No optimization or cost model exists yet. Nothing in this repo should be
@@ -96,7 +96,7 @@ not guaranteed there (section 5.6 of the Overview doc).
 |---|---|---|
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
 | C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | Closed out by owner decision (2026-12-24): Gates A and C pass, **Gate B stays FAIL** as a data-quality finding; both Barbieri 2024 and Marzal 1996 are carried as sensitivity inputs. `docs/c1-gate-evidence.md` |
-| C2 | Baseline flowsheet, mass/energy closure | 🟡 evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收). `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
+| C2 | Baseline flowsheet, mass/energy closure | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
 | C3 | Optimization + TEA | ⬜ not started |
 | C4 | Scenarios + demo + 3 cases | ⬜ not started |
 | C5 | v1.0.0 release | ⬜ not started |

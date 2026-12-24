@@ -302,8 +302,9 @@ def build_summary() -> dict:
         ],
         "warnings": [
             "Gate C1: Gate B stays FAIL (docs/c1-gate-evidence.md, owner decision 2026-12-24).",
-            "Gate C2 evidence awaits owner acceptance. The dehydration unit is a reduced-order "
-            "model, not a rigorous adsorption or membrane design. No optimization or TEA (C3).",
+            "Gate C2 accepted by the owner (2026-12-24), open items kept open. The dehydration "
+            "unit is a reduced-order model, not a rigorous adsorption or membrane design. "
+            "No optimization or TEA (C3).",
             "NRTL parameters in the C0 spike are unsourced placeholders, not IPA/water data.",
         ],
     }
