@@ -26,6 +26,10 @@ DEHYDRATOR_LABEL = (
     "reduced-order separator (literature pervaporation split, ADR 0003); "
     "not a rigorous adsorption or membrane design"
 )
+DEHYDRATOR_LABEL_C3 = (
+    "reduced-order separator (fitted pervaporation flux law, ADR 0005); "
+    "not a rigorous adsorption or membrane design"
+)
 PV_PRESSURE_KPA = 600.0  # source raises the feed to 6 bar; pump work not modelled
 
 
@@ -279,7 +283,8 @@ def _run(sc: Scenario, res: RunResult) -> None:
         _overall_kpis(res)
         if sc.basis == "c3":
             _add_cost(res)
-        res.warnings.append(f"Dehydration unit: {DEHYDRATOR_LABEL}.")
+        label = DEHYDRATOR_LABEL_C3 if sc.basis == "c3" else DEHYDRATOR_LABEL
+        res.warnings.append(f"Dehydration unit: {label}.")
         res.warnings.append(
             f"IPA heat of vaporization extrapolated from {IPA_DHVAP_RANGE[1]:g} K to "
             f"{frozen()['dehydrator']['operating_T_K']:g} K in the dehydration unit."

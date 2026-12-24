@@ -1,0 +1,120 @@
+{
+ "case": "stress-scenarios",
+ "purpose": "Frozen before the first run of `make cases`. Do not edit to change an outcome.",
+ "scenario": {
+  "basis": "c3"
+ },
+ "objective": "tac_with_loss",
+ "starts": [
+  [
+   0.85,
+   0.002,
+   0.0
+  ],
+  [
+   0.84,
+   0.001,
+   10.0
+  ],
+  [
+   0.82,
+   0.002,
+   0.0
+  ]
+ ],
+ "method": "Every point is run twice: with the baseline decisions kept, and re-optimized from the listed starts. Feed water = 1 - 0.02 - feed IPA. Steam and electricity prices are changed one at a time.",
+ "sweeps": {
+  "steam_price": {
+   "unit": "EUR/t",
+   "values": [
+    10.0,
+    20.0,
+    35.0,
+    56.0,
+    80.0,
+    105.0
+   ]
+  },
+  "electricity_price": {
+   "unit": "EUR/MWh",
+   "values": [
+    30.0,
+    60.0,
+    120.0,
+    240.0
+   ]
+  },
+  "feed_ipa_wt": {
+   "unit": "mass fraction",
+   "values": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6
+   ]
+  },
+  "product_ipa_wt": {
+   "unit": "mass fraction",
+   "values": [
+    0.99,
+    0.9925,
+    0.995,
+    0.997,
+    0.999
+   ]
+  }
+ },
+ "response_surface": {
+  "steam_price": [
+   10.0,
+   35.0,
+   70.0,
+   105.0
+  ],
+  "feed_ipa_wt": [
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6
+  ]
+ },
+ "feasibility_map": {
+  "feed_ipa_wt": [
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6
+  ],
+  "distillate_ipa_wt": [
+   0.7,
+   0.72,
+   0.74,
+   0.76,
+   0.78,
+   0.8,
+   0.82,
+   0.84,
+   0.86,
+   0.88,
+   0.9
+  ],
+  "note": "simulate() only, other decisions at baseline"
+ },
+ "tornado": "low and high end of every distribution in configs/cost_basis.json, optimized design, no re-optimization",
+ "expected": {
+  "product_ipa_wt > 0.995": "dehydrator_out_of_range: no flux data",
+  "distillate_ipa_wt >= 0.88": "infeasible: beyond the model azeotrope (87.2 wt%)",
+  "low distillate_ipa_wt": "infeasible for some feeds: the column gives a richer distillate even at minimum reflux (seen in Gate C2)"
+ }
+}

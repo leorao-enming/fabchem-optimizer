@@ -19,4 +19,4 @@ No optimization module exists yet (C3). app/ only calls into this package via
 simulate()/optimize(), never touching Pyomo variables directly.
 """
 
-__version__ = "0.0.0"
+__version__ = "1.0.0rc1"

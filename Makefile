@@ -1,4 +1,4 @@
-.PHONY: setup lock test validate evidence-c2 cases app report clean
+.PHONY: setup lock test validate evidence-c2 evidence-c3 cases app report clean
 
 VENV := .venv
 ifeq ($(OS),Windows_NT)
@@ -32,6 +32,11 @@ evidence-c2:
 	$(PY) scripts/c2_evidence.py
 	$(PY) scripts/c2_report.py
 
+# Gate C3 evidence JSON + docs/c3-gate-evidence.md (needs IPOPT, about 1 minute)
+evidence-c3:
+	$(PY) scripts/c3_evidence.py
+	$(PY) scripts/c3_report.py
+
 cases:
 	$(PY) scripts/reproduce_cases.py
 
@@ -42,4 +47,4 @@ report:
 	$(PY) scripts/build_report.py
 
 clean:
-	rm -rf $(VENV) evidence/*.json cases/*/results
+	rm -rf $(VENV) .pytest_cache .mypy_cache .ruff_cache

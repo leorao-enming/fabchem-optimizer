@@ -1,0 +1,12 @@
+{
+ "case": "validated-baseline",
+ "purpose": "Frozen before the first run of `make cases`. Do not edit to change an outcome.",
+ "scenario": {
+  "basis": "c3"
+ },
+ "nrtl_sets": [
+  "marzal1996_100kpa",
+  "barbieri2024"
+ ],
+ "expected": "success with both sets"
+}

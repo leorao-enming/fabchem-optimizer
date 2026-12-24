@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T05:43:55.195436+00:00",
-  "git_sha": "49266b9e0df3b6ea73165877aeec91911c994a07",
+  "timestamp_utc": "2026-12-24T05:46:26.733504+00:00",
+  "git_sha": "34aa4c1d42792b0a00b1a804ec3e0f21527d4438",
   "source_tree_clean": true,
   "config_hash": "sha256:6689636efae6d65f6d89a10258348f04e71e7ec0f207e1f7c91c8ae2e7c0b2b3",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -802,7 +802,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 1.3674051659181714
+    "wall_time_s": 1.6467450829222798
    },
    "optimum": {
     "status": "success",
@@ -1550,7 +1550,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 0.19829612504690886
+    "wall_time_s": 0.20789212500676513
    },
    "starts": [
     {
@@ -1576,7 +1576,7 @@
      },
      "nlp_objective": 586971.628940276,
      "objective": 586971.6943094113,
-     "wall_time_s": 0.3886146249715239,
+     "wall_time_s": 0.37144041690044105,
      "simulation_status": "success"
     },
     {
@@ -1602,7 +1602,7 @@
      },
      "nlp_objective": 586971.6289388298,
      "objective": 586971.6943086874,
-     "wall_time_s": 0.7813760000281036,
+     "wall_time_s": 0.803542209090665,
      "simulation_status": "success"
     },
     {
@@ -1628,7 +1628,7 @@
      },
      "nlp_objective": 586971.6289407059,
      "objective": 586971.6943096266,
-     "wall_time_s": 0.3538418330717832,
+     "wall_time_s": 0.3526686248369515,
      "simulation_status": "success"
     },
     {
@@ -1654,7 +1654,7 @@
      },
      "nlp_objective": 586971.6289404419,
      "objective": 586971.6943094945,
-     "wall_time_s": 0.35841845790855587,
+     "wall_time_s": 0.3612393329385668,
      "simulation_status": "success"
     },
     {
@@ -1680,7 +1680,7 @@
      },
      "nlp_objective": 586971.6289390041,
      "objective": 586971.6943087747,
-     "wall_time_s": 0.49186395900323987,
+     "wall_time_s": 0.5507025418337435,
      "simulation_status": "success"
     },
     {
@@ -1706,7 +1706,7 @@
      },
      "nlp_objective": 586971.6289407966,
      "objective": 586971.6943096718,
-     "wall_time_s": 0.3543112080078572,
+     "wall_time_s": 0.40129612502641976,
      "simulation_status": "success"
     },
     {
@@ -1732,7 +1732,7 @@
      },
      "nlp_objective": 586971.6289397847,
      "objective": 586971.6943091655,
-     "wall_time_s": 0.3878827500157058,
+     "wall_time_s": 0.4219264581333846,
      "simulation_status": "success"
     },
     {
@@ -1750,7 +1750,7 @@
       "termination_condition": "maxIterations",
       "exit_message": "Maximum Number of Iterations Exceeded."
      },
-     "wall_time_s": 0.9111424998845905
+     "wall_time_s": 0.8990423339419067
     }
    ],
    "n_verified_starts": 7,
@@ -1759,7 +1759,7 @@
     586971.6943096718
    ],
    "distinct_optima": false,
-   "wall_time_s": 5.395876958966255
+   "wall_time_s": 5.8096582079306245
   },
   "tac": {
    "status": "success",
@@ -1877,7 +1877,7 @@
      },
      "nlp_objective": 569163.9644567346,
      "objective": 569163.9644567341,
-     "wall_time_s": 0.36542083299718797,
+     "wall_time_s": 0.36577633302658796,
      "simulation_status": "success"
     },
     {
@@ -1903,7 +1903,7 @@
      },
      "nlp_objective": 569163.9644567345,
      "objective": 569163.9644567342,
-     "wall_time_s": 0.7098968329373747,
+     "wall_time_s": 0.6997795419301838,
      "simulation_status": "success"
     },
     {
@@ -1929,7 +1929,7 @@
      },
      "nlp_objective": 569163.9644567345,
      "objective": 569163.9644567341,
-     "wall_time_s": 0.40752795804291964,
+     "wall_time_s": 0.37604941707104445,
      "simulation_status": "success"
     },
     {
@@ -1955,7 +1955,7 @@
      },
      "nlp_objective": 569163.9644567346,
      "objective": 569163.9644567347,
-     "wall_time_s": 0.3745379999745637,
+     "wall_time_s": 0.36717562517151237,
      "simulation_status": "success"
     },
     {
@@ -1981,7 +1981,7 @@
      },
      "nlp_objective": 569163.9644567345,
      "objective": 569163.9644567341,
-     "wall_time_s": 0.37661004113033414,
+     "wall_time_s": 0.3704747080337256,
      "simulation_status": "success"
     },
     {
@@ -2007,7 +2007,7 @@
      },
      "nlp_objective": 569163.9644567344,
      "objective": 569163.9644567345,
-     "wall_time_s": 0.35955379088409245,
+     "wall_time_s": 0.35260366601869464,
      "simulation_status": "success"
     },
     {
@@ -2033,7 +2033,7 @@
      },
      "nlp_objective": 569163.9644567345,
      "objective": 569163.9644567342,
-     "wall_time_s": 0.5080109999980778,
+     "wall_time_s": 0.5137709998525679,
      "simulation_status": "success"
     },
     {
@@ -2059,7 +2059,7 @@
      },
      "nlp_objective": 569163.9644567346,
      "objective": 569163.9644567345,
-     "wall_time_s": 0.43892979086376727,
+     "wall_time_s": 0.43337987503036857,
      "simulation_status": "success"
     }
    ],
@@ -2069,7 +2069,7 @@
     569163.9644567347
    ],
    "distinct_optima": false,
-   "wall_time_s": 3.7431173340883106
+   "wall_time_s": 3.6839474169537425
   },
   "energy": {
    "status": "success",
@@ -2187,7 +2187,7 @@
      },
      "nlp_objective": 282.55213924459696,
      "objective": 282.55213924459736,
-     "wall_time_s": 0.38462154217995703,
+     "wall_time_s": 0.37679787492379546,
      "simulation_status": "success"
     },
     {
@@ -2205,7 +2205,7 @@
       "termination_condition": "maxIterations",
       "exit_message": "Maximum Number of Iterations Exceeded."
      },
-     "wall_time_s": 0.8048780830577016
+     "wall_time_s": 0.8147707500029355
     },
     {
      "start": [
@@ -2230,7 +2230,7 @@
      },
      "nlp_objective": 282.55213924459713,
      "objective": 282.5521392445974,
-     "wall_time_s": 0.3720781251322478,
+     "wall_time_s": 0.36895266687497497,
      "simulation_status": "success"
     },
     {
@@ -2256,7 +2256,7 @@
      },
      "nlp_objective": 282.5521392445971,
      "objective": 282.55213924459747,
-     "wall_time_s": 0.3655177908949554,
+     "wall_time_s": 0.36683229194022715,
      "simulation_status": "success"
     },
     {
@@ -2282,7 +2282,7 @@
      },
      "nlp_objective": 282.55213924459713,
      "objective": 282.55213924459747,
-     "wall_time_s": 0.40178558393381536,
+     "wall_time_s": 0.41688508400693536,
      "simulation_status": "success"
     },
     {
@@ -2308,7 +2308,7 @@
      },
      "nlp_objective": 282.55213924459696,
      "objective": 282.552139244597,
-     "wall_time_s": 0.36768462508916855,
+     "wall_time_s": 0.35693795792758465,
      "simulation_status": "success"
     },
     {
@@ -2334,7 +2334,7 @@
      },
      "nlp_objective": 282.552139244597,
      "objective": 282.55213924459736,
-     "wall_time_s": 0.5605719999875873,
+     "wall_time_s": 0.5621482920832932,
      "simulation_status": "success"
     },
     {
@@ -2360,7 +2360,7 @@
      },
      "nlp_objective": 282.55213924459684,
      "objective": 282.5521392445972,
-     "wall_time_s": 0.3629690420348197,
+     "wall_time_s": 0.3619178330991417,
      "simulation_status": "success"
     }
    ],
@@ -2370,7 +2370,7 @@
     282.55213924459747
    ],
    "distinct_optima": false,
-   "wall_time_s": 3.7745141671039164
+   "wall_time_s": 3.7777205409947783
   }
  },
  "parameter_sets": {
@@ -3164,7 +3164,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.1959525840356946
+    "wall_time_s": 0.19544254103675485
    },
    "optimum": {
     "status": "success",
@@ -3912,7 +3912,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.20482858293689787
+    "wall_time_s": 0.1936324997805059
    },
    "starts": [
     {
@@ -3938,7 +3938,7 @@
      },
      "nlp_objective": 597324.5414165234,
      "objective": 597324.6066466792,
-     "wall_time_s": 0.3624638330657035,
+     "wall_time_s": 0.35157116688787937,
      "simulation_status": "success"
     },
     {
@@ -3964,7 +3964,7 @@
      },
      "nlp_objective": 597324.5414150765,
      "objective": 597324.6066459551,
-     "wall_time_s": 0.3947611670009792,
+     "wall_time_s": 0.3791081248782575,
      "simulation_status": "success"
     },
     {
@@ -3990,7 +3990,7 @@
      },
      "nlp_objective": 597324.5414169531,
      "objective": 597324.6066468942,
-     "wall_time_s": 0.37871654191985726,
+     "wall_time_s": 0.3842574169393629,
      "simulation_status": "success"
     },
     {
@@ -4016,7 +4016,7 @@
      },
      "nlp_objective": 597324.541416689,
      "objective": 597324.6066467622,
-     "wall_time_s": 0.3581231669522822,
+     "wall_time_s": 0.3627364169806242,
      "simulation_status": "success"
     },
     {
@@ -4042,7 +4042,7 @@
      },
      "nlp_objective": 597324.5414152509,
      "objective": 597324.6066460428,
-     "wall_time_s": 0.6069514998234808,
+     "wall_time_s": 0.5985167920589447,
      "simulation_status": "success"
     },
     {
@@ -4068,7 +4068,7 @@
      },
      "nlp_objective": 597324.541417044,
      "objective": 597324.6066469394,
-     "wall_time_s": 0.3648641658946872,
+     "wall_time_s": 0.36217041686177254,
      "simulation_status": "success"
     },
     {
@@ -4094,7 +4094,7 @@
      },
      "nlp_objective": 597324.5414160317,
      "objective": 597324.6066464335,
-     "wall_time_s": 0.38163095782510936,
+     "wall_time_s": 0.34651604085229337,
      "simulation_status": "success"
     },
     {
@@ -4120,7 +4120,7 @@
      },
      "nlp_objective": 597324.5414159171,
      "objective": 597324.6066463758,
-     "wall_time_s": 0.39631325006484985,
+     "wall_time_s": 0.38567345798946917,
      "simulation_status": "success"
     }
    ],
@@ -4130,7 +4130,7 @@
     597324.6066469394
    ],
    "distinct_optima": false,
-   "wall_time_s": 3.440487083978951
+   "wall_time_s": 3.366669083945453
   }
  },
  "one_at_a_time_saving_EUR_yr": {

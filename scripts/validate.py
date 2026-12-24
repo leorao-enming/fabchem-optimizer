@@ -25,6 +25,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -278,15 +279,120 @@ def run_c2_checks(ipopt_available: bool) -> list[dict]:
     return checks
 
 
+def app_version() -> str:
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    return tomllib.loads(text)["project"]["version"]
+
+
+def run_c3_checks(ipopt_available: bool) -> list[dict]:
+    """The committed C3 evidence: right inputs, verifies again, meets the frozen criteria."""
+    from fabchem import tea
+    from fabchem.optimize import optimize
+    from fabchem.scenario import FROZEN_C3_PATH, Scenario, frozen, frozen_c3
+    from fabchem.verify import verify
+
+    try:
+        opt, scan, lit, mc = (
+            json.loads((ROOT / "evidence" / f"c3-{n}.json").read_text(encoding="utf-8"))
+            for n in ("optimization", "scans", "literature", "monte-carlo")
+        )
+    except (OSError, ValueError) as exc:
+        return [_check("c3_evidence", False, f"unreadable ({exc}); run `make evidence-c3`")]
+    want = [
+        "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (FROZEN_C3_PATH, tea.BASIS_PATH)
+    ]
+    got = [
+        [f["provenance"][k] for k in ("config_hash", "cost_basis_hash")]
+        for f in (opt, scan, lit, mc)
+    ]
+    checks = [
+        _check("c3_frozen_config", all(g == want for g in got), "criteria and cost basis unchanged")
+    ]
+    cfg, main = frozen_c3()["optimization"], opt["objectives"]["tac_with_loss"]
+    stored = [
+        run[k]
+        for run in (main, opt["parameter_sets"]["barbieri2024"])
+        for k in ("baseline", "optimum")
+    ] + [lit["check"]["result"]]
+    again = [verify(r, frozen(), frozen_c3(), tea.cost_basis()) for r in stored]
+    checks.append(
+        _check(
+            "c3_reverification",
+            all(v["passed"] for v in again),
+            f"{sum(v['passed'] for v in again)}/{len(again)} stored designs pass again, "
+            "including membrane area and cost",
+        )
+    )
+    checks.append(
+        _check(
+            "c3_multistart",
+            len(main["starts"]) == len(cfg["starts"])
+            and main["n_verified_starts"] >= cfg["min_verified_starts"]
+            and not main["distinct_optima"],
+            f"{main['n_verified_starts']}/{len(main['starts'])} starts reach a verified optimum",
+        )
+    )
+    checks.append(_check("c3_monte_carlo", mc["n"] >= 2000, f"n={mc['n']}, seed={mc['seed']}"))
+    comparison = lit["check"]["comparison"]
+    inside = sum(c["within"] for c in comparison.values())
+    checks.append(
+        _check(
+            "c3_literature",
+            inside == len(comparison),
+            f"{inside}/{len(comparison)} published quantities within the frozen tolerance",
+            mandatory=False,
+        )
+    )
+    if not ipopt_available:
+        checks.append(
+            _check("c3_live_optimum", False, "NOT RUN: ipopt unavailable.", mandatory=False)
+        )
+        return checks
+    ref = main["optimum"]["kpis"]["tac_with_loss_EUR_yr"]
+    o = optimize(Scenario.baseline(basis="c3"), starts=[cfg["starts"][0]])
+    off = abs(o.optimum["kpis"]["tac_with_loss_EUR_yr"] / ref - 1.0) if o.ok else float("inf")
+    checks.append(
+        _check(
+            "c3_live_optimum",
+            off < 1e-6,
+            f"fresh optimization vs evidence: relative cost difference {off:.1e}",
+        )
+    )
+    return checks
+
+
+def run_case_checks() -> list[dict]:
+    """The three frozen cases: manifest valid, made from the current inputs."""
+    from reproduce_cases import CASES, config_hash
+
+    schema = json.loads(
+        (ROOT / "evidence" / "case-manifest.schema.json").read_text(encoding="utf-8")
+    )
+    checks = []
+    for name in CASES:
+        try:
+            path = ROOT / "cases" / name / "manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            jsonschema.validate(instance=manifest, schema=schema)
+            ok = manifest["config_hash"] == config_hash(name)
+            detail = f"run {manifest['run_id']}, inputs {'unchanged' if ok else 'CHANGED'}"
+        except (OSError, ValueError, jsonschema.ValidationError) as exc:
+            ok, detail = False, f"{type(exc).__name__}: {exc}"[:300]
+        checks.append(_check("case_" + name.replace("-", "_"), ok, detail))
+    return checks
+
+
 def build_summary() -> dict:
     spike_check, solver = run_flash_spike()
     c1_checks = run_c1_checks(solver is not None)
     c2_checks = run_c2_checks(solver is not None)
+    c3_checks = run_c3_checks(solver is not None)
     summary = {
         "run_id": f"validate-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}",
         "timestamp_utc": datetime.now(UTC).isoformat(),
         "git_sha": git_sha(),
-        "app_version": "0.0.0",
+        "app_version": app_version(),
         "checks": [
             {
                 "name": "evidence_pipeline_smoke",
@@ -299,6 +405,8 @@ def build_summary() -> dict:
             spike_check,
             *c1_checks,
             *c2_checks,
+            *c3_checks,
+            *run_case_checks(),
         ],
         "warnings": [
             "Gate C1: Gate B stays FAIL (docs/c1-gate-evidence.md, owner decision 2026-12-24).",

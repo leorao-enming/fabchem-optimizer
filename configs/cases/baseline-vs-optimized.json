@@ -1,0 +1,14 @@
+{
+ "case": "baseline-vs-optimized",
+ "purpose": "Frozen before the first run of `make cases`. Do not edit to change an outcome.",
+ "scenario": {
+  "basis": "c3"
+ },
+ "objective": "tac_with_loss",
+ "nrtl_sets": [
+  "marzal1996_100kpa",
+  "barbieri2024"
+ ],
+ "starts": "configs/c3/frozen.json optimization.starts",
+ "monte_carlo": "configs/c3/frozen.json monte_carlo; draws from configs/cost_basis.json distributions"
+}

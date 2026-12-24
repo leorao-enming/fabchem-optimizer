@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T05:43:55.195436+00:00",
-  "git_sha": "49266b9e0df3b6ea73165877aeec91911c994a07",
+  "timestamp_utc": "2026-12-24T05:46:26.733504+00:00",
+  "git_sha": "34aa4c1d42792b0a00b1a804ec3e0f21527d4438",
   "source_tree_clean": true,
   "config_hash": "sha256:6689636efae6d65f6d89a10258348f04e71e7ec0f207e1f7c91c8ae2e7c0b2b3",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -119,6 +119,59 @@
     "waste_price": 0.04854053886962154,
     "ipa_price": 0.010171299478851977
    }
+  },
+  "optimized_12_trays": {
+   "tac_with_loss_EUR_yr": {
+    "nominal": 569712.7860754498,
+    "mean": 616060.9697805494,
+    "sd": 74805.0991331604,
+    "p5": 506687.99707114056,
+    "p25": 563212.1980789177,
+    "p50": 610534.1222654528,
+    "p75": 660809.1760106792,
+    "p95": 745888.3293400547,
+    "probability_at_or_below_nominal": 0.2868,
+    "mean_standard_error": 1057.903857287793
+   },
+   "tac_EUR_yr": {
+    "nominal": 554197.7093617825,
+    "mean": 600724.8004805216,
+    "sd": 74541.19615139224,
+    "p5": 492356.4163872615,
+    "p25": 547799.7483867346,
+    "p50": 595291.8415315778,
+    "p75": 644889.1695290194,
+    "p95": 730460.2908641828,
+    "probability_at_or_below_nominal": 0.2848,
+    "mean_standard_error": 1054.1717055281206
+   },
+   "lcos_EUR_t": {
+    "nominal": 172.80515032038323,
+    "mean": 192.35505406261137,
+    "sd": 24.203715458354516,
+    "p5": 157.15499170431764,
+    "p25": 175.2135460026285,
+    "p50": 189.99798129349102,
+    "p75": 206.9747191607305,
+    "p95": 234.94779249524413,
+    "probability_at_or_below_nominal": 0.2112,
+    "mean_standard_error": 0.3422922266102429
+   },
+   "rank_correlation": {
+    "steam_price": 0.37685835830633424,
+    "electricity_price": 0.03993062550122501,
+    "cooling_water_price": 0.1286727409549096,
+    "capex_factor": 0.5604751314750053,
+    "module_price": 0.4390203574968143,
+    "membrane_life": -0.2889950747918029,
+    "flux_factor": -0.1491885829595433,
+    "column_stage_exponent": 0.10503940471357619,
+    "wacc": 0.2491330883333235,
+    "operating_hours": 0.11186574639462983,
+    "labor": 0.14850697026027876,
+    "waste_price": 0.058406129600245174,
+    "ipa_price": 0.014039144817565791
+   }
   }
  },
  "against_baseline": {
@@ -136,6 +189,40 @@
     "p95": 15817.966238128143,
     "probability_at_or_below_nominal": 0.7626,
     "mean_standard_error": 33.05336400571692
+   }
+  },
+  "optimized_12_trays": {
+   "overlap": 0.8211999999999999,
+   "probability_cheaper_same_draw": 1.0,
+   "saving_EUR_yr": {
+    "nominal": 31033.705714863958,
+    "mean": 33564.75363779886,
+    "sd": 15993.9814215468,
+    "p5": 12354.469403182116,
+    "p25": 19884.901733925217,
+    "p50": 31524.451910118572,
+    "p75": 45275.117521992855,
+    "p95": 62649.721603240796,
+    "probability_at_or_below_nominal": 0.4886,
+    "mean_standard_error": 226.18905442694796
+   }
+  }
+ },
+ "against_optimized": {
+  "optimized_12_trays": {
+   "overlap": 0.8864000000000001,
+   "probability_cheaper_same_draw": 0.9808,
+   "saving_EUR_yr": {
+    "nominal": 17258.90823323757,
+    "mean": 21493.00973010071,
+    "sd": 15639.117584664034,
+    "p5": 930.2161653509509,
+    "p25": 7963.496649880981,
+    "p50": 19375.748705190374,
+    "p75": 32756.381142841914,
+    "p95": 49904.291448513766,
+    "probability_at_or_below_nominal": 0.4564,
+    "mean_standard_error": 221.17052191779436
    }
   }
  }
