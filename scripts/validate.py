@@ -270,7 +270,7 @@ def run_c2_checks(ipopt_available: bool) -> list[dict]:
         _check(
             "c2_live_baseline",
             ok and spread < tol,
-            f"fresh solve of both baselines vs committed evidence, worst KPI difference {spread:.1e}",
+            f"fresh solve of both baselines vs evidence, worst KPI difference {spread:.1e}",
             tolerance=tol,
             observed=spread,
         )

@@ -337,10 +337,10 @@ applies) is agreed before C3, not improvised mid-optimization.
 
 - Final numeric feed composition/flow (§1 values are illustrative, not
   frozen — freezing happens when `configs/` is authored at C1 alongside the
-  thermo spike).
-- Whether the non-volatile contaminant is a pseudo-component or a separator
-  assumption (Overview §5.1) — decided once the property package (C1) shows
-  which is numerically tractable.
+  thermo spike). *Frozen at C2 in `configs/c2/frozen.json` with the §1 values.*
+- ~~Whether the non-volatile contaminant is a pseudo-component or a separator
+  assumption (Overview §5.1).~~ **Decided at C2 (ADR 0002):** bounded separator assumption with
+  explicit mass tracking.
 - ~~ADR 0001 (IDAES/IPOPT environment feasibility spike) not yet executed.~~
   **Executed 2026-10-07 — GO**, result in `docs/adr/0001-c0-feasibility-spike.md`.
   It verified the solver stack only; its NRTL parameters were placeholders, so

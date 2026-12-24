@@ -145,6 +145,8 @@ def run_scenarios() -> tuple[dict, dict]:
                 "kpis": r.kpis,
             }
         )
+        if r.status == "solver_failure" and r.scenario["column_spec"] == "composition":
+            rows[-1]["diagnosis"] = diagnose_spec(Scenario(**r.scenario))
         print(f"  {spec['name']:26s} {r.status:24s} {r.wall_time_s:6.2f} s  {r.detail}")
 
     def dist(times: list[float]) -> dict:
@@ -171,6 +173,49 @@ def run_scenarios() -> tuple[dict, dict]:
         "timing_note": "single process, one warm-up run discarded; model build + solve + check",
     }
     return {"summary": summary, "scenarios": rows}, full
+
+
+def diagnose_spec(sc: Scenario) -> dict:
+    """Why did a composition-specified column fail? At the distillate flow that the overall
+    balance dictates, run the column at both frozen reflux bounds. If the target lies outside
+    the distillate compositions reached there, the specification is infeasible within the
+    bounds and the failure is not an initialization problem. Informational: it never changes
+    the recorded status."""
+    assert sc.distillate_ipa_wt is not None and sc.bottoms_ipa_wt is not None
+    volatile = sc.feed_kg_h * (1.0 - sc.nonvolatile_wt)
+    ipa = sc.feed_kg_h * sc.ipa_wt
+    d = (ipa - volatile * sc.bottoms_ipa_wt) / (sc.distillate_ipa_wt - sc.bottoms_ipa_wt)
+    reached = {}
+    for bound in frozen()["solver"]["reflux_ratio_bounds"]:
+        fields = {
+            **sc.to_dict(),
+            "column_spec": "operation",
+            "distillate_ipa_wt": None,
+            "bottoms_ipa_wt": None,
+            "reflux_ratio": bound,
+            "distillate_kg_h": d,
+        }
+        r = simulate(Scenario(**fields))
+        reached[f"reflux_{bound:g}"] = {
+            "status": r.status,
+            "column_verified": r.verification.get("passed", False),
+            "distillate_ipa_wt_pct": r.kpis.get("distillate_ipa_wt_pct"),
+            "detail": r.detail,
+        }
+    target = 100 * sc.distillate_ipa_wt
+    low, high = reached.values()  # purity rises with reflux at fixed distillate flow
+    if low["column_verified"] and target < low["distillate_ipa_wt_pct"]:
+        reason = "below the leanest distillate this column gives (lowest reflux)"
+    elif high["column_verified"] and target > high["distillate_ipa_wt_pct"]:
+        reason = "above the richest distillate this column gives (highest reflux)"
+    else:
+        reason = "not shown infeasible"
+    return {
+        "target_distillate_ipa_wt_pct": target,
+        "distillate_kg_h": d,
+        "at_reflux_bounds": reached,
+        "conclusion": reason,
+    }
 
 
 COMPARED = (

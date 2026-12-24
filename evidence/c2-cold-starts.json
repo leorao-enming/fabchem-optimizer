@@ -1,0 +1,213 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-24T04:33:41.559636+00:00",
+  "git_sha": "b803cf23a98f2c237ac4bac2d897664aae257458",
+  "source_tree_clean": true,
+  "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
+  "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
+  "python": "3.11.16",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "pyomo": "6.10.1",
+  "idaes": "2.13.0"
+ },
+ "definition": "each start is a new Python process that receives only the scenario; no saved state",
+ "spread_limit": 1e-06,
+ "sets": {
+  "marzal1996_100kpa": {
+   "n": 10,
+   "n_success": 10,
+   "max_kpi_relative_spread": 0.0,
+   "passed": true,
+   "runs": [
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.051386334002018,
+     "process_s": 1.5449234589468688
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.055695541901514,
+     "process_s": 1.5385950000490993
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0197335418779403,
+     "process_s": 1.4829430829267949
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.046405834145844,
+     "process_s": 1.516545832855627
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0314507079310715,
+     "process_s": 1.4989991248585284
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0156637500040233,
+     "process_s": 1.4723780830390751
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0388610840309411,
+     "process_s": 1.501875250134617
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0196234590839595,
+     "process_s": 1.4797686671372503
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.023044832982123,
+     "process_s": 1.475100375013426
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 6.157873067648906e-16,
+     "simulate_s": 1.0090135829523206,
+     "process_s": 1.4709752909839153
+    }
+   ]
+  },
+  "barbieri2024": {
+   "n": 10,
+   "n_success": 10,
+   "max_kpi_relative_spread": 0.0,
+   "passed": true,
+   "runs": [
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0592112080194056,
+     "process_s": 1.5227667500730604
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0187066250946373,
+     "process_s": 1.498124917037785
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0775474170222878,
+     "process_s": 1.5389552919659764
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0129433751571923,
+     "process_s": 1.4789563338272274
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.01923704193905,
+     "process_s": 1.477417791960761
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0255184159614146,
+     "process_s": 1.495865082833916
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.020753333112225,
+     "process_s": 1.484428666997701
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.018764000153169,
+     "process_s": 1.4880406660959125
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0307504169177264,
+     "process_s": 1.4941405411809683
+    },
+    {
+     "status": "success",
+     "termination_condition": "optimal",
+     "ipopt_iterations": 4,
+     "verification_passed": true,
+     "worst_balance_residual": 7.105427357601002e-16,
+     "simulate_s": 1.0782935828901827,
+     "process_s": 1.5459334580227733
+    }
+   ]
+  }
+ }
+}

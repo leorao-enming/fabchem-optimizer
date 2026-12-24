@@ -5,11 +5,25 @@ optimized for minimum total annualized cost, with a screening-level TEA layer.
 Built to demonstrate chemical process modeling, thermodynamics, and
 techno-economic analysis competency.
 
-**Status: C1 (thermodynamics) in progress.** An IPA/water property model
-(T-dependent NRTL with three sourced parameter sets) exists and is checked against an
-independent reference; the C1 Gate itself is not passed. No flowsheet or optimization
-exists yet. Nothing in this repo should be treated as a working result until a
-`v1.0.0` tag exists.
+**Status: C2 (baseline flowsheet) - evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收).**
+C1 is closed out by owner decision with Gate B kept as FAIL (`docs/c1-gate-evidence.md`). A
+baseline flowsheet runs through `simulate(scenario) -> RunResult` and is checked by an
+independent verifier. No optimization or cost model exists yet. Nothing in this repo should be
+treated as a released result until a `v1.0.0` tag exists.
+
+<!-- c2:readme -->
+<!-- /c2:readme -->
+
+The dehydration step is a **reduced-order model** (literature pervaporation split), not a rigorous
+adsorption or membrane design. Details, residuals, failures and limits: `docs/c2-gate-evidence.md`.
+
+```python
+from fabchem.flowsheet import simulate
+from fabchem.scenario import Scenario
+
+r = simulate(Scenario.baseline(feed_kg_h=2000.0))
+r.status, r.kpis, r.streams, r.verification["passed"]
+```
 
 ## What this project demonstrates
 
@@ -59,6 +73,7 @@ make setup     # create venv, install pinned deps from requirements.lock + proje
 make lock      # regenerate requirements.lock from pyproject.toml (uv)
 make test      # fast unit tests, no network — PR gate
 make validate  # run engineering validation, write evidence/validation-summary.json
+make evidence-c2  # rebuild evidence/c2-*.json and the generated tables (needs IPOPT)
 make cases     # rebuild all frozen case tables/figures from configs
 make app       # run the Streamlit dashboard
 make report    # build the technical report from evidence + cases only
@@ -76,8 +91,8 @@ not guaranteed there (section 5.6 of the Overview doc).
 | Gate | Deliverable | Status |
 |---|---|---|
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
-| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 close-out material assembled, owner decision pending: VLE comparison and sources done (Gate A pass, Gate B fail, Gate C pass - `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG); solver smoke verified locally on macOS and in a Debian 12 container by hand (ADR 0001). The reference-runtime image builds and passes its solver smoke test in CI (GitHub Actions run 47052595990 (2026-12-03)), and the `solver` job ran all solver-dependent tests on Linux. Evidence and open decisions: `docs/c1-gate-evidence.md`. Gate not passed - that is the owner's call |
-| C2 | Baseline flowsheet, mass/energy closure | ⬜ not started |
+| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | Closed out by owner decision (2026-12-24): Gates A and C pass, **Gate B stays FAIL** as a data-quality finding; both Barbieri 2024 and Marzal 1996 are carried as sensitivity inputs. `docs/c1-gate-evidence.md` |
+| C2 | Baseline flowsheet, mass/energy closure | 🟡 evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收). `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
 | C3 | Optimization + TEA | ⬜ not started |
 | C4 | Scenarios + demo + 3 cases | ⬜ not started |
 | C5 | v1.0.0 release | ⬜ not started |

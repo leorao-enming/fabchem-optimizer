@@ -177,6 +177,24 @@ def summary(s: dict) -> str:
     return "\n".join(lines)
 
 
+def diagnosis(s: dict) -> str:
+    rows = []
+    for r in s["scenarios"]:
+        if "diagnosis" not in r:
+            continue
+        d = r["diagnosis"]
+        cells = [
+            f"{v['distillate_ipa_wt_pct']:.2f}"
+            + ("" if v["column_verified"] else " (rejected by verifier)")
+            for v in d["at_reflux_bounds"].values()
+        ]
+        rows.append(
+            [r["name"], f"{d['target_distillate_ipa_wt_pct']:.2f}", *cells, d["conclusion"]]
+        )
+    head = ["Scenario", "Target wt% IPA", "At reflux 0.05", "At reflux 50", "Target is"]
+    return table(head, rows)
+
+
 def readme(base: dict, cold: dict, scen: dict, comp: dict) -> str:
     k, v = base["results"][M]["kpis"], base["results"][M]["verification"]
     x = scen["summary"]
@@ -217,7 +235,8 @@ def blocks() -> dict[str, str]:
     ]
     return {
         "provenance": f"Generated at commit `{p['git_sha'][:12]}` (source tree clean: "
-        f"{'yes' if p['source_tree_clean'] else 'NO'}), {p['timestamp_utc'][:10]}, {p['platform']}, "
+        f"{'yes' if p['source_tree_clean'] else 'NO'}), {p['timestamp_utc'][:10]}, "
+        f"{p['platform']}, "
         f"Python {p['python']}, Pyomo {p['pyomo']}, IDAES {p['idaes']}, IPOPT "
         f"{res[M]['solver']['version']}. Frozen config `{p['config_hash'][:23]}...`.",
         "streams": streams(res[M]),
@@ -233,6 +252,7 @@ def blocks() -> dict[str, str]:
         "applicability": applicability(comp),
         "scenario-summary": summary(scen),
         "scenarios": scenarios(scen),
+        "diagnosis": diagnosis(scen),
         "readme": readme(base, cold, scen, comp),
     }
 

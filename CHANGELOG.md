@@ -22,6 +22,25 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 ## [Unreleased]
 
+### Gate C2: baseline flowsheet - evidence complete, awaiting Leo's acceptance (证据齐备，待 Leo 验收)
+
+- Recorded the owner decision on C1: closed out, Gate B stays FAIL, both NRTL sets are used for
+  sensitivity.
+- Froze tolerances, 30 scenarios and parameter applicability (`configs/c2/frozen.json`), ADR 0002
+  (column, enthalpy, non-volatile residue) and ADR 0003 (reduced-order dehydration) before any
+  flowsheet run.
+- Added `simulate(scenario) -> RunResult`: preheater and equilibrium-stage column solved together
+  with the C1 property package, then a reduced-order dehydration unit. The latter is not a
+  rigorous adsorption or membrane design.
+- Added `fabchem.verify`, an independent check of every result (balances per unit, stage and
+  flowsheet, phase equilibrium, azeotrope limit). A run is a success only if it passes.
+- Added `make evidence-c2` (`scripts/c2_evidence.py`, `scripts/c2_report.py`) and the committed
+  `evidence/c2-*.json`; `make validate` verifies them again and re-solves both baselines.
+- Finding: three wetter-distillate scenarios predicted to solve are infeasible. They are kept as
+  failures and explained in `docs/c2-gate-evidence.md`.
+- Finding: IPOPT `optimal` was rejected by the verifier in two diagnostic runs with IPA at
+  1e-11 mole fraction in the bottoms. The tolerance was not changed.
+
 - Independently reproduced the frozen Gate B failure and added a reproducible Barbieri
   vs. Marzal(60) binary VLE sensitivity screen at 60/80 kPa (Marzal at 80 kPa is
   extrapolation). No changes to the original benchmark or limits.

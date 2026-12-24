@@ -1,0 +1,857 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-24T04:33:41.559636+00:00",
+  "git_sha": "b803cf23a98f2c237ac4bac2d897664aae257458",
+  "source_tree_clean": true,
+  "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
+  "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
+  "python": "3.11.16",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "pyomo": "6.10.1",
+  "idaes": "2.13.0"
+ },
+ "summary": {
+  "n": 30,
+  "n_success": 23,
+  "success_rate": 0.7666666666666667,
+  "outcomes": {
+   "success": 23,
+   "input_out_of_bounds": 0,
+   "solver_failure": 5,
+   "dehydrator_out_of_range": 2,
+   "verification_failure": 0
+  },
+  "n_as_expected": 27,
+  "wall_time_s": {
+   "all": {
+    "n": 30,
+    "min": 0.11690750019624829,
+    "median": 0.17326629150193185,
+    "p95": 0.3887122875079513,
+    "max": 0.6905256670434028
+   },
+   "success": {
+    "n": 23,
+    "min": 0.11690750019624829,
+    "median": 0.14042400009930134,
+    "p95": 0.17673151267226786,
+    "max": 0.22128895903006196
+   }
+  },
+  "timing_note": "single process, one warm-up run discarded; model build + solve + check"
+ },
+ "scenarios": [
+  {
+   "name": "baseline_marzal",
+   "overrides": {},
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.157873067648906e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17228125012479722,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335655,
+    "column_heating_kW": 228.62195042145288,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.1275221712995,
+    "overall_ipa_recovery_pct": 99.53172114011075,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 296.61033742980356,
+    "total_cooling_kW": 209.2140421778267,
+    "heating_MJ_per_kg_ipa": 2.6820525218391316
+   }
+  },
+  {
+   "name": "baseline_barbieri",
+   "overrides": {
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 7.105427357601002e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.14042400009930134,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.74469339622648,
+    "reflux_ratio": 0.40995614023130167,
+    "column_heating_kW": 238.1111846730841,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129963,
+    "overall_ipa_recovery_pct": 99.53172114011076,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 305.9154125281232,
+    "total_cooling_kW": 218.60531304452303,
+    "heating_MJ_per_kg_ipa": 2.766192206078076
+   }
+  },
+  {
+   "name": "feed_flow_low",
+   "overrides": {
+    "feed_kg_h": 100.0
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 3.765043832260062e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17344087501987815,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.2,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335494,
+    "column_heating_kW": 22.86219504214528,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 40.01275221712995,
+    "overall_ipa_recovery_pct": 99.53172114011075,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 29.661033742980347,
+    "total_cooling_kW": 20.921404217782655,
+    "heating_MJ_per_kg_ipa": 2.6820525218391307
+   }
+  },
+  {
+   "name": "feed_flow_high",
+   "overrides": {
+    "feed_kg_h": 3500.0
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 8.24872510397888e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13716166582889855,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.7446933962264,
+    "reflux_ratio": 0.3301845801033562,
+    "column_heating_kW": 800.1768264750849,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 1400.4463275995474,
+    "overall_ipa_recovery_pct": 99.53172114011069,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 1038.136181004312,
+    "total_cooling_kW": 732.249147622393,
+    "heating_MJ_per_kg_ipa": 2.6820525218391316
+   }
+  },
+  {
+   "name": "feed_ipa_20",
+   "overrides": {
+    "ipa_wt": 0.2,
+    "water_wt": 0.78,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 5,
+   "worst_balance_residual": 5.684341886080802e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17590641719289124,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.20000000000000004,
+    "column_ipa_recovery_pct": 99.25353773584911,
+    "reflux_ratio": 0.46507168940700766,
+    "column_heating_kW": 165.5138243104702,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 199.0786214722243,
+    "overall_ipa_recovery_pct": 99.04161418243159,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 199.3406260468127,
+    "total_cooling_kW": 112.09645414193054,
+    "heating_MJ_per_kg_ipa": 3.6228521702336174
+   }
+  },
+  {
+   "name": "feed_ipa_30",
+   "overrides": {
+    "ipa_wt": 0.3,
+    "water_wt": 0.68,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 4.1631979381165235e-15,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.1332479170523584,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.58097484276735,
+    "reflux_ratio": 0.3340190918786125,
+    "column_heating_kW": 193.40807165411007,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 299.6030718217619,
+    "overall_ipa_recovery_pct": 99.36835215421769,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 244.31566602645665,
+    "total_cooling_kW": 156.99543244802717,
+    "heating_MJ_per_kg_ipa": 2.9504242837472074
+   }
+  },
+  {
+   "name": "feed_ipa_50",
+   "overrides": {
+    "ipa_wt": 0.5,
+    "water_wt": 0.48,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 9.094947017729283e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17309170798398554,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.2,
+    "column_ipa_recovery_pct": 99.84292452830196,
+    "reflux_ratio": 0.32806349858462447,
+    "column_heating_kW": 263.86173516135784,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 500.6519725208373,
+    "overall_ipa_recovery_pct": 99.62974253164663,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 348.93091480571263,
+    "total_cooling_kW": 261.4585578801884,
+    "heating_MJ_per_kg_ipa": 2.5216391438561807
+   }
+  },
+  {
+   "name": "feed_ipa_60",
+   "overrides": {
+    "ipa_wt": 0.6,
+    "water_wt": 0.38,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.307939467780551e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.1349161248654127,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.90841194968549,
+    "reflux_ratio": 0.3254608252119044,
+    "column_heating_kW": 298.88810178349485,
+    "product_ipa_wt_pct": 99.50000000000001,
+    "product_kg_h": 601.1764228703742,
+    "overall_ipa_recovery_pct": 99.69509012600372,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 401.0380740638536,
+    "total_cooling_kW": 313.4896554647821,
+    "heating_MJ_per_kg_ipa": 2.413587711633453
+   }
+  },
+  {
+   "name": "nonvolatile_0",
+   "overrides": {
+    "ipa_wt": 0.4,
+    "water_wt": 0.6,
+    "nonvolatile_wt": 0.0
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.205859709835702e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17364908405579627,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.2,
+    "column_ipa_recovery_pct": 99.73466981132074,
+    "reflux_ratio": 0.33038288343521827,
+    "column_heating_kW": 228.63753605117623,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 400.08731239115946,
+    "overall_ipa_recovery_pct": 99.52171895730093,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 296.6190907424724,
+    "total_cooling_kW": 209.21666745375043,
+    "heating_MJ_per_kg_ipa": 2.682401233270109
+   }
+  },
+  {
+   "name": "nonvolatile_5",
+   "overrides": {
+    "ipa_wt": 0.4,
+    "water_wt": 0.55,
+    "nonvolatile_wt": 0.05
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 5.123752156740064e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13570566708222032,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.2,
+    "column_ipa_recovery_pct": 99.75972877358487,
+    "reflux_ratio": 0.32988509146829315,
+    "column_heating_kW": 228.59832047068977,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 400.1878368415089,
+    "overall_ipa_recovery_pct": 99.54672441432534,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 296.596955954622,
+    "total_cooling_kW": 209.20985275776283,
+    "heating_MJ_per_kg_ipa": 2.681527312221094
+   }
+  },
+  {
+   "name": "feed_T_cold",
+   "overrides": {
+    "feed_T_K": 283.15
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.157873067648906e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.1765876249410212,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335655,
+    "column_heating_kW": 243.53230097164172,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.1275221712995,
+    "overall_ipa_recovery_pct": 99.53172114011075,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 311.5206879799924,
+    "total_cooling_kW": 209.2140421778267,
+    "heating_MJ_per_kg_ipa": 2.816877031467369
+   }
+  },
+  {
+   "name": "feed_T_warm",
+   "overrides": {
+    "feed_T_K": 313.15
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.157873067648906e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13476316700689495,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335655,
+    "column_heating_kW": 213.37143528100827,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.1275221712995,
+    "overall_ipa_recovery_pct": 99.53172114011075,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 281.35982228935893,
+    "total_cooling_kW": 209.2140421778267,
+    "heating_MJ_per_kg_ipa": 2.5441521271792333
+   }
+  },
+  {
+   "name": "p80_barbieri",
+   "overrides": {
+    "column_pressure_kPa": 80.0,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 4.10375316172547e-16,
+   "vle_extrapolated": false,
+   "wall_time_s": 0.17374604102224112,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.7446933962264,
+    "reflux_ratio": 0.38323018364060074,
+    "column_heating_kW": 230.19747461381684,
+    "product_ipa_wt_pct": 99.50000000000001,
+    "product_kg_h": 400.12752217129923,
+    "overall_ipa_recovery_pct": 99.53172114011069,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 300.77701068844107,
+    "total_cooling_kW": 217.486541472134,
+    "heating_MJ_per_kg_ipa": 2.719729012206409
+   }
+  },
+  {
+   "name": "p60_barbieri",
+   "overrides": {
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 5.075583910879633e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13627383392304182,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622641,
+    "reflux_ratio": 0.3564346804940013,
+    "column_heating_kW": 221.4072486454129,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129935,
+    "overall_ipa_recovery_pct": 99.53172114011072,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 295.13504858331106,
+    "total_cooling_kW": 216.5229785845665,
+    "heating_MJ_per_kg_ipa": 2.6687124535007767
+   }
+  },
+  {
+   "name": "p60_marzal60",
+   "overrides": {
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "marzal1996_60kpa"
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 7.105427357601002e-16,
+   "vle_extrapolated": false,
+   "wall_time_s": 0.17364062508568168,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622648,
+    "reflux_ratio": 0.3798842466545327,
+    "column_heating_kW": 224.2747737524309,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129963,
+    "overall_ipa_recovery_pct": 99.53172114011076,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 298.1199662229433,
+    "total_cooling_kW": 219.45497245950182,
+    "heating_MJ_per_kg_ipa": 2.695703103766807
+   }
+  },
+  {
+   "name": "p80_marzal100",
+   "overrides": {
+    "column_pressure_kPa": 80.0
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 4.566878267949091e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13752804207615554,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.74469339622641,
+    "reflux_ratio": 0.34839374339531215,
+    "column_heating_kW": 226.00713826539084,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129935,
+    "overall_ipa_recovery_pct": 99.53172114011072,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 296.7259374558181,
+    "total_cooling_kW": 213.3638452111024,
+    "heating_MJ_per_kg_ipa": 2.6830978169693815
+   }
+  },
+  {
+   "name": "distillate_80",
+   "overrides": {
+    "distillate_ipa_wt": 0.8
+   },
+   "expected": "success",
+   "status": "solver_failure",
+   "as_expected": false,
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)",
+   "termination_condition": "infeasible",
+   "ipopt_iterations": 85,
+   "worst_balance_residual": null,
+   "vle_extrapolated": null,
+   "wall_time_s": 0.2748384999576956,
+   "kpis": {}
+  },
+  {
+   "name": "distillate_75",
+   "overrides": {
+    "distillate_ipa_wt": 0.75
+   },
+   "expected": "success",
+   "status": "solver_failure",
+   "as_expected": false,
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)",
+   "termination_condition": "infeasible",
+   "ipopt_iterations": 58,
+   "worst_balance_residual": null,
+   "vle_extrapolated": null,
+   "wall_time_s": 0.17435645801015198,
+   "kpis": {}
+  },
+  {
+   "name": "distillate_68_too_wet",
+   "overrides": {
+    "distillate_ipa_wt": 0.68
+   },
+   "expected": "dehydrator_out_of_range",
+   "status": "solver_failure",
+   "as_expected": false,
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)",
+   "termination_condition": "infeasible",
+   "ipopt_iterations": 72,
+   "worst_balance_residual": null,
+   "vle_extrapolated": null,
+   "wall_time_s": 0.2254191250540316,
+   "kpis": {}
+  },
+  {
+   "name": "distillate_865_too_dry",
+   "overrides": {
+    "distillate_ipa_wt": 0.865
+   },
+   "expected": "dehydrator_out_of_range",
+   "status": "dehydrator_out_of_range",
+   "as_expected": true,
+   "detail": "distillate water 13.50 wt% outside the tabulated 15-30 wt% (20mbar)",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 9.947598300641404e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13103741593658924,
+   "kpis": {
+    "distillate_ipa_wt_pct": 86.49999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999993,
+    "column_ipa_recovery_pct": 99.74061413673243,
+    "reflux_ratio": 0.7708333353751377,
+    "column_heating_kW": 272.094235959966
+   }
+  },
+  {
+   "name": "distillate_90_marzal",
+   "overrides": {
+    "distillate_ipa_wt": 0.9
+   },
+   "expected": "solver_failure",
+   "status": "solver_failure",
+   "as_expected": true,
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)",
+   "termination_condition": "infeasible",
+   "ipopt_iterations": 252,
+   "worst_balance_residual": null,
+   "vle_extrapolated": null,
+   "wall_time_s": 0.4818817500490695,
+   "kpis": {}
+  },
+  {
+   "name": "distillate_90_barbieri",
+   "overrides": {
+    "distillate_ipa_wt": 0.9,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "solver_failure",
+   "status": "solver_failure",
+   "as_expected": true,
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)",
+   "termination_condition": "infeasible",
+   "ipopt_iterations": 384,
+   "worst_balance_residual": null,
+   "vle_extrapolated": null,
+   "wall_time_s": 0.6905256670434028,
+   "kpis": {}
+  },
+  {
+   "name": "bottoms_005pct",
+   "overrides": {
+    "bottoms_ipa_wt": 0.0005
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 1.3208068465749086e-13,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17674750019796193,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.04999999999999999,
+    "column_ipa_recovery_pct": 99.93628605061805,
+    "reflux_ratio": 0.3302144709835166,
+    "column_heating_kW": 229.04650725714964,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.8960993402462,
+    "overall_ipa_recovery_pct": 99.72290471088623,
+    "dehydrator_ipa_recovery_pct": 99.7864826199127,
+    "total_heating_kW": 297.1654884363901,
+    "total_cooling_kW": 209.61947890116556,
+    "heating_MJ_per_kg_ipa": 2.6819208723224754
+   }
+  },
+  {
+   "name": "bottoms_1pct",
+   "overrides": {
+    "bottoms_ipa_wt": 0.01
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 3,
+   "worst_balance_residual": 5.418308368521897e-15,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13405287498608232,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.9999999999999998,
+    "column_ipa_recovery_pct": 98.71130952380946,
+    "reflux_ratio": 0.33018334737567245,
+    "column_heating_kW": 226.3790681637726,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 395.98208531402776,
+    "overall_ipa_recovery_pct": 98.5005437218644,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 293.6630758186575,
+    "total_cooling_kW": 207.0463786836895,
+    "heating_MJ_per_kg_ipa": 2.683201109864789
+   }
+  },
+  {
+   "name": "short_column",
+   "overrides": {
+    "n_trays": 12,
+    "feed_tray": 9
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 3.939043088295266e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.11690750019624829,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622641,
+    "reflux_ratio": 0.3786471101792805,
+    "column_heating_kW": 234.40218349348262,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129935,
+    "overall_ipa_recovery_pct": 99.53172114011072,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 302.3905705018333,
+    "total_cooling_kW": 214.99427524985634,
+    "heating_MJ_per_kg_ipa": 2.7343193741073017
+   }
+  },
+  {
+   "name": "tall_column",
+   "overrides": {
+    "n_trays": 40,
+    "feed_tray": 30
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 5.702693997402479e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.22128895903006196,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622641,
+    "reflux_ratio": 0.3087782416679643,
+    "column_heating_kW": 226.06876912486223,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129935,
+    "overall_ipa_recovery_pct": 99.53172114011072,
+    "dehydrator_ipa_recovery_pct": 99.78648261991273,
+    "total_heating_kW": 294.05715613321286,
+    "total_cooling_kW": 206.66086088123598,
+    "heating_MJ_per_kg_ipa": 2.658965779837586
+   }
+  },
+  {
+   "name": "subcooled_feed",
+   "overrides": {
+    "feed_subcooling_K": 20.0
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 2.1302177903816705e-14,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17403133306652308,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.74469339622648,
+    "reflux_ratio": 0.3295841010181815,
+    "column_heating_kW": 228.5503299538102,
+    "product_ipa_wt_pct": 99.49999999999999,
+    "product_kg_h": 400.12752217129963,
+    "overall_ipa_recovery_pct": 99.53172114011076,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 296.5387169621609,
+    "total_cooling_kW": 209.142421710184,
+    "heating_MJ_per_kg_ipa": 2.6814049049774904
+   }
+  },
+  {
+   "name": "pervaporation_50mbar",
+   "overrides": {
+    "pervaporation_case": "50mbar"
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.157873067648906e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.13624083390459418,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335655,
+    "column_heating_kW": 228.62195042145288,
+    "product_ipa_wt_pct": 99.50000000000001,
+    "product_kg_h": 399.71631962484344,
+    "overall_ipa_recovery_pct": 99.42943450667981,
+    "dehydrator_ipa_recovery_pct": 99.6839341735261,
+    "total_heating_kW": 296.67475997156816,
+    "total_cooling_kW": 208.11952341687282,
+    "heating_MJ_per_kg_ipa": 2.6853947756936445
+   }
+  },
+  {
+   "name": "product_998",
+   "overrides": {
+    "product_ipa_wt": 0.998
+   },
+   "expected": "dehydrator_out_of_range",
+   "status": "dehydrator_out_of_range",
+   "as_expected": true,
+   "detail": "product 99.8 wt% IPA: performance data exist only for 99.5 wt%",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 4,
+   "worst_balance_residual": 6.157873067648906e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.17668679193593562,
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.0,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+    "column_ipa_recovery_pct": 99.74469339622645,
+    "reflux_ratio": 0.33018458010335655,
+    "column_heating_kW": 228.62195042145288
+   }
+  },
+  {
+   "name": "combined_stress",
+   "overrides": {
+    "ipa_wt": 0.2,
+    "water_wt": 0.75,
+    "nonvolatile_wt": 0.05,
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "barbieri2024",
+    "feed_T_K": 283.15
+   },
+   "expected": "success",
+   "status": "success",
+   "as_expected": true,
+   "detail": "",
+   "termination_condition": "optimal",
+   "ipopt_iterations": 5,
+   "worst_balance_residual": 4.667221548964636e-16,
+   "vle_extrapolated": true,
+   "wall_time_s": 0.1346199580002576,
+   "kpis": {
+    "distillate_ipa_wt_pct": 84.99999999999999,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
+    "column_ipa_recovery_pct": 99.283608490566,
+    "reflux_ratio": 0.40337421977225324,
+    "column_heating_kW": 164.62054265010846,
+    "product_ipa_wt_pct": 99.5,
+    "product_kg_h": 199.13893614243383,
+    "overall_ipa_recovery_pct": 99.07162073086083,
+    "dehydrator_ipa_recovery_pct": 99.78648261991272,
+    "total_heating_kW": 201.31403367537632,
+    "total_cooling_kW": 110.61934171361816,
+    "heating_MJ_per_kg_ipa": 3.657609090700992
+   }
+  }
+ ]
+}
