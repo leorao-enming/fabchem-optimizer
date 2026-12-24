@@ -1,7 +1,7 @@
 # Demo video
 
-`fabchem-demo.mp4` is a **draft**, built by `make demo`: screenshots of the real dashboard on the frozen cases, numbers from the case manifests, English subtitles.
-The narration is a macOS computer voice. Record your own voice before publishing; Apple limits the use of its system voices, so check its terms first if you keep them.
+`fabchem-demo.mp4` is a **draft**, built by `make demo`: screenshots of the real dashboard on the frozen cases, numbers from the case manifests. **It has no sound**; the text is shown below the picture and is also in `fabchem-demo.srt`.
+A version with the owner's narration follows after v1.0.0. The table is the script for it.
 
 Length 153 s: Problem 19 s, Architecture 24 s, Demo 74 s, Results 21 s, Limits 15 s.
 

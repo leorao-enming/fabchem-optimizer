@@ -79,7 +79,7 @@ def test_numbers_written_by_hand_match_the_manifests():
             f"{pct} %",
             f"{overlap} %",
         ],
-        "docs/release/release-notes-draft.md": [saving, f"{pct} %", " and ".join(band)],
+        "docs/release/release-notes.md": [saving, f"{pct} %", " and ".join(band)],
         "docs/interview/introductions.md": [
             f"{saving} thousand",
             f"{pct} percent",

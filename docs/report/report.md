@@ -1,6 +1,6 @@
 # Recovering 99.5 wt% isopropanol from a wet solvent stream
 
-*Technical report of fabchem-optimizer 1.0.0rc1. Screening-level process model, optimization and cost estimate. All results are simulated; nothing here was compared with a real plant.*
+*Technical report of fabchem-optimizer 1.0.0. Screening-level process model, optimization and cost estimate. All results are simulated; nothing here was compared with a real plant.*
 
 ## 1. Executive summary
 
@@ -306,9 +306,9 @@ Ranges used in the Monte Carlo runs (low / most likely / high, or low / high):
 
 | Case | Run | Commit | Input hash |
 | --- | --- | --- | --- |
-| validated-baseline | validated-baseline-20261224T060724Z | fa42a1a3b0cc | eb0d7fb1058a |
-| baseline-vs-optimized | baseline-vs-optimized-20261224T060732Z | fa42a1a3b0cc | 98e9d2014dcd |
-| stress-scenarios | stress-scenarios-20261224T060925Z | fa42a1a3b0cc | 2f87845340a7 |
+| validated-baseline | validated-baseline-20261224T074155Z | 568b7b956eab | eb0d7fb1058a |
+| baseline-vs-optimized | baseline-vs-optimized-20261224T074203Z | 568b7b956eab | 98e9d2014dcd |
+| stress-scenarios | stress-scenarios-20261224T074358Z | 568b7b956eab | 2f87845340a7 |
 
 Case results quoted in the text, with their key in `cases/<case>/manifest.json`:
 

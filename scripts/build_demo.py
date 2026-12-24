@@ -1,8 +1,9 @@
 """Build the draft demo video docs/demo/fabchem-demo.mp4 (macOS: Chrome, node, ffmpeg, say).
 
 Slides and script are here; the demo part is screenshots of the real dashboard running the
-frozen cases (scripts/capture_demo.mjs). Numbers come from the case manifests. The voice is a
-computer voice and marks this as a draft: the owner records the final narration.
+frozen cases (scripts/capture_demo.mjs). Numbers come from the case manifests. The video has
+no sound: `say` only sets how long each part stays on screen, and the text is part of the picture.
+It stays a draft until the owner records the narration.
 """
 
 from __future__ import annotations
@@ -129,6 +130,15 @@ def segments() -> list[tuple[str, str, str]]:
     ]
 
 
+# Picture on top, a band for the text below it.
+FRAME = """<meta charset=utf-8><style>body{{margin:0;width:1280px;height:720px;background:#fff;
+overflow:hidden}}
+img{{display:block;margin:0 auto;height:592px;max-width:1280px;object-fit:contain}}
+p{{margin:0;height:128px;box-sizing:border-box;padding:0 60px;display:flex;align-items:center;
+justify-content:center;text-align:center;border-top:1px solid #ddd;background:#f6f6f6;color:#191919;
+font:20px/1.32 "Helvetica Neue",Arial}}</style><img src="{image}"><p>{words}</p>"""
+
+
 def run(*args: object) -> str:
     return subprocess.run([str(a) for a in args], check=True, capture_output=True, text=True).stdout
 
@@ -167,24 +177,24 @@ def main() -> int:
 
         parts, subs, script, t = [], [], [], 0.0
         lengths: dict[str, float] = {}
+        shot = (chrome, "--headless=new", "--hide-scrollbars", "--window-size=1280,720",
+                "--force-device-scale-factor=1.5")  # fmt: skip
         for i, (section, picture, words) in enumerate(segments()):
             image = work / f"{picture}.png"
             if picture.startswith("<"):
                 page, image = work / f"slide{i}.html", work / f"slide{i}.png"
                 page.write_text(f"<meta charset=utf-8>{STYLE}<body>{picture}", encoding="utf-8")
-                run(chrome, "--headless=new", "--hide-scrollbars", "--window-size=1280,720",
-                    "--force-device-scale-factor=1.5", f"--screenshot={image}",
-                    page.as_uri())  # fmt: skip
+                run(*shot, f"--screenshot={image}", page.as_uri())
+            page, frame = work / f"frame{i}.html", work / f"frame{i}.png"
+            page.write_text(FRAME.format(image=image.as_uri(), words=words), encoding="utf-8")
+            run(*shot, f"--screenshot={frame}", page.as_uri())
             voice, clip = work / f"{i}.aiff", work / f"{i}.mp4"
             run("say", "-v", "Samantha", "-r", 148, "-o", voice, words)
             probe = ("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0")
             length = round(float(run(*probe, voice)) + 1.4, 2)
-            run("ffmpeg", "-y", "-loop", 1, "-framerate", 25, "-i", image, "-i", voice,
-                "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,"
-                "pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,format=yuv420p",
-                "-af", "adelay=300:all=1,apad", "-t", length, "-c:v", "libx264", "-tune",
-                "stillimage", "-crf", 24, "-c:a", "aac", "-b:a", "96k", "-ar", 44100, "-ac", 1,
-                clip)  # fmt: skip
+            run("ffmpeg", "-y", "-loop", 1, "-framerate", 25, "-i", frame, "-an",
+                "-vf", "scale=1920:1080,format=yuv420p", "-t", length, "-c:v", "libx264", "-tune",
+                "stillimage", "-crf", 24, clip)  # fmt: skip
             parts.append(f"file '{clip}'")
             subs.append(f"{i + 1}\n{stamp(t)} --> {stamp(t + length)}\n{words}\n")
             script.append(f"| {stamp(t)[3:8]} | {section} | {words} |")
@@ -192,16 +202,16 @@ def main() -> int:
             t += length
         (work / "list.txt").write_text("\n".join(parts), encoding="utf-8")
         (OUT / "fabchem-demo.srt").write_text("\n".join(subs), encoding="utf-8")
-        run("ffmpeg", "-y", "-f", "concat", "-safe", 0, "-i", work / "list.txt",
-            "-i", OUT / "fabchem-demo.srt", "-c", "copy", "-c:s", "mov_text", "-metadata:s:s:0",
-            "language=eng", "-movflags", "+faststart", OUT / "fabchem-demo.mp4")  # fmt: skip
+        run("ffmpeg", "-y", "-f", "concat", "-safe", 0, "-i", work / "list.txt", "-c", "copy",
+            "-movflags", "+faststart", OUT / "fabchem-demo.mp4")  # fmt: skip
     head = [
         "# Demo video",
         "",
         "`fabchem-demo.mp4` is a **draft**, built by `make demo`: screenshots of the real "
-        "dashboard on the frozen cases, numbers from the case manifests, English subtitles.",
-        "The narration is a macOS computer voice. Record your own voice before publishing; Apple "
-        "limits the use of its system voices, so check its terms first if you keep them.",
+        "dashboard on the frozen cases, numbers from the case manifests. **It has no sound**; the "
+        "text is shown below the picture and is also in `fabchem-demo.srt`.",
+        "A version with the owner's narration follows after v1.0.0. "
+        "The table is the script for it.",
         "",
         f"Length {t:.0f} s: " + ", ".join(f"{k} {v:.0f} s" for k, v in lengths.items()) + ".",
         "",

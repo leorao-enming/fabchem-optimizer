@@ -790,7 +790,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 0.17534045805223286
+    "wall_time_s": 0.15095608308911324
    },
    "optimum": {
     "status": "success",
@@ -1538,7 +1538,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 0.20676616695709527
+    "wall_time_s": 0.20391787495464087
    },
    "starts": [
     {
@@ -2309,10 +2309,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.16027033398859203
+      "wall_time_s": 0.1530532909091562
      },
      "objective": 586971.6943094113,
-     "wall_time_s": 0.4268327499739826
+     "wall_time_s": 0.39211650006473064
     },
     {
      "start": [
@@ -3082,10 +3082,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.20676616695709527
+      "wall_time_s": 0.20391787495464087
      },
      "objective": 586971.6943086874,
-     "wall_time_s": 0.8480714589823037
+     "wall_time_s": 0.8503739170264453
     },
     {
      "start": [
@@ -3855,10 +3855,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.23650341713801026
+      "wall_time_s": 0.2524907919578254
      },
      "objective": 586971.6943096266,
-     "wall_time_s": 0.39610637491568923
+     "wall_time_s": 0.40844712499529123
     },
     {
      "start": [
@@ -4628,10 +4628,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.21104820794425905
+      "wall_time_s": 0.21096475003287196
      },
      "objective": 586971.6943094945,
-     "wall_time_s": 0.3995676669292152
+     "wall_time_s": 0.3791132918559015
     },
     {
      "start": [
@@ -5401,10 +5401,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.2098591250833124
+      "wall_time_s": 0.20719041698612273
      },
      "objective": 586971.6943087747,
-     "wall_time_s": 0.5105963330715895
+     "wall_time_s": 0.5363079579547048
     },
     {
      "start": [
@@ -6174,10 +6174,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.20859770802780986
+      "wall_time_s": 0.21544512500986457
      },
      "objective": 586971.6943096718,
-     "wall_time_s": 0.3630450409837067
+     "wall_time_s": 0.36761983297765255
     },
     {
      "start": [
@@ -6947,10 +6947,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set marzal1996_100kpa is used outside its fitted range."
       ],
-      "wall_time_s": 0.22290066699497402
+      "wall_time_s": 0.20915183308534324
      },
      "objective": 586971.6943091655,
-     "wall_time_s": 0.49167779204435647
+     "wall_time_s": 0.4018452081363648
     },
     {
      "start": [
@@ -6967,7 +6967,7 @@
       "termination_condition": "maxIterations",
       "exit_message": "Maximum Number of Iterations Exceeded."
      },
-     "wall_time_s": 0.9846740830689669
+     "wall_time_s": 0.9148654171731323
     }
    ],
    "n_verified_starts": 7,
@@ -6976,7 +6976,7 @@
     586971.6943096718
    ],
    "distinct_optima": false,
-   "wall_time_s": 4.59672520798631
+   "wall_time_s": 4.402453707996756
   },
   "barbieri2024": {
    "status": "success",
@@ -7768,7 +7768,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.23369316710159183
+    "wall_time_s": 0.20690087508410215
    },
    "optimum": {
     "status": "success",
@@ -8516,7 +8516,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.22470866702497005
+    "wall_time_s": 0.2116595827974379
    },
    "starts": [
     {
@@ -9287,10 +9287,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.21120720799081028
+      "wall_time_s": 0.2014217919204384
      },
      "objective": 597324.6066466792,
-     "wall_time_s": 0.37639099988155067
+     "wall_time_s": 0.35941954189911485
     },
     {
      "start": [
@@ -10060,10 +10060,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.22470866702497005
+      "wall_time_s": 0.2116595827974379
      },
      "objective": 597324.6066459551,
-     "wall_time_s": 0.4674190408550203
+     "wall_time_s": 0.3956673329230398
     },
     {
      "start": [
@@ -10833,10 +10833,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.21679108287207782
+      "wall_time_s": 0.21115962485782802
      },
      "objective": 597324.6066468942,
-     "wall_time_s": 0.4045360421296209
+     "wall_time_s": 0.3962963339872658
     },
     {
      "start": [
@@ -11606,10 +11606,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.21556145907379687
+      "wall_time_s": 0.20473045809194446
      },
      "objective": 597324.6066467622,
-     "wall_time_s": 0.375592292053625
+     "wall_time_s": 0.3609565000515431
     },
     {
      "start": [
@@ -12379,10 +12379,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.2030177500564605
+      "wall_time_s": 0.2085489579476416
      },
      "objective": 597324.6066460428,
-     "wall_time_s": 0.6102672091219574
+     "wall_time_s": 0.6185446670278907
     },
     {
      "start": [
@@ -13152,10 +13152,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.21504949987865984
+      "wall_time_s": 0.22236716700717807
      },
      "objective": 597324.6066469394,
-     "wall_time_s": 0.37941166711971164
+     "wall_time_s": 0.3928128338884562
     },
     {
      "start": [
@@ -13925,10 +13925,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.2110165001358837
+      "wall_time_s": 0.21817533299326897
      },
      "objective": 597324.6066464335,
-     "wall_time_s": 0.3684463750105351
+     "wall_time_s": 0.37928212503902614
     },
     {
      "start": [
@@ -14698,10 +14698,10 @@
        "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
        "NRTL set barbieri2024 is used outside its fitted range."
       ],
-      "wall_time_s": 0.20868941699154675
+      "wall_time_s": 0.20489104185253382
      },
      "objective": 597324.6066463758,
-     "wall_time_s": 0.39653137512505054
+     "wall_time_s": 0.399156125029549
     }
    ],
    "n_verified_starts": 8,
@@ -14710,7 +14710,7 @@
     597324.6066469394
    ],
    "distinct_optima": false,
-   "wall_time_s": 3.6130698330234736
+   "wall_time_s": 3.5097529999911785
   }
  },
  "monte_carlo": {

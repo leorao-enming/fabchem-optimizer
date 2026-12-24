@@ -6,8 +6,8 @@ This project models the process (IDAES, Pyomo, IPOPT), optimizes the operating p
 
 ![Process](docs/report/figures/stream-diagram.png)
 
-**Status: release candidate 1.0.0rc1.** C1 is closed with Gate B kept as FAIL, C2 is accepted. C3, C4 and C5 material is ready and waits
-for the owner. Nothing is released until a `v1.0.0` tag exists.
+**Version 1.0.0, released on 2026-12-24.** C1 is closed with Gate B kept as FAIL; C2 to C5 are accepted.
+The demo video is a silent draft with text, and the interview rehearsals are planned for after the release.
 
 ## Results
 
@@ -23,7 +23,7 @@ for the owner. Nothing is released until a `v1.0.0` tag exists.
 - The cost distributions overlap by 92 %, but on equal assumptions the optimum is cheaper in all 5,000 draws.
 - At the operating point of a published Aspen Plus study, steam, electricity and cooling water agree within 5 %.
 
-Read more: [report (PDF)](docs/report/report.pdf), [cases](cases/), [draft demo video](docs/demo/).
+Read more: [report (PDF)](docs/report/report.pdf), [cases](cases/), [demo video, silent draft](docs/demo/).
 
 ## Limits
 
@@ -123,7 +123,7 @@ not guaranteed there (section 5.6 of the Overview doc).
 | C2 | Baseline flowsheet, mass/energy closure | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
 | C3 | Optimization + TEA | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c3-gate-evidence.md`, ADR 0004, ADR 0005 |
 | C4 | Dashboard + 3 cases | ✅ accepted by the owner (2026-12-24): `docs/c4-gate-evidence.md`, ADR 0006 |
-| C5 | v1.0.0 release | Material prepared, **not released**: `docs/c5-gate-evidence.md` |
+| C5 | v1.0.0 release | ✅ accepted by the owner (2026-12-24); narrated video and rehearsals still open: `docs/c5-gate-evidence.md` |
 
 ## Non-goals (v1)
 
