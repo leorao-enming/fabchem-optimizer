@@ -5,7 +5,7 @@
 - c3-optimization.json   baseline and optimum: 3 objectives, 2 NRTL sets, 8 starts each
 - c3-scans.json          tray count and column pressure, re-optimized at every point
 - c3-literature.json     our model on the published Aspen Plus case; published cost levels
-- c3-monte-carlo.json    cost distributions of baseline and optimum
+- c3-monte-carlo.json    cost distributions of baseline, optimum and the 12-tray optimum
 
 Exit code 0 only if the frozen criteria hold for the main optimization. A miss in the literature
 comparison is recorded and printed; it does not change the exit code (configs/c3/frozen.json).
@@ -208,7 +208,13 @@ def main() -> int:
     if not main_run.ok:
         print("main optimization failed:", main_run.detail)
         return 1
-    designs = {"baseline": main_run.baseline, "optimized": main_run.optimum}
+    # the tray scan's cheapest count under the nominal stage-cost exponent, to test how firm it is
+    short = optimize(Scenario.baseline(basis="c3", n_trays=12, feed_tray=9))
+    designs = {
+        "baseline": main_run.baseline,
+        "optimized": main_run.optimum,
+        "optimized_12_trays": short.optimum,
+    }
     mc, _ = monte_carlo({k: cost_inputs(r) for k, r in designs.items()})
     write("c3-monte-carlo.json", {"provenance": meta, **mc})
     print(json.dumps(mc["against_baseline"], indent=1))

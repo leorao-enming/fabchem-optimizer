@@ -54,8 +54,8 @@ def rank_correlation(x: np.ndarray, y: np.ndarray) -> float:
 def monte_carlo(
     designs: Mapping[str, Mapping[str, float]], n: int | None = None, seed: int | None = None
 ) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
-    """`designs`: name -> cost-model quantities; the first is the reference. Every design sees
-    the same draws. Returns the summary and the samples of cost including lost IPA."""
+    """`designs`: name -> cost-model quantities; each is compared with the ones
+    before it, on the same draws. Returns the summary and the samples of cost including lost IPA."""
     cfg = frozen_c3()["monte_carlo"]
     n, seed = n or cfg["n"], cfg["seed"] if seed is None else seed
     d = draws(n, seed)
@@ -75,18 +75,18 @@ def monte_carlo(
             "lcos_EUR_t": summary(np.asarray(c["tac_EUR_yr"]) / product, lcos_nominal),
             "rank_correlation": {k: rank_correlation(v, total) for k, v in d.items()},
         }
-    ref = next(iter(designs))
-    out["against_" + ref] = {
-        name: {
-            "overlap": overlap(samples[ref], x),
-            "probability_cheaper_same_draw": float((x < samples[ref]).mean()),
-            "saving_EUR_yr": summary(
-                samples[ref] - x,
-                out["designs"][ref]["tac_with_loss_EUR_yr"]["nominal"]
-                - out["designs"][name]["tac_with_loss_EUR_yr"]["nominal"],
-            ),
+    for ref in list(designs)[:-1]:
+        later = list(designs)[list(designs).index(ref) + 1 :]
+        out["against_" + ref] = {
+            name: {
+                "overlap": overlap(samples[ref], samples[name]),
+                "probability_cheaper_same_draw": float((samples[name] < samples[ref]).mean()),
+                "saving_EUR_yr": summary(
+                    samples[ref] - samples[name],
+                    out["designs"][ref]["tac_with_loss_EUR_yr"]["nominal"]
+                    - out["designs"][name]["tac_with_loss_EUR_yr"]["nominal"],
+                ),
+            }
+            for name in later
         }
-        for name, x in samples.items()
-        if name != ref
-    }
     return out, samples
