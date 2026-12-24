@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T04:35:43.375296+00:00",
-  "git_sha": "f0e5c505e23ab902e14bae74209bdb06d48382fb",
+  "timestamp_utc": "2026-12-24T04:44:13.819389+00:00",
+  "git_sha": "ebad9b110d2b5c8963948be728f3b5bc028000a8",
   "source_tree_clean": true,
   "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -810,7 +810,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 1.5737483748234808
+    "wall_time_s": 1.460448500001803
    },
    "barbieri2024": {
     "status": "success",
@@ -1481,7 +1481,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.16800229088403285
+    "wall_time_s": 0.1693582080770284
    }
   }
  },
@@ -2269,7 +2269,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set marzal1996_100kpa is used outside its fitted range."
     ],
-    "wall_time_s": 0.13566391682252288
+    "wall_time_s": 0.17749504186213017
    },
    "barbieri2024": {
     "status": "success",
@@ -2940,7 +2940,7 @@
      "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
      "NRTL set barbieri2024 is used outside its fitted range."
     ],
-    "wall_time_s": 0.18489658297039568
+    "wall_time_s": 0.1403282501269132
    }
   }
  }

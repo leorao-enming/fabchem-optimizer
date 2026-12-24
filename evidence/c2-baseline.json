@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T04:35:43.375296+00:00",
-  "git_sha": "f0e5c505e23ab902e14bae74209bdb06d48382fb",
+  "timestamp_utc": "2026-12-24T04:44:13.819389+00:00",
+  "git_sha": "ebad9b110d2b5c8963948be728f3b5bc028000a8",
   "source_tree_clean": true,
   "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -11,6 +11,28 @@
   "idaes": "2.13.0"
  },
  "dehydrator": "reduced-order separator (literature pervaporation split, ADR 0003); not a rigorous adsorption or membrane design",
+ "ipa_cp_check": {
+  "marzal1996_100kpa": {
+   "measured_mean_cp_J_mol_K": 180.3,
+   "model_mean_cp_J_mol_K": 242.7442069173857,
+   "T_range_K": [
+    353.0802739171816,
+    403.15
+   ],
+   "excess_heating_kW": 5.766020417132318,
+   "excess_pct_of_total_heating": 1.9439714971151056
+  },
+  "barbieri2024": {
+   "measured_mean_cp_J_mol_K": 180.3,
+   "model_mean_cp_J_mol_K": 242.95781078261194,
+   "T_range_K": [
+    353.464675799223,
+    403.15
+   ],
+   "excess_heating_kW": 5.741325255586741,
+   "excess_pct_of_total_heating": 1.8767688780829022
+  }
+ },
  "results": {
   "marzal1996_100kpa": {
    "status": "success",
@@ -681,7 +703,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set marzal1996_100kpa is used outside its fitted range."
    ],
-   "wall_time_s": 1.5737483748234808
+   "wall_time_s": 1.460448500001803
   },
   "barbieri2024": {
    "status": "success",
@@ -1352,7 +1374,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set barbieri2024 is used outside its fitted range."
    ],
-   "wall_time_s": 0.16800229088403285
+   "wall_time_s": 0.1693582080770284
   }
  }
 }

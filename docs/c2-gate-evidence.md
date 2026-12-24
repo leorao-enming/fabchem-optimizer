@@ -6,7 +6,7 @@ Every number between `c2:` markers is written by `scripts/c2_report.py` from `ev
 a unit test fails if they differ. Rebuild with `make evidence-c2` (needs IPOPT).
 
 <!-- c2:provenance -->
-Generated at commit `f0e5c505e23a` (source tree clean: yes), 2026-12-24, macOS-27.0.1-arm64-arm-64bit, Python 3.11.16, Pyomo 6.10.1, IDAES 2.13.0, IPOPT 3.13.2.0. Frozen config `sha256:8011c46014e89155...`.
+Generated at commit `ebad9b110d2b` (source tree clean: yes), 2026-12-24, macOS-27.0.1-arm64-arm-64bit, Python 3.11.16, Pyomo 6.10.1, IDAES 2.13.0, IPOPT 3.13.2.0. Frozen config `sha256:8011c46014e89155...`.
 <!-- /c2:provenance -->
 
 ## What was frozen first
@@ -109,8 +109,8 @@ Each start is a new Python process that receives only the scenario.
 <!-- c2:cold -->
 | Set | Verified | IPOPT iterations | Worst residual | KPI spread | Process s |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| marzal1996_100kpa | 10/10 | 4 | 6.2e-16 | 0.0e+00 | 1.47-1.54 |
-| barbieri2024 | 10/10 | 4 | 7.1e-16 | 0.0e+00 | 1.48-1.52 |
+| marzal1996_100kpa | 10/10 | 4 | 6.2e-16 | 0.0e+00 | 1.48-1.68 |
+| barbieri2024 | 10/10 | 4 | 7.1e-16 | 0.0e+00 | 1.48-1.56 |
 <!-- /c2:cold -->
 
 The runs are deterministic on one machine, so a spread of zero is expected. This shows
@@ -178,8 +178,8 @@ The differences above are a spread between two published fits, not a confidence 
 <!-- c2:scenario-summary -->
 - Success: 23/30 (76.7 %). Outcome as predicted beforehand: 27/30.
 - Failures: `input_out_of_bounds` 0, `solver_failure` 5, `dehydrator_out_of_range` 2, `verification_failure` 0.
-- Wall time, all (30): min 0.13 s, median 0.17 s, p95 0.37 s, max 0.77 s.
-- Wall time, successful (23): min 0.13 s, median 0.15 s, p95 0.18 s, max 0.23 s.
+- Wall time, all (30): min 0.12 s, median 0.17 s, p95 0.38 s, max 0.73 s.
+- Wall time, successful (23): min 0.12 s, median 0.14 s, p95 0.18 s, max 0.22 s.
 - `distillate_80`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
 - `distillate_75`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
 - `distillate_68_too_wet`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
@@ -192,34 +192,34 @@ The differences above are a spread between two published fits, not a confidence 
 <!-- c2:scenarios -->
 | Scenario | Outcome | Reflux | Recovery % | MJ/kg IPA | VLE extrap. | s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| baseline_marzal | success | 0.330 | 99.53 | 2.682 | yes | 0.17 |
-| baseline_barbieri | success | 0.410 | 99.53 | 2.766 | yes | 0.13 |
+| baseline_marzal | success | 0.330 | 99.53 | 2.682 | yes | 0.18 |
+| baseline_barbieri | success | 0.410 | 99.53 | 2.766 | yes | 0.14 |
 | feed_flow_low | success | 0.330 | 99.53 | 2.682 | yes | 0.17 |
-| feed_flow_high | success | 0.330 | 99.53 | 2.682 | yes | 0.13 |
+| feed_flow_high | success | 0.330 | 99.53 | 2.682 | yes | 0.14 |
 | feed_ipa_20 | success | 0.465 | 99.04 | 3.623 | yes | 0.17 |
-| feed_ipa_30 | success | 0.334 | 99.37 | 2.950 | yes | 0.13 |
-| feed_ipa_50 | success | 0.328 | 99.63 | 2.522 | yes | 0.18 |
-| feed_ipa_60 | success | 0.325 | 99.70 | 2.414 | yes | 0.13 |
+| feed_ipa_30 | success | 0.334 | 99.37 | 2.950 | yes | 0.14 |
+| feed_ipa_50 | success | 0.328 | 99.63 | 2.522 | yes | 0.17 |
+| feed_ipa_60 | success | 0.325 | 99.70 | 2.414 | yes | 0.14 |
 | nonvolatile_0 | success | 0.330 | 99.52 | 2.682 | yes | 0.17 |
-| nonvolatile_5 | success | 0.330 | 99.55 | 2.682 | yes | 0.13 |
-| feed_T_cold | success | 0.330 | 99.53 | 2.817 | yes | 0.17 |
-| feed_T_warm | success | 0.330 | 99.53 | 2.544 | yes | 0.14 |
-| p80_barbieri | success | 0.383 | 99.53 | 2.720 | no | 0.17 |
-| p60_barbieri | success | 0.356 | 99.53 | 2.669 | yes | 0.14 |
+| nonvolatile_5 | success | 0.330 | 99.55 | 2.682 | yes | 0.14 |
+| feed_T_cold | success | 0.330 | 99.53 | 2.817 | yes | 0.18 |
+| feed_T_warm | success | 0.330 | 99.53 | 2.544 | yes | 0.13 |
+| p80_barbieri | success | 0.383 | 99.53 | 2.720 | no | 0.18 |
+| p60_barbieri | success | 0.356 | 99.53 | 2.669 | yes | 0.13 |
 | p60_marzal60 | success | 0.380 | 99.53 | 2.696 | no | 0.18 |
-| p80_marzal100 | success | 0.348 | 99.53 | 2.683 | yes | 0.14 |
-| distillate_80 | solver_failure (**not as predicted**) | - | - | - | - | 0.28 |
+| p80_marzal100 | success | 0.348 | 99.53 | 2.683 | yes | 0.13 |
+| distillate_80 | solver_failure (**not as predicted**) | - | - | - | - | 0.31 |
 | distillate_75 | solver_failure (**not as predicted**) | - | - | - | - | 0.18 |
 | distillate_68_too_wet | solver_failure (**not as predicted**) | - | - | - | - | 0.23 |
 | distillate_865_too_dry | dehydrator_out_of_range | 0.771 | - | - | yes | 0.14 |
 | distillate_90_marzal | solver_failure | - | - | - | - | 0.44 |
-| distillate_90_barbieri | solver_failure | - | - | - | - | 0.77 |
-| bottoms_005pct | success | 0.330 | 99.72 | 2.682 | yes | 0.15 |
+| distillate_90_barbieri | solver_failure | - | - | - | - | 0.73 |
+| bottoms_005pct | success | 0.330 | 99.72 | 2.682 | yes | 0.14 |
 | bottoms_1pct | success | 0.330 | 98.50 | 2.683 | yes | 0.18 |
-| short_column | success | 0.379 | 99.53 | 2.734 | yes | 0.13 |
-| tall_column | success | 0.309 | 99.53 | 2.659 | yes | 0.23 |
-| subcooled_feed | success | 0.330 | 99.53 | 2.681 | yes | 0.18 |
-| pervaporation_50mbar | success | 0.330 | 99.43 | 2.685 | yes | 0.14 |
+| short_column | success | 0.379 | 99.53 | 2.734 | yes | 0.12 |
+| tall_column | success | 0.309 | 99.53 | 2.659 | yes | 0.22 |
+| subcooled_feed | success | 0.330 | 99.53 | 2.681 | yes | 0.17 |
+| pervaporation_50mbar | success | 0.330 | 99.43 | 2.685 | yes | 0.13 |
 | product_998 | dehydrator_out_of_range | 0.330 | - | - | yes | 0.18 |
 | combined_stress | success | 0.403 | 99.07 | 3.658 | yes | 0.14 |
 <!-- /c2:scenarios -->
@@ -254,6 +254,7 @@ distillate flow that the balance dictates (added after seeing the failures; it c
   estimate of the bias. Both parameter sets carry nearly the same bias, so it largely cancels in their comparison.
 
 <!-- c2:cp-check -->
+Between 353.1 and 403.1 K the model's mean IPA liquid heat capacity is 243 J/mol/K; the measured mean for 21-81 C is 180.3. Using the measured value would lower the dehydrator feed heating by 5.8 kW (1.9 % of total heating).
 <!-- /c2:cp-check -->
 
 - `open`: tray count and feed tray have no source (design assumption, tested at 12 and 40 trays); residue identity;
