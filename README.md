@@ -7,7 +7,7 @@ This project models the process (IDAES, Pyomo, IPOPT), optimizes the operating p
 ![Process](docs/report/figures/stream-diagram.png)
 
 **Version 1.0.0; released once the tag `v1.0.0` exists.** C1 is closed with Gate B kept as FAIL; C2, C3 and C4 are accepted.
-The demo video is still a draft with a computer voice, and the interview rehearsals are planned for after the release.
+The demo video is a silent draft with text, and the interview rehearsals are planned for after the release.
 
 ## Results
 
@@ -23,7 +23,7 @@ The demo video is still a draft with a computer voice, and the interview rehears
 - The cost distributions overlap by 92 %, but on equal assumptions the optimum is cheaper in all 5,000 draws.
 - At the operating point of a published Aspen Plus study, steam, electricity and cooling water agree within 5 %.
 
-Read more: [report (PDF)](docs/report/report.pdf), [cases](cases/), [draft demo video](docs/demo/).
+Read more: [report (PDF)](docs/report/report.pdf), [cases](cases/), [demo video, silent draft](docs/demo/).
 
 ## Limits
 

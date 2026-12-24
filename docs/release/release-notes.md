@@ -11,7 +11,7 @@ azeotrope, then a reduced-order membrane model, with optimization, cost estimate
 - Two published NRTL parameter sets, tested against data of other laboratories
 - Cost model with sources and ranges for every value, 5,000-draw Monte Carlo
 - Three frozen cases with manifest, data, figures and conclusion (`cases/`)
-- Dashboard with four pages, technical report (PDF), draft demo video, interview package
+- Dashboard with four pages, technical report (PDF), silent draft demo video, interview package
 - Lock file, license list, SBOM, PDF checksum
 
 **Main results.** Baseline 293 kW heating and 99.53 % recovery. The optimum costs 13.8 k€/yr (2.3 %) less. The cost itself is
@@ -27,7 +27,7 @@ uncertain between 519 and 778 k€/yr (5-95 %).
 
 **Not finished in this release** (owner decision, 2026-12-24)
 
-- The demo video is a draft with a computer voice. A version with the owner's narration follows later.
+- The demo video is a silent draft with text. A version with the owner's narration follows later.
 - The two interview rehearsals have not been done.
 
 **Note.** Most of the code was written with an AI assistant under the owner's direction.

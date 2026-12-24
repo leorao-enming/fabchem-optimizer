@@ -11,7 +11,7 @@
 | PDF checksum, case manifests | ready | `docs/release/SHA256SUMS`, `cases/*/manifest.json` |
 | Frozen dependencies, license list, SBOM | ready | `requirements.lock`, `docs/release/licenses.md`, `sbom.json` |
 | CHANGELOG, release notes | ready | `CHANGELOG.md`, `docs/release/release-notes.md` |
-| Demo video, 2-3 minutes | **not finished**: draft with computer voice; moved to after the release | `docs/demo/` |
+| Demo video, 2-3 minutes | **not finished**: silent draft with text; the narrated version is moved to after the release | `docs/demo/` |
 | Resume bullets, introductions, 12 cards | ready | `docs/interview/` |
 | Two rehearsals | **not done**; moved to after the release | - |
 | Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts; repeat on the release commit | run 51534264296; first run failed, see below |
