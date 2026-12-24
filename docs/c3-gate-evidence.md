@@ -3,7 +3,7 @@
 **Status: evidence ready, waiting for the owner's decision.** Written by `scripts/c3_report.py` from
 `evidence/c3-*.json`; a unit test fails if they differ. Rebuild with `make evidence-c3` (needs IPOPT).
 
-Generated at commit `34aa4c1d4279` (source tree clean: yes).
+Generated at commit `153baac94869` (source tree clean: yes).
 Criteria `configs/c3/frozen.json` `sha256:6689636efae6d65f...` and cost basis `configs/cost_basis.json`
 `sha256:651c9f4665bb24ea...` were committed (`261cbc8`) before any optimization or cost result existed.
 

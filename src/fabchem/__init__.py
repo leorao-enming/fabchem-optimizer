@@ -15,7 +15,11 @@ C2 (baseline flowsheet) modules:
   dehydration unit (ADR 0003)
 - `fabchem.verify`: independent verification of a finished result, without Pyomo
 
-No optimization module exists yet (C3). app/ only calls into this package via
+- `fabchem.dehydration`: fitted membrane flux law (ADR 0005)
+- `fabchem.tea`, `fabchem.uncertainty`: screening-level cost model and Monte Carlo
+- `fabchem.optimize`: `optimize(scenario, objective) -> OptimizationResult`
+
+app/ only calls into this package via
 simulate()/optimize(), never touching Pyomo variables directly.
 """
 

@@ -381,6 +381,7 @@ def write_case(name: str, out: dict[str, Any], wall: float) -> None:
 
 def main() -> int:
     logging.disable(logging.WARNING)
+    import idaes  # noqa: F401  (puts the solver on the path)
     from pyomo.environ import SolverFactory
 
     if not SolverFactory("ipopt").available(exception_flag=False):
