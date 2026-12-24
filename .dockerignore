@@ -11,6 +11,5 @@ dist
 build
 htmlcov
 .coverage
-evidence/*.json
 cases/*/results
 .autorun

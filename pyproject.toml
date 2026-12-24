@@ -1,13 +1,11 @@
 [project]
 name = "fabchem-optimizer"
-version = "0.0.0"
+version = "1.0.0rc1"
 description = "Equation-oriented IPA/water recovery-and-dehydration flowsheet (IDAES/Pyomo) with screening-level TEA."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 license = { text = "MIT" }
 authors = [{ name = "Leo", email = "leorao2004@gmail.com" }]
-# Upper bounds keep a re-compile of requirements.lock on the versions ADR 0001 validated
-# (Pyomo 6.10.1, IDAES 2.13.0); Pyomo 6.11.0 is newer and unvalidated. Raise deliberately.
 # Upper bounds keep a re-compile of requirements.lock on the versions ADR 0001 validated
 # (Pyomo 6.10.1, IDAES 2.13.0); Pyomo 6.11.0 is newer and unvalidated. Raise deliberately.
 dependencies = [
@@ -43,6 +41,12 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# long lines are Markdown prose inside the page templates
+"scripts/c3_report.py" = ["E501"]
+"scripts/build_report.py" = ["E501"]
+"scripts/reproduce_cases.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

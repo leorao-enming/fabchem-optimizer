@@ -1,0 +1,46 @@
+{
+ "run_id": "validated-baseline-20261224T060724Z",
+ "case_name": "validated-baseline",
+ "timestamp_utc": "2026-12-24T06:07:24.329214+00:00",
+ "git_sha": "fa42a1a3b0cce59b4e0ffb38dbd29d759b0f80ff",
+ "app_version": "1.0.0rc1",
+ "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
+ "config_hash": "sha256:eb0d7fb1058a055062aae622fdb9f29867b761509272d8f8397ec4cf756fb2ab",
+ "solver": {
+  "name": "ipopt",
+  "version": "3.13.2.0",
+  "termination_condition": "optimal"
+ },
+ "wall_time_s": 2.24,
+ "warnings": [
+  "Dehydration unit: reduced-order separator (fitted pervaporation flux law, ADR 0005); not a rigorous adsorption or membrane design.",
+  "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
+  "NRTL set marzal1996_100kpa is used outside its fitted range."
+ ],
+ "kpis": {
+  "distillate_ipa_wt_pct": 85.0,
+  "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
+  "column_ipa_recovery_pct": 99.74469339622638,
+  "reflux_ratio": 0.33008971815865423,
+  "column_heating_kW": 227.37363557440057,
+  "product_ipa_wt_pct": 99.5,
+  "product_kg_h": 400.13078913486794,
+  "overall_ipa_recovery_pct": 99.5325337972984,
+  "dehydrator_ipa_recovery_pct": 99.7872973571785,
+  "total_heating_kW": 293.0986993262187,
+  "total_cooling_kW": 209.1915169759606,
+  "heating_MJ_per_kg_ipa": 2.650277445270431,
+  "membrane_area_m2": 8.486383957119372,
+  "capital_EUR_yr": 173212.39064756213,
+  "operating_EUR_yr": 401655.1721611927,
+  "ipa_loss_EUR_yr": 25878.92898155883,
+  "tac_EUR_yr": 574867.5628087549,
+  "tac_with_loss_EUR_yr": 600746.4917903137,
+  "lcos_EUR_t": 179.58739317826846,
+  "worst_unit_or_overall_residual": 2.842170943040401e-16,
+  "azeotrope_margin_wt_pct": 2.1941712195114427,
+  "barbieri_total_heating_kW": 302.392732121434,
+  "barbieri_tac_with_loss_EUR_yr": 609031.7012553477,
+  "heating_change_with_barbieri_pct": 3.170956683390469
+ }
+}

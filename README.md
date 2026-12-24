@@ -1,42 +1,81 @@
 # fabchem-optimizer
 
-Equation-oriented IPA/water recovery-and-dehydration flowsheet (IDAES + Pyomo),
-optimized for minimum total annualized cost, with a screening-level TEA layer.
-Built to demonstrate chemical process modeling, thermodynamics, and
-techno-economic analysis competency.
+How should a distillation column and a membrane share the work of drying used isopropanol (IPA), and how sure can we be of the answer?
+This project models the process (IDAES, Pyomo, IPOPT), optimizes the operating point, and estimates cost with uncertainty.
+**Screening level, simulated results only.**
 
-**Status: C1 (thermodynamics) in progress.** An IPA/water property model
-(T-dependent NRTL with three sourced parameter sets) exists and is checked against an
-independent reference; the C1 Gate itself is not passed. No flowsheet or optimization
-exists yet. Nothing in this repo should be treated as a working result until a
-`v1.0.0` tag exists.
+![Process](docs/report/figures/stream-diagram.png)
 
-## What this project demonstrates
+**Status: release candidate 1.0.0rc1.** C1 is closed with Gate B kept as FAIL, C2 is accepted. C3, C4 and C5 material is ready and waits
+for the owner. Nothing is released until a `v1.0.0` tag exists.
 
-- Staged-fidelity modeling: NRTL property model validated against public VLE
-  data *before* any flowsheet/optimization work is allowed to start
-- Equation-oriented flowsheeting (IDAES) and NLP optimization (Pyomo/IPOPT)
-  with independent re-verification of every "optimal" result — solver
-  termination status is never treated as engineering validation on its own
-- Screening-level TEA with honest cost-basis provenance
-- Rigorous parameter provenance: multi-source NRTL comparison + sensitivity
-  analysis, cross-check against a newly published (2024) VLE dataset,
-  Monte Carlo uncertainty quantification instead of point-estimate cost
-  numbers, and independent cross-validation against DWSIM — see
-  `FabChem 差异化维度选择.md` in the planning vault for why
+## Results
 
-## C0 feasibility spike: done (GO) — read its findings before writing flowsheet code
+| | Baseline | Optimized |
+|---|---|---|
+| Distillate, wt% IPA | 85.00 | 83.72 |
+| IPA recovery | 99.53 % | 99.72 % |
+| Heating | 293 kW | 285 kW |
+| Annual cost including lost IPA | 601 k€ | 587 k€ |
+| 5-95 % range of that cost | 532-790 k€ | 519-778 k€ |
 
-Per the Overview doc's risk table, IDAES/IPOPT environment stability is the
-single highest-risk item in this project and was validated *first*.
-`docs/adr/0001-c0-feasibility-spike.md` records **GO** (2026-10-07): the stack
-solves an NRTL flash reliably on Windows 11 and a Debian 12 container. It also
-records seven findings that C1/C2 must respect — notably that IDAES's default
-initialization and default smoothing are not safe near the IPA/water azeotrope,
-and that an IPOPT `optimal` status must always be re-checked independently. The
-spike used placeholder NRTL parameters, so it says nothing about IPA/water
-thermodynamics; that is Gate C1. To re-run it: `idaes get-extensions` then
-`python scripts/c0_flash_spike.py`.
+- The optimum saves 13.8 k€/yr (2.3 %), mostly because less IPA leaves with the waste water.
+- The cost distributions overlap by 92 %, but on equal assumptions the optimum is cheaper in all 5,000 draws.
+- At the operating point of a published Aspen Plus study, steam, electricity and cooling water agree within 5 %.
+
+Read more: [report (PDF)](docs/report/report.pdf), [cases](cases/), [draft demo video](docs/demo/).
+
+## Limits
+
+- No plant data. One of four vapor-liquid checks fails and is reported as failed (Gate B).
+- The membrane is a **reduced-order model** fitted to five published rows, not a membrane design. No product above 99.5 wt%.
+- 20 trays are assumed. About 12 look cheaper, by more than the optimization saves.
+- At 1 atm both NRTL parameter sets are used slightly outside their fitted pressure.
+
+## Quick start
+
+Python 3.11. The solver is a separate download of IDAES binaries.
+
+```bash
+make setup
+.venv/bin/idaes get-extensions
+make test
+make app
+```
+
+```python
+from fabchem.flowsheet import simulate
+from fabchem.optimize import optimize
+from fabchem.scenario import Scenario
+
+base = Scenario.baseline(basis="c3")  # "c3": membrane flux law and cost
+r = simulate(base)
+r.status, r.kpis, r.verification["passed"]
+o = optimize(base)  # eight starts, about 5 s
+o.decisions, o.active, o.optimum["kpis"]["tac_with_loss_EUR_yr"]
+```
+
+A failed or infeasible case returns a status and a reason; it does not raise and does not return numbers.
+
+## How it works
+
+![Architecture](docs/report/figures/architecture.png)
+
+1. Thermodynamics first: two published parameter sets are tested on other laboratories' data, with limits set beforehand.
+2. The column is one equation system. The membrane follows from a fitted flux law, the cost from a sourced cost basis.
+3. A solver's "optimal" is not trusted. `fabchem.verify` recalculates balances, equilibrium, area and cost with separate code.
+4. Inputs, tolerances and starting points were committed before the first result. Decisions are recorded in `docs/adr/`.
+
+### Accepted C2 baseline
+
+<!-- c2:readme -->
+- Baseline (Marzal 1996 set, 1 atm): 400.1 kg/h at 99.5 wt% IPA, overall IPA recovery 99.53 %, 293.1 kW heating (2.65 MJ per kg IPA).
+- Worst normalized mass/component/energy residual over units, column stages and the whole flowsheet: 5.2e-16 (limit 1e-6).
+- Cold starts: 10/10, 10/10 for the two parameter sets. Scenarios: 23/30 succeed; the others are kept as failures.
+- Switching to the Barbieri 2024 set changes total heating by +9.3 kW (+3.2 %). At 1 atm both sets are outside their fitted pressure, so both runs are labelled extrapolated.
+<!-- /c2:readme -->
+
+Details, residuals and failures: `docs/c2-gate-evidence.md`.
 
 ## Repository layout
 
@@ -59,9 +98,13 @@ make setup     # create venv, install pinned deps from requirements.lock + proje
 make lock      # regenerate requirements.lock from pyproject.toml (uv)
 make test      # fast unit tests, no network — PR gate
 make validate  # run engineering validation, write evidence/validation-summary.json
-make cases     # rebuild all frozen case tables/figures from configs
+make evidence-c2  # rebuild evidence/c2-*.json and the generated tables (needs IPOPT)
+make evidence-c3  # rebuild evidence/c3-*.json and docs/c3-gate-evidence.md (needs IPOPT)
+make cases     # rebuild the three frozen cases (needs IPOPT, about 2 min)
+make check-cases  # solve the cases again and compare with the committed results
 make app       # run the Streamlit dashboard
 make report    # build the technical report from evidence + cases only
+make release-files  # report PDF, checksum, license list, SBOM
 ```
 
 Docker/Linux is the reference runtime for anything solver-related (`Dockerfile`; default
@@ -76,11 +119,11 @@ not guaranteed there (section 5.6 of the Overview doc).
 | Gate | Deliverable | Status |
 |---|---|---|
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
-| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | 🟡 close-out material assembled, owner decision pending: VLE comparison and sources done (Gate A pass, Gate B fail, Gate C pass - `docs/model-basis-memo.md`); T-dependent NRTL in IDAES and its initializer checked against an independent reference (CHANGELOG); solver smoke verified locally on macOS and in a Debian 12 container by hand (ADR 0001). The reference-runtime image builds and passes its solver smoke test in CI (GitHub Actions run 47052595990 (2026-12-03)), and the `solver` job ran all solver-dependent tests on Linux. Evidence and open decisions: `docs/c1-gate-evidence.md`. Gate not passed - that is the owner's call |
-| C2 | Baseline flowsheet, mass/energy closure | ⬜ not started |
-| C3 | Optimization + TEA | ⬜ not started |
-| C4 | Scenarios + demo + 3 cases | ⬜ not started |
-| C5 | v1.0.0 release | ⬜ not started |
+| C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | Closed out by owner decision (2026-12-24): Gates A and C pass, **Gate B stays FAIL** as a data-quality finding; both Barbieri 2024 and Marzal 1996 are carried as sensitivity inputs. `docs/c1-gate-evidence.md` |
+| C2 | Baseline flowsheet, mass/energy closure | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
+| C3 | Optimization + TEA | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c3-gate-evidence.md`, ADR 0004, ADR 0005 |
+| C4 | Dashboard + 3 cases | ✅ accepted by the owner (2026-12-24): `docs/c4-gate-evidence.md`, ADR 0006 |
+| C5 | v1.0.0 release | Material prepared, **not released**: `docs/c5-gate-evidence.md` |
 
 ## Non-goals (v1)
 

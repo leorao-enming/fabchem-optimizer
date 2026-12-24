@@ -14,6 +14,12 @@ htmlcov/
 evidence/*.json
 !evidence/validation-summary.schema.json
 !evidence/case-manifest.schema.json
+# Gate C2 evidence is committed so the gate owner can review it; `make evidence-c2` rebuilds it
+!evidence/c2-*.json
+# Same for C3: `make evidence-c3`
+!evidence/c3-*.json
+# C1 gates as data for the report: `python scripts/c1_gates_evidence.py`
+!evidence/c1-gates.json
 cases/*/results/
 
 # IDAES/Pyomo scratch

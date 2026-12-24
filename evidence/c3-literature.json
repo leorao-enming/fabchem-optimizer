@@ -1,0 +1,717 @@
+{
+ "provenance": {
+  "timestamp_utc": "2026-12-24T05:50:11.156841+00:00",
+  "git_sha": "153baac948690e80a2a47dc2854f3fb745ae9595",
+  "source_tree_clean": true,
+  "config_hash": "sha256:6689636efae6d65f6d89a10258348f04e71e7ec0f207e1f7c91c8ae2e7c0b2b3",
+  "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
+  "python": "3.11.16",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "pyomo": "6.10.1",
+  "idaes": "2.13.0",
+  "cost_basis_hash": "sha256:651c9f4665bb24eadcc0fa7a80d997df8656230d11e73c8927e0a99161d6a896"
+ },
+ "check": {
+  "case": "Khan et al. 2025, Membranes 15, 224, D-PV: 1000 kg/h 50/50 wt% IPA/water, 20 C, 1 atm, 10 stages with condenser and reboiler (8 trays), feed stage 8 (tray 7), reflux 0.67, distillate 587 kg/h, product 99.5 wt%",
+  "note": "Independent simulator (Aspen Plus) and independent NRTL parameters. Membrane performance and prices are shared, so area and prices are not independent. The feed preheater is excluded from capital here because the source has none. A miss is reported with its cause, not tuned away.",
+  "status": "success",
+  "detail": "",
+  "comparison": {
+   "distillate_ipa_wt_pct": {
+    "published": 85.0,
+    "ours": 85.04469328620866,
+    "relative_difference": 0.0005258033671606821,
+    "tolerance": 0.01,
+    "within": true
+   },
+   "steam_t_yr": {
+    "published": 5914.0,
+    "ours": 5666.388013819732,
+    "relative_difference": -0.04186878359490498,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "electricity_MWh_yr": {
+    "published": 164.0,
+    "ours": 160.47130239884171,
+    "relative_difference": -0.021516448787550546,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "cooling_water_m3_yr": {
+    "published": 173323.0,
+    "ours": 171483.74305440078,
+    "relative_difference": -0.010611730385460816,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "membrane_area_m2": {
+    "published": 11.0,
+    "ours": 10.609182080335824,
+    "relative_difference": -0.035528901787652334,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "capital_EUR_yr": {
+    "published": 175221.0,
+    "ours": 173979.52972780116,
+    "relative_difference": -0.0070851682857582254,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "operating_EUR_yr": {
+    "published": 474710.0,
+    "ours": 468730.7991187936,
+    "relative_difference": -0.012595481201589154,
+    "tolerance": 0.1,
+    "within": true
+   },
+   "lcos_EUR_t": {
+    "published": 162.0,
+    "ours": 160.46746453890015,
+    "relative_difference": -0.009460095438888039,
+    "tolerance": 0.1,
+    "within": true
+   }
+  },
+  "bottoms_ipa_wt_pct": 0.1907143849770633,
+  "result": {
+   "status": "success",
+   "scenario": {
+    "feed_kg_h": 1000.0,
+    "ipa_wt": 0.5,
+    "water_wt": 0.5,
+    "nonvolatile_wt": 0.0,
+    "feed_T_K": 293.15,
+    "column_pressure_kPa": 101.325,
+    "nrtl_set": "marzal1996_100kpa",
+    "n_trays": 8,
+    "feed_tray": 7,
+    "feed_subcooling_K": 30.0,
+    "column_spec": "operation",
+    "distillate_ipa_wt": null,
+    "bottoms_ipa_wt": null,
+    "reflux_ratio": 0.67,
+    "distillate_kg_h": 587.0,
+    "product_ipa_wt": 0.995,
+    "pervaporation_case": "20mbar",
+    "dehydrator_out_of_range": "reject",
+    "basis": "c3",
+    "cost_overrides": {}
+   },
+   "detail": "",
+   "streams": {
+    "feed": {
+     "phase": "liquid",
+     "T_K": 293.15,
+     "P_kPa": 101.325,
+     "total_kg_h": 1000.0,
+     "kg_h": {
+      "ipa": 500.0,
+      "water": 500.0,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.5,
+      "water": 0.5,
+      "nonvolatile": 0.0
+     }
+    },
+    "column_feed": {
+     "phase": "liquid",
+     "T_K": 324.2448645567656,
+     "P_kPa": 101.325,
+     "total_kg_h": 1000.0,
+     "kg_h": {
+      "ipa": 500.0,
+      "water": 500.0,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.5,
+      "water": 0.5,
+      "nonvolatile": 0.0
+     }
+    },
+    "distillate": {
+     "phase": "liquid",
+     "T_K": 353.07941392300035,
+     "P_kPa": 101.325,
+     "total_kg_h": 587.0,
+     "kg_h": {
+      "ipa": 499.21234959004477,
+      "water": 87.78765040995523,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.8504469328620865,
+      "water": 0.14955306713791353,
+      "nonvolatile": 0.0
+     }
+    },
+    "bottoms": {
+     "phase": "liquid",
+     "T_K": 372.88378786183836,
+     "P_kPa": 101.325,
+     "total_kg_h": 413.0000000000002,
+     "kg_h": {
+      "ipa": 0.7876504099552718,
+      "water": 412.21234959004494,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.0019071438497706328,
+      "water": 0.9980928561502294,
+      "nonvolatile": 0.0
+     }
+    },
+    "dehydrator_feed": {
+     "phase": "liquid",
+     "T_K": 403.15,
+     "P_kPa": 600.0,
+     "total_kg_h": 587.0,
+     "kg_h": {
+      "ipa": 499.21234959004477,
+      "water": 87.78765040995523,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.8504469328620865,
+      "water": 0.14955306713791353,
+      "nonvolatile": 0.0
+     }
+    },
+    "product": {
+     "phase": "liquid",
+     "T_K": 403.15,
+     "P_kPa": 600.0,
+     "total_kg_h": 500.6547049065439,
+     "kg_h": {
+      "ipa": 498.1514313820112,
+      "water": 2.503273524532716,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.9950000000000001,
+      "water": 0.004999999999999993,
+      "nonvolatile": 0.0
+     }
+    },
+    "permeate_vapor": {
+     "phase": "vapor",
+     "T_K": 403.15,
+     "P_kPa": 2.0,
+     "total_kg_h": 86.3452950934561,
+     "kg_h": {
+      "ipa": 1.0609182080335833,
+      "water": 85.28437688542252,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.012286925499360389,
+      "water": 0.9877130745006396,
+      "nonvolatile": 0.0
+     }
+    },
+    "permeate_condensate": {
+     "phase": "liquid",
+     "T_K": 290.15,
+     "P_kPa": 2.0,
+     "total_kg_h": 86.3452950934561,
+     "kg_h": {
+      "ipa": 1.0609182080335833,
+      "water": 85.28437688542252,
+      "nonvolatile": 0.0
+     },
+     "wt_frac": {
+      "ipa": 0.012286925499360389,
+      "water": 0.9877130745006396,
+      "nonvolatile": 0.0
+     }
+    }
+   },
+   "duties_kW": {
+    "preheater": 29.838470467887525,
+    "reboiler": 287.8649520847472,
+    "condenser": -248.88959929423444,
+    "dehydrator_feed_heater": 30.373781838434496,
+    "dehydrator_interstage_heat": 51.65892504217903,
+    "permeate_condenser": -63.02373541994063
+   },
+   "column": {
+    "feed_tray": 7,
+    "feed_kmol_h": 36.07437450896173,
+    "reflux_ratio": 0.67,
+    "distillate_kmol_h": 13.180005319964703,
+    "T_condenser_K": 353.07941392300035,
+    "reboiler_duty_volatile_kW": 287.8649520847472,
+    "stages": [
+     {
+      "stage": 1,
+      "T_K": 353.1479543197597,
+      "liquid_kmol_h": 8.815341936402879,
+      "vapor_kmol_h": 22.010608884341053,
+      "x": {
+       "ipa": 0.5851896593697917,
+       "water": 0.4148103406302083
+      },
+      "y": {
+       "ipa": 0.6302766976408666,
+       "water": 0.3697233023591334
+      }
+     },
+     {
+      "stage": 2,
+      "T_K": 353.2626760270697,
+      "liquid_kmol_h": 8.797358937488026,
+      "vapor_kmol_h": 21.995347256367584,
+      "x": {
+       "ipa": 0.5361917933279226,
+       "water": 0.46380820667207745
+      },
+      "y": {
+       "ipa": 0.6122066187907068,
+       "water": 0.3877933812092932
+      }
+     },
+     {
+      "stage": 3,
+      "T_K": 353.4644267568626,
+      "liquid_kmol_h": 8.766414497893212,
+      "vapor_kmol_h": 21.977364257452727,
+      "x": {
+       "ipa": 0.4685084934604283,
+       "water": 0.5314915065395718
+      },
+      "y": {
+       "ipa": 0.5926152809148139,
+       "water": 0.40738471908518614
+      }
+     },
+     {
+      "stage": 4,
+      "T_K": 353.9636352261357,
+      "liquid_kmol_h": 8.658771023388478,
+      "vapor_kmol_h": 21.946419817857908,
+      "x": {
+       "ipa": 0.3105884607446541,
+       "water": 0.6894115392553459
+      },
+      "y": {
+       "ipa": 0.5656589995290495,
+       "water": 0.4343410004709506
+      }
+     },
+     {
+      "stage": 5,
+      "T_K": 356.3233448671485,
+      "liquid_kmol_h": 8.551605018432626,
+      "vapor_kmol_h": 21.838776343353178,
+      "x": {
+       "ipa": 0.10014296595731494,
+       "water": 0.8998570340426851
+      },
+      "y": {
+       "ipa": 0.5035247588584736,
+       "water": 0.4964752411415264
+      }
+     },
+     {
+      "stage": 6,
+      "T_K": 359.6271618232925,
+      "liquid_kmol_h": 8.575343891708222,
+      "vapor_kmol_h": 21.73161033839732,
+      "x": {
+       "ipa": 0.054424187506225005,
+       "water": 0.9455758124937751
+      },
+      "y": {
+       "ipa": 0.42166379644710206,
+       "water": 0.578336203552898
+      }
+     },
+     {
+      "stage": 7,
+      "T_K": 360.33875596208657,
+      "liquid_kmol_h": 47.39297839341341,
+      "vapor_kmol_h": 21.75534921167292,
+      "x": {
+       "ipa": 0.04863075275411096,
+       "water": 0.951369247245889
+      },
+      "y": {
+       "ipa": 0.40329191071506687,
+       "water": 0.5967080892849331
+      }
+     },
+     {
+      "stage": 8,
+      "T_K": 370.5879634715335,
+      "liquid_kmol_h": 48.20234821813415,
+      "vapor_kmol_h": 24.498609204416375,
+      "x": {
+       "ipa": 0.005746852526323766,
+       "water": 0.9942531474736764
+      },
+      "y": {
+       "ipa": 0.09354202294914613,
+       "water": 0.906457977050854
+      }
+     },
+     {
+      "stage": 9,
+      "T_K": 372.88378786183836,
+      "liquid_kmol_h": 22.894369188997036,
+      "vapor_kmol_h": 25.30797902913712,
+      "x": {
+       "ipa": 0.000572487933654466,
+       "water": 0.9994275120663456
+      },
+      "y": {
+       "ipa": 0.010427740445768366,
+       "water": 0.9895722595542317
+      }
+     }
+    ]
+   },
+   "dehydrator": {
+    "water_flux_kg_m2_h": 8.038732509219308,
+    "area_m2": 10.609182080335824
+   },
+   "cost": {
+    "basis": "cost-basis-2024-eur-v1",
+    "quantities": {
+     "feed_kg_h": 1000.0,
+     "distillate_kg_h": 587.0,
+     "overhead_vapor_kg_h": 980.29,
+     "stages": 10.0,
+     "area_m2": 10.609182080335824,
+     "permeate_kg_h": 86.3452950934561,
+     "waste_kg_h": 499.34529509345634,
+     "ipa_lost_kg_h": 1.848568617988855,
+     "heating_kW": 399.73612943324827,
+     "cooling_water_kW": 248.88959929423444,
+     "chilling_kW": 63.02373541994063
+    },
+    "capital_items": {
+     "column": 47404.96773673475,
+     "preheater": 6299.644965059048,
+     "feed_pump": 3138.61773861623,
+     "dehydrator_heater": 4385.205832381143,
+     "interstage_heater": 4362.738600085329,
+     "permeate_condenser": 4803.419266760616,
+     "membrane_modules": 102976.26867075628,
+     "vacuum_pump": 1734.3877611379896,
+     "chiller": 5173.924121328817
+    },
+    "operating_items": {
+     "steam": 198323.5804836906,
+     "electricity": 9628.278143930504,
+     "cooling_water": 54874.797777408254,
+     "waste": 12783.239554392483,
+     "labor": 120000.0,
+     "insurance_maintenance": 76744.67386128934
+    },
+    "utilities": {
+     "steam_t_yr": 5666.388013819732,
+     "electricity_MWh_yr": 160.47130239884171,
+     "cooling_water_m3_yr": 171483.74305440078
+    },
+    "plant_cost_EUR": 1918616.8465322333,
+    "capital_EUR_yr": 180279.1746928602,
+    "operating_EUR_yr": 472354.56982071116,
+    "ipa_loss_EUR_yr": 25584.189672965753,
+    "tac_EUR_yr": 652633.7445135714,
+    "tac_with_loss_EUR_yr": 678217.9341865372
+   },
+   "kpis": {
+    "distillate_ipa_wt_pct": 85.04469328620866,
+    "bottoms_ipa_wt_pct_volatile_basis": 0.1907143849770633,
+    "column_ipa_recovery_pct": 99.84246991800896,
+    "reflux_ratio": 0.67,
+    "column_heating_kW": 317.7034225526347,
+    "product_ipa_wt_pct": 99.50000000000001,
+    "product_kg_h": 500.6547049065439,
+    "overall_ipa_recovery_pct": 99.63028627640224,
+    "dehydrator_ipa_recovery_pct": 99.78748157794878,
+    "total_heating_kW": 399.73612943324827,
+    "total_cooling_kW": 311.91333471417505,
+    "heating_MJ_per_kg_ipa": 2.8887803493154016,
+    "membrane_area_m2": 10.609182080335824,
+    "capital_EUR_yr": 180279.1746928602,
+    "operating_EUR_yr": 472354.56982071116,
+    "ipa_loss_EUR_yr": 25584.189672965753,
+    "tac_EUR_yr": 652633.7445135714,
+    "tac_with_loss_EUR_yr": 678217.9341865372,
+    "lcos_EUR_t": 162.94507424917666
+   },
+   "applicability": {
+    "nrtl_set": "marzal1996_100kpa",
+    "fitted_pressure_kPa": [
+     100.0,
+     100.0
+    ],
+    "fitted_temperature_K": [
+     352.65,
+     372.78
+    ],
+    "column_pressure_kPa": 101.325,
+    "column_temperature_K": [
+     353.1479543197597,
+     372.88378786183836
+    ],
+    "pressure_extrapolated": true,
+    "temperature_extrapolated": true,
+    "stages_outside_temperature_range": 1,
+    "vle_extrapolated": true,
+    "dehydrator_extrapolated": false
+   },
+   "solver": {
+    "name": "ipopt",
+    "version": "3.13.2.0",
+    "ipopt_iterations": 4,
+    "termination_condition": "optimal",
+    "exit_message": "Optimal Solution Found."
+   },
+   "verification": {
+    "passed": true,
+    "checks": [
+     {
+      "name": "balance:preheater",
+      "observed": 2.976621809941606e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:distillation",
+      "observed": 3.410605131648481e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:dehydrator_feed_heater",
+      "observed": 1.2137470431000312e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:dehydrator",
+      "observed": 1.289549152967663e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:permeate_condenser",
+      "observed": 1.7615950835467035e-18,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:overall",
+      "observed": 3.410605131648481e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "balance:column_stages",
+      "observed": 5.845753374169504e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "vle",
+      "observed": 6.217248937900877e-15,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "mole_fraction_sum",
+      "observed": 2.220446049250313e-16,
+      "limit": 1e-08,
+      "passed": true
+     },
+     {
+      "name": "stages_two_phase",
+      "observed": 8.551605018432626,
+      "limit": 0.0,
+      "passed": true
+     },
+     {
+      "name": "streams_match_profile_and_scenario",
+      "observed": 0.0,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "nonnegative_flows",
+      "observed": 0.0,
+      "limit": -1e-09,
+      "passed": true
+     },
+     {
+      "name": "nonvolatile_only_in_bottoms",
+      "observed": 0.0,
+      "limit": 0.0,
+      "passed": true
+     },
+     {
+      "name": "column_specification",
+      "observed": 0.0,
+      "limit": 1e-08,
+      "passed": true
+     },
+     {
+      "name": "product_purity",
+      "observed": 1.1102230246251565e-16,
+      "limit": 1e-08,
+      "passed": true
+     },
+     {
+      "name": "membrane_area",
+      "observed": 2.290025946649621e-10,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "membrane_ipa_flux",
+      "observed": 8.881784197001252e-16,
+      "limit": 1e-06,
+      "passed": true
+     },
+     {
+      "name": "cost",
+      "observed": 7.993605777301127e-15,
+      "limit": 1e-09,
+      "passed": true
+     },
+     {
+      "name": "below_model_azeotrope",
+      "observed": 0.6302766976408666,
+      "limit": 0.6711807693155527,
+      "passed": true
+     }
+    ],
+    "unit_residuals": {
+     "preheater": {
+      "total_mass": 0.0,
+      "ipa": 0.0,
+      "water": 0.0,
+      "nonvolatile": 0.0,
+      "energy": 2.976621809941606e-16
+     },
+     "distillation": {
+      "total_mass": 2.0883295093199195e-16,
+      "ipa": 1.1368683772161603e-16,
+      "water": 3.410605131648481e-16,
+      "nonvolatile": 0.0,
+      "energy": 1.7870974560192562e-16
+     },
+     "dehydrator_feed_heater": {
+      "total_mass": 0.0,
+      "ipa": 0.0,
+      "water": 0.0,
+      "nonvolatile": 0.0,
+      "energy": 1.2137470431000312e-16
+     },
+     "dehydrator": {
+      "total_mass": 2.269621174702194e-17,
+      "ipa": 0.0,
+      "water": 0.0,
+      "nonvolatile": 0.0,
+      "energy": 1.289549152967663e-16
+     },
+     "permeate_condenser": {
+      "total_mass": 0.0,
+      "ipa": 0.0,
+      "water": 0.0,
+      "nonvolatile": 0.0,
+      "energy": 1.7615950835467035e-18
+     }
+    },
+    "overall_residuals": {
+     "total_mass": 2.221556272274938e-16,
+     "ipa": 1.1368683772161603e-16,
+     "water": 3.410605131648481e-16,
+     "nonvolatile": 0.0,
+     "energy": 1.7737996620444352e-16
+    },
+    "column_stage_residuals": {
+     "total_mass": 1.6538040671869635e-16,
+     "ipa": 2.134142800573088e-16,
+     "water": 2.173445341558093e-16,
+     "energy": 5.845753374169504e-16
+    },
+    "azeotrope": {
+     "x_ipa": 0.6711807693155527,
+     "wt_ipa": 0.8719417121951144,
+     "T_K": 353.05742994048876
+    },
+    "azeotrope_margin_wt_pct": 2.1494779333027902
+   },
+   "warnings": [
+    "Dehydration unit: reduced-order separator (fitted pervaporation flux law, ADR 0005); not a rigorous adsorption or membrane design.",
+    "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
+    "NRTL set marzal1996_100kpa is used outside its fitted range."
+   ],
+   "wall_time_s": 0.1204797918908298
+  }
+ },
+ "levels": [
+  {
+   "process": "distillation + HybSi pervaporation",
+   "eur_t": 162.0,
+   "source": "Khan et al. 2025, Membranes 15, 224",
+   "scope": "capital, utilities, labor, insurance, maintenance, waste; feed 50 wt% IPA",
+   "eur_t_2024": 162.0
+  },
+  {
+   "process": "stand-alone HybSi pervaporation",
+   "eur_t": 173.0,
+   "source": "Khan et al. 2025, Membranes 15, 224",
+   "scope": "capital, utilities, labor, insurance, maintenance, waste; feed 50 wt% IPA",
+   "eur_t_2024": 173.0
+  },
+  {
+   "process": "distillation + pervaporation + distillation",
+   "eur_t": 274.0,
+   "source": "Khan et al. 2025, Membranes 15, 224",
+   "scope": "capital, utilities, labor, insurance, maintenance, waste; feed 50 wt% IPA",
+   "eur_t_2024": 274.0
+  },
+  {
+   "process": "azeotropic distillation (benzene)",
+   "eur_t": 279.0,
+   "source": "Khan et al. 2025, Membranes 15, 224",
+   "scope": "capital, utilities, labor, insurance, maintenance, waste; feed 50 wt% IPA",
+   "eur_t_2024": 279.0
+  },
+  {
+   "process": "distillation + ceramic pervaporation",
+   "eur_t": 65.85,
+   "source": "Van Hoof et al. 2004, as quoted by Do Thi et al. 2025",
+   "scope": "no labor, insurance or offsites (per Khan et al.)",
+   "eur_t_2024": 118.63970058532192
+  },
+  {
+   "process": "azeotropic distillation",
+   "eur_t": 130.04,
+   "source": "Van Hoof et al. 2004, as quoted by Do Thi et al. 2025",
+   "scope": "no labor, insurance or offsites (per Khan et al.)",
+   "eur_t_2024": 234.2886357496623
+  },
+  {
+   "process": "distillation + PERVAP 4100",
+   "eur_t": 73.5,
+   "source": "Do Thi et al. 2025, Results Eng. 25, 104058",
+   "scope": "capital and utilities only; 99.9 wt% IPA; membrane at 2007 prices; not restated",
+   "eur_t_2024": 73.5
+  },
+  {
+   "process": "same + second column, heat integrated",
+   "eur_t": 68.75,
+   "source": "Do Thi et al. 2025, Results Eng. 25, 104058",
+   "scope": "capital and utilities only; 99.9 wt% IPA; membrane at 2007 prices; not restated",
+   "eur_t_2024": 68.75
+  }
+ ]
+}

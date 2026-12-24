@@ -1,0 +1,177 @@
+{
+ "purpose": "Gate C3 frozen criteria, committed before any optimization or cost result existed. Do not edit to make a result pass; a needed relaxation goes in an ADR and leaves that item incomplete.",
+ "frozen_on": "2026-12-24",
+ "scenario_bounds": {
+  "feed_kg_h": [
+   100.0,
+   3500.0
+  ],
+  "ipa_wt": [
+   0.2,
+   0.6
+  ],
+  "nonvolatile_wt": [
+   0.0,
+   0.05
+  ],
+  "feed_T_K": [
+   283.15,
+   313.15
+  ],
+  "column_pressure_kPa": [
+   60.0,
+   101.325
+  ],
+  "n_trays": [
+   6,
+   40
+  ],
+  "feed_subcooling_K": [
+   0.0,
+   30.0
+  ],
+  "distillate_ipa_wt": [
+   0.7,
+   0.9
+  ],
+  "bottoms_ipa_wt": [
+   0.0005,
+   0.02
+  ],
+  "product_ipa_wt": [
+   0.99,
+   0.999
+  ]
+ },
+ "dehydrator": {
+  "model": "J_w = Q5 (w/0.05)^n (x_w gamma_w Psat_w - p_vac), kg/m2/h, w = local water mass fraction, kPa. Average flux = water removed / area, plug flow at constant IPA. IPA flux 0.1 kg/m2/h (assumption of the source).",
+  "source": "Khan et al. 2025, Membranes 15, 224, Tables 9 and S15; fitted to the five 20 mbar rows with feed water <= 30 wt%",
+  "operating_T_K": 403.15,
+  "vacuum_kPa": 2.0,
+  "permeate_condensate_T_K": 290.15,
+  "ipa_flux_kg_m2_h": 0.1,
+  "local_water_wt_range": [
+   0.005,
+   0.3
+  ],
+  "parameters": {
+   "marzal1996_100kpa": {
+    "Q5": 0.111117,
+    "n": 0.425465
+   },
+   "barbieri2024": {
+    "Q5": 0.125063,
+    "n": 0.370864
+   }
+  }
+ },
+ "optimization": {
+  "objectives": {
+   "tac_with_loss": "annualized capital + operating cost + value of lost IPA (default)",
+   "tac": "annualized capital + operating cost",
+   "energy": "total heating"
+  },
+  "decision_variables": {
+   "distillate_ipa_wt": [
+    0.7,
+    0.9
+   ],
+   "bottoms_ipa_wt": [
+    0.0005,
+    0.02
+   ],
+   "feed_subcooling_K": [
+    0.0,
+    30.0
+   ],
+   "product_ipa_wt": [
+    "target",
+    0.995
+   ]
+  },
+  "dependent": "reflux ratio follows from the two compositions, bounds as in Gate C2",
+  "fixed": "tray count, feed tray, column pressure and membrane conditions; scanned separately",
+  "min_overall_ipa_recovery": 0.99,
+  "starts": [
+   [
+    0.85,
+    0.002,
+    0.0
+   ],
+   [
+    0.82,
+    0.002,
+    0.0
+   ],
+   [
+    0.86,
+    0.0005,
+    0.0
+   ],
+   [
+    0.85,
+    0.01,
+    0.0
+   ],
+   [
+    0.82,
+    0.01,
+    15.0
+   ],
+   [
+    0.86,
+    0.005,
+    30.0
+   ],
+   [
+    0.84,
+    0.001,
+    10.0
+   ],
+   [
+    0.83,
+    0.018,
+    5.0
+   ]
+  ],
+  "min_verified_starts": 5,
+  "same_optimum_relative_tac": 0.001,
+  "note": "starts = (distillate_ipa_wt, bottoms_ipa_wt, feed_subcooling_K). All are reported. If verified optima differ by more than same_optimum_relative_tac the range is reported, not only the best."
+ },
+ "tolerances": {
+  "nlp_vs_resimulation_relative": 1e-06,
+  "constraint_mass_fraction": 1e-07,
+  "area_relative": 1e-06,
+  "cost_relative": 1e-09,
+  "decision_bound_active": 0.0001
+ },
+ "monte_carlo": {
+  "n": 5000,
+  "seed": 20261224,
+  "note": "cost parameters only, fixed designs, same draws for all designs; overlap = shared area of the two normalized histograms on 60 common bins"
+ },
+ "literature_check": {
+  "case": "Khan et al. 2025, Membranes 15, 224, D-PV: 1000 kg/h 50/50 wt% IPA/water, 20 C, 1 atm, 10 stages with condenser and reboiler (8 trays), feed stage 8 (tray 7), reflux 0.67, distillate 587 kg/h, product 99.5 wt%",
+  "published": {
+   "distillate_ipa_wt_pct": 85.0,
+   "steam_t_yr": 5914.0,
+   "electricity_MWh_yr": 164.0,
+   "cooling_water_m3_yr": 173323.0,
+   "membrane_area_m2": 11.0,
+   "capital_EUR_yr": 175221.0,
+   "operating_EUR_yr": 474710.0,
+   "lcos_EUR_t": 162.0
+  },
+  "tolerance_relative": {
+   "distillate_ipa_wt_pct": 0.01,
+   "steam_t_yr": 0.1,
+   "electricity_MWh_yr": 0.1,
+   "cooling_water_m3_yr": 0.1,
+   "membrane_area_m2": 0.1,
+   "capital_EUR_yr": 0.1,
+   "operating_EUR_yr": 0.1,
+   "lcos_EUR_t": 0.1
+  },
+  "note": "Independent simulator (Aspen Plus) and independent NRTL parameters. Membrane performance and prices are shared, so area and prices are not independent. The feed preheater is excluded from capital here because the source has none. A miss is reported with its cause, not tuned away."
+ }
+}

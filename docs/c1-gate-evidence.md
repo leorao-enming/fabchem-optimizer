@@ -21,11 +21,13 @@ gate; that is the owner's judgement. Numbers are summarized from the linked scri
 Other limits: no flowsheet (C2); no comparison with real column data; the initializer handles
 the binary only; dependencies locked in `requirements.lock` (uv, universal, py3.11); base image pinned by digest.
 
-## Decision needed (owner)
+## Owner decision (Leo, 2026-12-24): C1 closed out with Gate B recorded as FAIL
 
-1. C1 acceptance remains open: the requested independent verification reproduced Gate B's
-   failure. The two sets are not shown interchangeable on the other lab's 60 kPa data.
-2. Resolved: use both Barbieri 2024 and Marzal 1996 for sensitivity (Overview 5.5); initial
-   binary VLE comparison is reported in the model-basis memo.
-3. Resolved by evidence: the image built and the smoke test passed in GitHub Actions run
-   47052595990 (2026-12-03).
+- C1 close-out is accepted. **Gate B stays FAIL** (0.828112 K / 0.038522 against 0.60 K / 0.030).
+  It is kept as a data-quality finding. The criteria are not changed and the result is not
+  rewritten as a pass.
+- **Both** Barbieri 2024 and Marzal 1996 are used for the sensitivity analysis (Overview 5.5).
+  They are not shown to be interchangeable on the other laboratory's 60 kPa data; results are
+  reported per set, with extrapolation labelled, and never averaged.
+- The container item was already resolved by evidence: GitHub Actions run 47052595990 (2026-12-03).
+- The GitHub milestone is not touched by this decision record.

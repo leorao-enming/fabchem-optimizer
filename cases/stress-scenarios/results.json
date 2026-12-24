@@ -1,0 +1,1383 @@
+{
+ "sweeps": [
+  {
+   "sweep": "steam_price",
+   "x": 10.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 496877.28692991234,
+   "kept_lcos_EUR_t": 147.13887644297193,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 485640.078408403,
+   "optimized_lcos_EUR_t": 146.60864703162957,
+   "optimized_total_heating_kW": 287.065776313362,
+   "optimized_membrane_area_m2": 8.638702174098794,
+   "optimized_product_kg_h": 400.8880499702161,
+   "decision_distillate_ipa_wt": 0.8416447378322222,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99998652258065,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "steam_price",
+   "x": 20.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 538424.9688740729,
+   "kept_lcos_EUR_t": 160.11828313709051,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 2,
+   "optimized_tac_with_loss_EUR_yr": 526247.6879491339,
+   "optimized_lcos_EUR_t": 159.25819962993845,
+   "optimized_total_heating_kW": 285.99603089715447,
+   "optimized_membrane_area_m2": 8.67657287484984,
+   "optimized_product_kg_h": 400.88491525146344,
+   "decision_distillate_ipa_wt": 0.8392852566221695,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999140669185,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "steam_price",
+   "x": 35.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 600746.4917903137,
+   "kept_lcos_EUR_t": 179.58739317826846,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 586971.6943086874,
+   "optimized_lcos_EUR_t": 178.1820174085256,
+   "optimized_total_heating_kW": 285.2830023352226,
+   "optimized_membrane_area_m2": 8.709746750645445,
+   "optimized_product_kg_h": 400.88217562195564,
+   "decision_distillate_ipa_wt": 0.8372072388457588,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995210997213,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "steam_price",
+   "x": 56.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 687996.6238730509,
+   "kept_lcos_EUR_t": 206.84414723591755,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 671829.4346750084,
+   "optimized_lcos_EUR_t": 204.63431862333667,
+   "optimized_total_heating_kW": 284.90514428141574,
+   "optimized_membrane_area_m2": 8.733433644025919,
+   "optimized_product_kg_h": 400.88022305785523,
+   "decision_distillate_ipa_wt": 0.8357172918881588,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999748073582,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "steam_price",
+   "x": 80.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 787711.060539036,
+   "kept_lcos_EUR_t": 237.99472330180217,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 768724.5442080639,
+   "optimized_lcos_EUR_t": 234.84339943657736,
+   "optimized_total_heating_kW": 284.7424722734908,
+   "optimized_membrane_area_m2": 8.747043048743109,
+   "optimized_product_kg_h": 400.8791025536837,
+   "decision_distillate_ipa_wt": 0.8348589537964741,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999998550895782,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "steam_price",
+   "x": 105.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 891580.2653994375,
+   "kept_lcos_EUR_t": 270.44324003709875,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 869617.6861406025,
+   "optimized_lcos_EUR_t": 266.30099648361664,
+   "optimized_total_heating_kW": 284.668204854859,
+   "optimized_membrane_area_m2": 8.75497409316801,
+   "optimized_product_kg_h": 400.8784500197467,
+   "decision_distillate_ipa_wt": 0.834357989893,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999908000106,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "electricity_price",
+   "x": 30.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 596817.4541442109,
+   "kept_lcos_EUR_t": 178.3599702478193,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 582650.9764892955,
+   "optimized_lcos_EUR_t": 176.83115579409233,
+   "optimized_total_heating_kW": 285.0875618616799,
+   "optimized_membrane_area_m2": 8.721104435465367,
+   "optimized_product_kg_h": 400.8812390095344,
+   "decision_distillate_ipa_wt": 0.8364934557028169,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999580042397,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "electricity_price",
+   "x": 60.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 600746.4917903137,
+   "kept_lcos_EUR_t": 179.58739317826846,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 586971.6943086874,
+   "optimized_lcos_EUR_t": 178.1820174085256,
+   "optimized_total_heating_kW": 285.2830023352226,
+   "optimized_membrane_area_m2": 8.709746750645445,
+   "optimized_product_kg_h": 400.88217562195564,
+   "decision_distillate_ipa_wt": 0.8372072388457588,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995210997213,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "electricity_price",
+   "x": 120.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 608604.5670825194,
+   "kept_lcos_EUR_t": 182.0422390391668,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 595548.4399456668,
+   "optimized_lcos_EUR_t": 180.86377076481156,
+   "optimized_total_heating_kW": 285.7639438410223,
+   "optimized_membrane_area_m2": 8.686363073309588,
+   "optimized_product_kg_h": 400.88410612627956,
+   "decision_distillate_ipa_wt": 0.8386730655173166,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999994106754492,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "electricity_price",
+   "x": 240.0,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 624320.7176669308,
+   "kept_lcos_EUR_t": 186.95193076096342,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 2,
+   "optimized_tac_with_loss_EUR_yr": 612444.9178250876,
+   "optimized_lcos_EUR_t": 186.14668960746988,
+   "optimized_total_heating_kW": 286.99693014604736,
+   "optimized_membrane_area_m2": 8.640872695430481,
+   "optimized_product_kg_h": 400.8878700987841,
+   "decision_distillate_ipa_wt": 0.8415098813648734,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999992493484147,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.2,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 466315.68252819474,
+   "kept_lcos_EUR_t": 276.15117114145113,
+   "kept_total_heating_kW": 197.51996488795612,
+   "kept_membrane_area_m2": 4.222297957159887,
+   "kept_product_kg_h": 199.08024691053473,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 1,
+   "optimized_tac_with_loss_EUR_yr": 446712.8449437635,
+   "optimized_lcos_EUR_t": 272.03184572317144,
+   "optimized_total_heating_kW": 192.54205691059556,
+   "optimized_membrane_area_m2": 4.230936126195137,
+   "optimized_product_kg_h": 200.20510577735217,
+   "decision_distillate_ipa_wt": 0.8518417504230174,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 30.0,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.25,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 496527.96236620995,
+   "kept_lcos_EUR_t": 235.70901823338696,
+   "kept_total_heating_kW": 216.9979985598336,
+   "kept_membrane_area_m2": 5.288319457149756,
+   "kept_product_kg_h": 249.34288246661805,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 481070.89999186527,
+   "optimized_lcos_EUR_t": 234.11050362717987,
+   "optimized_total_heating_kW": 214.4075257239635,
+   "optimized_membrane_area_m2": 5.354557946129941,
+   "optimized_product_kg_h": 250.3740240957615,
+   "decision_distillate_ipa_wt": 0.8456676341483075,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999999778359143,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.3,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 530849.4292952173,
+   "kept_lcos_EUR_t": 210.55065182577673,
+   "kept_total_heating_kW": 241.6815621611577,
+   "kept_membrane_area_m2": 6.354340957139626,
+   "kept_product_kg_h": 299.60551802270135,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 516131.12707676046,
+   "optimized_lcos_EUR_t": 209.13933196765703,
+   "optimized_total_heating_kW": 237.3241212530448,
+   "optimized_membrane_area_m2": 6.483525272669832,
+   "optimized_product_kg_h": 300.5425227602509,
+   "decision_distillate_ipa_wt": 0.8410520464856023,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999999117619435,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.35,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 565842.1415787932,
+   "kept_lcos_EUR_t": 192.86069100597865,
+   "kept_total_heating_kW": 267.36623288247426,
+   "kept_membrane_area_m2": 7.420362457129505,
+   "kept_product_kg_h": 349.8681535787847,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 551522.8027857289,
+   "optimized_lcos_EUR_t": 191.43363214575444,
+   "optimized_total_heating_kW": 261.04354801855527,
+   "optimized_membrane_area_m2": 7.603839471036861,
+   "optimized_product_kg_h": 350.71175191381514,
+   "decision_distillate_ipa_wt": 0.8383436504719195,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999745187443,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.4,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 600746.4917903137,
+   "kept_lcos_EUR_t": 179.58739317826846,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 586971.6943086874,
+   "optimized_lcos_EUR_t": 178.1820174085256,
+   "optimized_total_heating_kW": 285.2830023352226,
+   "optimized_membrane_area_m2": 8.709746750645445,
+   "optimized_product_kg_h": 400.88217562195564,
+   "decision_distillate_ipa_wt": 0.8372072388457588,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995210997213,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.45,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 635541.851869023,
+   "kept_lcos_EUR_t": 169.2463719418249,
+   "kept_total_heating_kW": 318.8282588509205,
+   "kept_membrane_area_m2": 9.552405457109245,
+   "kept_product_kg_h": 450.3934246909513,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 622351.3060982045,
+   "optimized_lcos_EUR_t": 167.86092670302074,
+   "optimized_total_heating_kW": 309.69638463826954,
+   "optimized_membrane_area_m2": 9.809406426922626,
+   "optimized_product_kg_h": 451.0531157136574,
+   "decision_distillate_ipa_wt": 0.8366708011536435,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999415302021,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.5,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 670231.8543672151,
+   "kept_lcos_EUR_t": 160.9553893392871,
+   "kept_total_heating_kW": 344.54018076595446,
+   "kept_membrane_area_m2": 10.618426957099118,
+   "kept_product_kg_h": 500.65606024703476,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 657621.341382366,
+   "optimized_lcos_EUR_t": 159.5789499796137,
+   "optimized_total_heating_kW": 334.1122027583257,
+   "optimized_membrane_area_m2": 10.90819711511244,
+   "optimized_product_kg_h": 501.2241277727527,
+   "decision_distillate_ipa_wt": 0.8362850167897168,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.99999495734759,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.55,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 704807.1037518322,
+   "kept_lcos_EUR_t": 154.15121257751946,
+   "kept_total_heating_kW": 370.20846851094956,
+   "kept_membrane_area_m2": 11.684448457088994,
+   "kept_product_kg_h": 550.918695803118,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 692738.068368909,
+   "optimized_lcos_EUR_t": 152.7686805609714,
+   "optimized_total_heating_kW": 358.3946697248911,
+   "optimized_membrane_area_m2": 12.009888403970479,
+   "optimized_product_kg_h": 551.39490107099,
+   "decision_distillate_ipa_wt": 0.8358363660109825,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999997028807385,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "feed_ipa_wt",
+   "x": 0.6,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 739223.6105705039,
+   "kept_lcos_EUR_t": 148.45177553118353,
+   "kept_total_heating_kW": 395.768477965524,
+   "kept_membrane_area_m2": 12.750469957078856,
+   "kept_product_kg_h": 601.1813313592012,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 727544.0211983264,
+   "optimized_lcos_EUR_t": 147.02596673499653,
+   "optimized_total_heating_kW": 382.0852826132562,
+   "optimized_membrane_area_m2": 13.129342167175661,
+   "optimized_product_kg_h": 601.5642125376824,
+   "decision_distillate_ipa_wt": 0.8347153286411502,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999999055660773,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "product_ipa_wt",
+   "x": 0.99,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 564731.7020316501,
+   "kept_lcos_EUR_t": 168.43959897983007,
+   "kept_total_heating_kW": 291.8392170568537,
+   "kept_membrane_area_m2": 6.039583871752335,
+   "kept_product_kg_h": 402.3988032300306,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 550902.1393518436,
+   "optimized_lcos_EUR_t": 167.04630891206747,
+   "optimized_total_heating_kW": 284.0286257990875,
+   "optimized_membrane_area_m2": 6.257825240900808,
+   "optimized_product_kg_h": 403.154494550726,
+   "decision_distillate_ipa_wt": 0.8372327874059916,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995190427423,
+   "decision_product_ipa_wt": 0.99,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt at lower bound 0.99"
+  },
+  {
+   "sweep": "product_ipa_wt",
+   "x": 0.9925,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 578405.7002295151,
+   "kept_lcos_EUR_t": 172.7673534849382,
+   "kept_total_heating_kW": 292.4658325694258,
+   "kept_membrane_area_m2": 6.957900405033807,
+   "kept_product_kg_h": 401.29267863415834,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 564595.2583204253,
+   "optimized_lcos_EUR_t": 171.36810249707332,
+   "optimized_total_heating_kW": 284.65270599240415,
+   "optimized_membrane_area_m2": 7.178112507564451,
+   "optimized_product_kg_h": 402.04627153276124,
+   "decision_distillate_ipa_wt": 0.8372201078675204,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995200630952,
+   "decision_product_ipa_wt": 0.9925,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt at lower bound 0.9925"
+  },
+  {
+   "sweep": "product_ipa_wt",
+   "x": 0.995,
+   "kept_status": "success",
+   "kept_detail": "",
+   "kept_tac_with_loss_EUR_yr": 600746.4917903137,
+   "kept_lcos_EUR_t": 179.58739317826846,
+   "kept_total_heating_kW": 293.0986993262187,
+   "kept_membrane_area_m2": 8.486383957119372,
+   "kept_product_kg_h": 400.13078913486794,
+   "optimized_status": "success",
+   "optimized_detail": "",
+   "verified_starts": 3,
+   "optimized_tac_with_loss_EUR_yr": 586971.6943086874,
+   "optimized_lcos_EUR_t": 178.1820174085256,
+   "optimized_total_heating_kW": 285.2830023352226,
+   "optimized_membrane_area_m2": 8.709746750645445,
+   "optimized_product_kg_h": 400.88217562195564,
+   "decision_distillate_ipa_wt": 0.8372072388457588,
+   "decision_bottoms_ipa_wt": 0.0005,
+   "decision_feed_subcooling_K": 29.999995210997213,
+   "decision_product_ipa_wt": 0.995,
+   "active": "bottoms_ipa_wt at lower bound 0.0005; feed_subcooling_K at upper bound 30; product_ipa_wt fixed at 0.995 (specification meets data limit)"
+  },
+  {
+   "sweep": "product_ipa_wt",
+   "x": 0.997,
+   "kept_status": "dehydrator_out_of_range",
+   "kept_detail": "water 15.00 -> 0.30 wt% outside the 0.5-30 wt% covered by the flux data",
+   "kept_tac_with_loss_EUR_yr": null,
+   "kept_lcos_EUR_t": null,
+   "kept_total_heating_kW": null,
+   "kept_membrane_area_m2": null,
+   "kept_product_kg_h": null,
+   "optimized_status": "dehydrator_out_of_range",
+   "optimized_detail": "purity target above the 99.5 wt% covered by the flux data",
+   "verified_starts": 0,
+   "optimized_tac_with_loss_EUR_yr": null,
+   "optimized_lcos_EUR_t": null,
+   "optimized_total_heating_kW": null,
+   "optimized_membrane_area_m2": null,
+   "optimized_product_kg_h": null,
+   "active": ""
+  },
+  {
+   "sweep": "product_ipa_wt",
+   "x": 0.999,
+   "kept_status": "dehydrator_out_of_range",
+   "kept_detail": "water 15.00 -> 0.10 wt% outside the 0.5-30 wt% covered by the flux data",
+   "kept_tac_with_loss_EUR_yr": null,
+   "kept_lcos_EUR_t": null,
+   "kept_total_heating_kW": null,
+   "kept_membrane_area_m2": null,
+   "kept_product_kg_h": null,
+   "optimized_status": "dehydrator_out_of_range",
+   "optimized_detail": "purity target above the 99.5 wt% covered by the flux data",
+   "verified_starts": 0,
+   "optimized_tac_with_loss_EUR_yr": null,
+   "optimized_lcos_EUR_t": null,
+   "optimized_total_heating_kW": null,
+   "optimized_membrane_area_m2": null,
+   "optimized_product_kg_h": null,
+   "active": ""
+  }
+ ],
+ "response_surface": [
+  {
+   "feed_ipa_wt": 0.2,
+   "steam_price": 10.0,
+   "status": "solver_failure",
+   "lcos_EUR_t": null
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "steam_price": 35.0,
+   "status": "success",
+   "lcos_EUR_t": 272.03184572317144
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "steam_price": 70.0,
+   "status": "success",
+   "lcos_EUR_t": 331.6702387770842
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "steam_price": 105.0,
+   "status": "success",
+   "lcos_EUR_t": 391.305151222654
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "steam_price": 10.0,
+   "status": "success",
+   "lcos_EUR_t": 174.1397185200363
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "steam_price": 35.0,
+   "status": "success",
+   "lcos_EUR_t": 209.13933196765703
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "steam_price": 70.0,
+   "status": "success",
+   "lcos_EUR_t": 258.0946265769013
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "steam_price": 105.0,
+   "status": "success",
+   "lcos_EUR_t": 307.0408480601936
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "steam_price": 10.0,
+   "status": "success",
+   "lcos_EUR_t": 146.60864703162957
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "steam_price": 35.0,
+   "status": "success",
+   "lcos_EUR_t": 178.1820174085256
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "steam_price": 70.0,
+   "status": "success",
+   "lcos_EUR_t": 222.2579463715348
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "steam_price": 105.0,
+   "status": "success",
+   "lcos_EUR_t": 266.30099648361664
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "steam_price": 10.0,
+   "status": "success",
+   "lcos_EUR_t": 129.9972059404099
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "steam_price": 35.0,
+   "status": "success",
+   "lcos_EUR_t": 159.5789499796137
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "steam_price": 70.0,
+   "status": "success",
+   "lcos_EUR_t": 200.8457933078673
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "steam_price": 105.0,
+   "status": "success",
+   "lcos_EUR_t": 242.0646862745332
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "steam_price": 10.0,
+   "status": "success",
+   "lcos_EUR_t": 118.82483738200007
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "steam_price": 35.0,
+   "status": "success",
+   "lcos_EUR_t": 147.02596673499653
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "steam_price": 70.0,
+   "status": "success",
+   "lcos_EUR_t": 186.22932195273603
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "steam_price": 105.0,
+   "status": "success",
+   "lcos_EUR_t": 225.24007338640388
+  }
+ ],
+ "feasibility_map": [
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.76,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.78,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.8,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.2,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.78,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.8,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.25,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.8,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.3,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.35,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.4,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.45,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.5,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.82,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.55,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.7,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.72,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.74,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.76,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.78,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.8,
+   "status": "solver_failure",
+   "detail": "IPOPT: maxIterations (Maximum Number of Iterations Exceeded.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.82,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.84,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.86,
+   "status": "success",
+   "detail": ""
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.88,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  },
+  {
+   "feed_ipa_wt": 0.6,
+   "distillate_ipa_wt": 0.9,
+   "status": "solver_failure",
+   "detail": "IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)"
+  }
+ ],
+ "tornado": [
+  {
+   "parameter": "membrane_life",
+   "low": 1.0,
+   "high": 10.0,
+   "cost_at_low": 780970.5865401182,
+   "cost_at_high": 562920.5099715027
+  },
+  {
+   "parameter": "capex_factor",
+   "low": 0.7,
+   "high": 1.5,
+   "cost_at_low": 510844.6419700913,
+   "cost_at_high": 713850.1148730142
+  },
+  {
+   "parameter": "steam_price",
+   "low": 20.0,
+   "high": 56.0,
+   "cost_at_low": 526312.0216164512,
+   "cost_at_high": 671895.236077818
+  },
+  {
+   "parameter": "module_price",
+   "low": 8450.0,
+   "high": 33798.0,
+   "cost_at_low": 520177.0712949744,
+   "cost_at_high": 653766.3173224004
+  },
+  {
+   "parameter": "wacc",
+   "low": 0.03,
+   "high": 0.09,
+   "cost_at_low": 563388.0648620733,
+   "cost_at_high": 649119.3388896901
+  },
+  {
+   "parameter": "column_stage_exponent",
+   "low": 0.06,
+   "high": 0.93,
+   "cost_at_low": 557992.3237158721,
+   "cost_at_high": 626870.5936704457
+  },
+  {
+   "parameter": "flux_factor",
+   "low": 0.7,
+   "high": 1.1,
+   "cost_at_low": 639912.2254427705,
+   "cost_at_high": 575740.7474201882
+  },
+  {
+   "parameter": "labor",
+   "low": 90000.0,
+   "high": 150000.0,
+   "cost_at_low": 556971.6943086874,
+   "cost_at_high": 616971.6943086874
+  },
+  {
+   "parameter": "cooling_water_price",
+   "low": 0.05,
+   "high": 0.5,
+   "cost_at_low": 559814.4635195001,
+   "cost_at_high": 605076.5148348121
+  },
+  {
+   "parameter": "operating_hours",
+   "low": 7000.0,
+   "high": 8400.0,
+   "cost_at_low": 560319.8376611831,
+   "cost_at_high": 597632.4369676891
+  },
+  {
+   "parameter": "waste_price",
+   "low": 1.6,
+   "high": 6.4,
+   "cost_at_low": 579302.9861566484,
+   "cost_at_high": 602309.1106127653
+  },
+  {
+   "parameter": "electricity_price",
+   "low": 40.0,
+   "high": 120.0,
+   "cost_at_low": 584098.321959722,
+   "cost_at_high": 595591.8113555833
+  },
+  {
+   "parameter": "ipa_price",
+   "low": 1000.0,
+   "high": 2200.0,
+   "cost_at_low": 580417.8404127461,
+   "cost_at_high": 591191.2988718277
+  }
+ ]
+}
