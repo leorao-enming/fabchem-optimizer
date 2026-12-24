@@ -256,7 +256,11 @@ def stress_scenarios(cfg: dict[str, Any]) -> dict[str, Any]:
         )
         for name in cfg["sweeps"]
     }
+    unsettled = sum("maxIter" in g["detail"] for g in grid)
+    no_surface = sum(r["status"] != "success" for r in surface)
     kpis = {
+        "map_iteration_limit": unsettled,
+        "surface_points_without_result": no_surface,
         "steam_low_lcos_EUR_t": s_lo[lcos],
         "steam_high_lcos_EUR_t": s_hi[lcos],
         "steam_low_heating_kW": s_lo["optimized_total_heating_kW"],
@@ -276,11 +280,12 @@ def stress_scenarios(cfg: dict[str, Any]) -> dict[str, Any]:
         **{f"largest_reoptimization_gain_{k}_EUR_yr": v for k, v in gain.items()},
     }
     text = f"""Raising the steam price from 10 to 105 €/t raises the optimized separation cost from {s_lo[lcos]:.0f} to {s_hi[lcos]:.0f} €/t, but heating only moves
-from {s_lo["optimized_total_heating_kW"]:.0f} to {s_hi["optimized_total_heating_kW"]:.0f} kW: the energy demand is set by the separation and there is little left to trade. Feed composition matters most: from
+from {s_lo["optimized_total_heating_kW"]:.0f} to {s_hi["optimized_total_heating_kW"]:.0f} kW: the energy demand is set by the separation and there is little left to trade. Feed composition matters as much: from
 {100 * rich["x"]:.0f} to {100 * lean["x"]:.0f} wt% IPA in the feed the cost rises from {rich[lcos]:.0f} to {lean[lcos]:.0f} €/t, because fixed cost is spread over less product. Relaxing the
 purity from 99.5 to 99.0 wt% saves {at["product_ipa_wt", 0.995][lcos] - at["product_ipa_wt", 0.99][lcos]:.1f} €/t; above 99.5 wt% the model refuses to answer because the flux data end there. In
-the feasibility map {len(grid) - counts.get("success", 0)} of {len(grid)} points have no valid result: distillate targets beyond the azeotrope cannot be reached, and lean targets fail
-where even the lowest reflux gives a richer distillate. These points are reported by status and not filled in."""
+the feasibility map {len(grid) - counts.get("success", 0)} of {len(grid)} points have no valid result: targets beyond the azeotrope cannot be reached, and lean targets fail because
+even the lowest reflux gives a richer distillate. Of these, {unsettled} ended at the iteration limit and were not proven infeasible, though they lie in
+the same two regions. {no_surface} of {len(surface)} response-surface points also has no verified optimum and is shown as missing."""
     return {
         "sweeps": rows,
         "response_surface": surface,
@@ -306,7 +311,7 @@ CAPTIONS = {
     "monte-carlo.png": "Annual cost including lost IPA for both fixed designs, 5000 common draws, seed 20261224. The distributions overlap almost completely.",
     "saving-distribution.png": "Saving on equal draws, 5000 draws, seed 20261224. Its sign is firm, its size is not.",
     "sensitivity.png": "Separation cost against steam price, feed composition and product purity, re-optimized and with baseline decisions. Purity stops at 99.5 wt%.",
-    "tornado.png": "Annual cost of the optimized design with one cost parameter at a time at the ends of its range. Capital cost uncertainty is the widest.",
+    "tornado.png": "Annual cost of the optimized design with one cost parameter at a time at the ends of its range. Membrane life has the widest effect.",
     "response-surface.png": "Re-optimized separation cost, EUR/t, over feed composition and steam price. A lean feed costs more than expensive steam.",
     "feasibility-map.png": "Outcome of simulate() over feed composition and distillate target, other decisions at baseline. Only the middle band has a valid design.",
 }  # fmt: skip

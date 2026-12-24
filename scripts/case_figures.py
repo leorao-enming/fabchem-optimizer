@@ -136,6 +136,7 @@ def column_profile(runs: dict[str, Any], folder: Path) -> str:
         axes[0].plot([x["T_K"] - 273.15 for x in st], n, color=color, label=label)
         axes[1].plot([x["x"]["ipa"] for x in st], n, color=color, label=label)
     axes[0].invert_yaxis()
+    axes[0].set_yticks([1, 5, 10, 15, 21])
     axes[0].set(xlabel="Temperature, °C", ylabel="Stage", title="Temperature")
     axes[1].set(xlabel="IPA in liquid, mole fraction", title="Liquid composition")
     feed = runs["marzal1996_100kpa"]["column"]["feed_tray"]

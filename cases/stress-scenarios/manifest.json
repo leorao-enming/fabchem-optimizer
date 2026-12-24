@@ -1,0 +1,43 @@
+{
+ "run_id": "stress-scenarios-20261224T055323Z",
+ "case_name": "stress-scenarios",
+ "timestamp_utc": "2026-12-24T05:53:23.367743+00:00",
+ "git_sha": "6a5366d832522eda63b36b13c0b05bff1f2ecc48",
+ "app_version": "1.0.0rc1",
+ "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
+ "config_hash": "sha256:2f87845340a73499ddd48a009f2f4a83816f4ddbf8cd8238fa9c9988208cf9ac",
+ "solver": {
+  "name": "ipopt",
+  "version": "3.13.2.0",
+  "termination_condition": "optimal"
+ },
+ "wall_time_s": 108.94,
+ "warnings": [
+  "Dehydration unit: reduced-order separator (fitted pervaporation flux law, ADR 0005); not a rigorous adsorption or membrane design.",
+  "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
+  "NRTL set marzal1996_100kpa is used outside its fitted range."
+ ],
+ "kpis": {
+  "steam_low_lcos_EUR_t": 146.60864703162957,
+  "steam_high_lcos_EUR_t": 266.30099648361664,
+  "steam_low_heating_kW": 287.065776313362,
+  "steam_high_heating_kW": 284.668204854859,
+  "feed_leanest_solved_ipa_wt": 0.2,
+  "feed_leanest_lcos_EUR_t": 272.03184572317144,
+  "feed_richest_solved_ipa_wt": 0.6,
+  "feed_richest_lcos_EUR_t": 147.02596673499653,
+  "purity_99_lcos_EUR_t": 167.04630891206747,
+  "purity_99_5_lcos_EUR_t": 178.1820174085256,
+  "largest_tornado_parameter": "membrane_life",
+  "largest_tornado_swing_EUR_yr": 218050.0765686155,
+  "sweep_points": 24,
+  "sweep_points_optimized": 22,
+  "map_points": 99,
+  "map_solver_failure": 67,
+  "map_success": 32,
+  "largest_reoptimization_gain_steam_price_EUR_yr": 21962.57925883506,
+  "largest_reoptimization_gain_electricity_price_EUR_yr": 14166.47765491542,
+  "largest_reoptimization_gain_feed_ipa_wt_EUR_yr": 19602.837584431225,
+  "largest_reoptimization_gain_product_ipa_wt_EUR_yr": 13829.562679806491
+ }
+}
