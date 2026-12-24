@@ -8,7 +8,7 @@ Every number between `c2:` markers is written by `scripts/c2_report.py` from `ev
 a unit test fails if they differ. Rebuild with `make evidence-c2` (needs IPOPT).
 
 <!-- c2:provenance -->
-Generated at commit `ebad9b110d2b` (source tree clean: yes), 2026-12-24, macOS-27.0.1-arm64-arm-64bit, Python 3.11.16, Pyomo 6.10.1, IDAES 2.13.0, IPOPT 3.13.2.0. Frozen config `sha256:8011c46014e89155...`.
+Generated at commit `b167c4f53d95` (source tree clean: yes), 2026-12-24, macOS-27.0.1-arm64-arm-64bit, Python 3.11.16, Pyomo 6.10.1, IDAES 2.13.0, IPOPT 3.13.2.0. Frozen config `sha256:8011c46014e89155...`.
 <!-- /c2:provenance -->
 
 ## What was frozen first
@@ -48,12 +48,12 @@ Duties:
 <!-- c2:duties -->
 | Duty, kW (negative = removed) | Marzal 1996 | Barbieri 2024 |
 | --- | ---: | ---: |
-| preheater | 59.430 | 60.260 |
-| reboiler | 169.191 | 177.851 |
-| condenser | -158.654 | -168.045 |
-| dehydrator_feed_heater | 26.552 | 26.368 |
+| preheater | 58.155 | 58.964 |
+| reboiler | 169.219 | 177.877 |
+| condenser | -158.640 | -168.020 |
+| dehydrator_feed_heater | 24.289 | 24.115 |
 | dehydrator_interstage_heat | 41.436 | 41.436 |
-| permeate_condenser | -50.560 | -50.560 |
+| permeate_condenser | -50.552 | -50.552 |
 <!-- /c2:duties -->
 
 ## Balance residuals (limit 1e-6)
@@ -68,13 +68,13 @@ Marzal 1996:
 <!-- c2:residuals -->
 | Unit | Total mass | IPA | Water | Residue | Energy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| preheater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 |
-| distillation | 1.6e-16 | 4.3e-16 | 0.0e+00 | 0.0e+00 | 8.7e-17 |
-| dehydrator_feed_heater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.8e-16 |
-| dehydrator | 1.6e-17 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 7.7e-17 |
-| permeate_condenser | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 5.3e-17 |
-| every column stage + condenser (worst) | 2.1e-16 | 2.6e-16 | 2.4e-16 | - | 6.2e-16 |
-| **whole flowsheet** | 1.7e-16 | 4.3e-16 | 0.0e+00 | 0.0e+00 | 3.7e-17 |
+| preheater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.2e-16 |
+| distillation | 1.1e-16 | 2.8e-16 | 0.0e+00 | 0.0e+00 | 1.3e-16 |
+| dehydrator_feed_heater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 7.6e-17 |
+| dehydrator | 1.5e-17 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 8.1e-17 |
+| permeate_condenser | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 9.2e-17 |
+| every column stage + condenser (worst) | 3.3e-16 | 3.8e-16 | 4.3e-16 | - | 5.2e-16 |
+| **whole flowsheet** | 1.0e-16 | 2.8e-16 | 0.0e+00 | 0.0e+00 | 5.4e-17 |
 <!-- /c2:residuals -->
 
 Barbieri 2024:
@@ -82,13 +82,13 @@ Barbieri 2024:
 <!-- c2:residuals-barbieri -->
 | Unit | Total mass | IPA | Water | Residue | Energy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| preheater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 3.5e-16 |
-| distillation | 2.0e-17 | 7.1e-16 | 3.9e-16 | 0.0e+00 | 1.3e-16 |
-| dehydrator_feed_heater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.8e-16 |
-| dehydrator | 1.7e-17 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.5e-16 |
-| permeate_condenser | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 5.9e-17 |
-| every column stage + condenser (worst) | 2.4e-16 | 3.8e-16 | 2.5e-16 | - | 5.8e-16 |
-| **whole flowsheet** | 2.8e-17 | 7.1e-16 | 3.9e-16 | 0.0e+00 | 6.9e-17 |
+| preheater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.4e-16 |
+| distillation | 7.8e-17 | 0.0e+00 | 2.0e-16 | 0.0e+00 | 9.2e-17 |
+| dehydrator_feed_heater | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.5e-16 |
+| dehydrator | 1.6e-17 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 8.1e-17 |
+| permeate_condenser | 0.0e+00 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.3e-16 |
+| every column stage + condenser (worst) | 3.0e-16 | 3.8e-16 | 3.3e-16 | - | 5.1e-16 |
+| **whole flowsheet** | 8.5e-17 | 0.0e+00 | 2.0e-16 | 0.0e+00 | 1.1e-16 |
 <!-- /c2:residuals-barbieri -->
 
 The residuals are near machine precision because the balances are equations of the model and
@@ -111,8 +111,8 @@ Each start is a new Python process that receives only the scenario.
 <!-- c2:cold -->
 | Set | Verified | IPOPT iterations | Worst residual | KPI spread | Process s |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| marzal1996_100kpa | 10/10 | 4 | 6.2e-16 | 0.0e+00 | 1.48-1.68 |
-| barbieri2024 | 10/10 | 4 | 7.1e-16 | 0.0e+00 | 1.48-1.56 |
+| marzal1996_100kpa | 10/10 | 4 | 5.2e-16 | 0.0e+00 | 1.49-1.63 |
+| barbieri2024 | 10/10 | 4 | 5.1e-16 | 0.0e+00 | 1.50-1.64 |
 <!-- /c2:cold -->
 
 The runs are deterministic on one machine, so a spread of zero is expected. This shows
@@ -126,17 +126,17 @@ specification, so the parameter effect appears in reflux and energy:
 <!-- c2:design -->
 | Quantity | Marzal 1996 (100 kPa) | Barbieri 2024 | Difference |
 | --- | ---: | ---: | ---: |
-| Reflux ratio | 0.3302 | 0.4100 | +0.0798 |
+| Reflux ratio | 0.3301 | 0.4098 | +0.0797 |
 | Distillate IPA, wt% | 85.000 | 85.000 | +0.000 |
 | Bottoms IPA, wt% (residue-free) | 0.2000 | 0.2000 | +0.0000 |
 | Column IPA recovery, % | 99.745 | 99.745 | +0.000 |
 | Product IPA, wt% | 99.500 | 99.500 | +0.000 |
 | Product, kg/h | 400.13 | 400.13 | +0.00 |
 | Overall IPA recovery, % | 99.532 | 99.532 | +0.000 |
-| Preheater + reboiler, kW | 228.62 | 238.11 | +9.49 |
-| Total heating, kW | 296.61 | 305.92 | +9.31 |
-| Total cooling, kW | 209.21 | 218.61 | +9.39 |
-| Heating, MJ per kg IPA product | 2.682 | 2.766 | +0.084 |
+| Preheater + reboiler, kW | 227.37 | 236.84 | +9.47 |
+| Total heating, kW | 293.10 | 302.39 | +9.29 |
+| Total cooling, kW | 209.19 | 218.57 | +9.38 |
+| Heating, MJ per kg IPA product | 2.650 | 2.734 | +0.084 |
 | Model azeotrope, wt% IPA | 87.19 | 88.29 | +1.10 |
 <!-- /c2:design -->
 
@@ -147,17 +147,17 @@ reduced-order unit removes whatever water is needed:
 <!-- c2:rating -->
 | Quantity | Marzal 1996 (100 kPa) | Barbieri 2024 | Difference |
 | --- | ---: | ---: | ---: |
-| Reflux ratio | 0.3302 | 0.3302 | +0.0000 |
-| Distillate IPA, wt% | 85.000 | 84.309 | -0.691 |
-| Bottoms IPA, wt% (residue-free) | 0.2000 | 0.8356 | +0.6356 |
-| Column IPA recovery, % | 99.745 | 98.933 | -0.811 |
+| Reflux ratio | 0.3301 | 0.3301 | +0.0000 |
+| Distillate IPA, wt% | 85.000 | 84.310 | -0.690 |
+| Bottoms IPA, wt% (residue-free) | 0.2000 | 0.8347 | +0.6347 |
+| Column IPA recovery, % | 99.745 | 98.934 | -0.810 |
 | Product IPA, wt% | 99.500 | 99.500 | +0.000 |
-| Product, kg/h | 400.13 | 396.85 | -3.27 |
-| Overall IPA recovery, % | 99.532 | 98.718 | -0.814 |
-| Preheater + reboiler, kW | 228.62 | 229.79 | +1.17 |
-| Total heating, kW | 296.61 | 299.57 | +2.96 |
-| Total cooling, kW | 209.21 | 213.48 | +4.26 |
-| Heating, MJ per kg IPA product | 2.682 | 2.731 | +0.049 |
+| Product, kg/h | 400.13 | 396.86 | -3.27 |
+| Overall IPA recovery, % | 99.532 | 98.719 | -0.813 |
+| Preheater + reboiler, kW | 227.37 | 228.52 | +1.15 |
+| Total heating, kW | 293.10 | 296.06 | +2.96 |
+| Total cooling, kW | 209.19 | 213.45 | +4.25 |
+| Heating, MJ per kg IPA product | 2.650 | 2.699 | +0.049 |
 | Model azeotrope, wt% IPA | 87.19 | 88.29 | +1.10 |
 <!-- /c2:rating -->
 
@@ -180,8 +180,8 @@ The differences above are a spread between two published fits, not a confidence 
 <!-- c2:scenario-summary -->
 - Success: 23/30 (76.7 %). Outcome as predicted beforehand: 27/30.
 - Failures: `input_out_of_bounds` 0, `solver_failure` 5, `dehydrator_out_of_range` 2, `verification_failure` 0.
-- Wall time, all (30): min 0.12 s, median 0.17 s, p95 0.38 s, max 0.73 s.
-- Wall time, successful (23): min 0.12 s, median 0.14 s, p95 0.18 s, max 0.22 s.
+- Wall time, all (30): min 0.14 s, median 0.18 s, p95 0.41 s, max 0.56 s.
+- Wall time, successful (23): min 0.14 s, median 0.18 s, p95 0.19 s, max 0.23 s.
 - `distillate_80`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
 - `distillate_75`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
 - `distillate_68_too_wet`: IPOPT: infeasible (Converged to a point of local infeasibility. Problem may be infeasible.)
@@ -194,36 +194,36 @@ The differences above are a spread between two published fits, not a confidence 
 <!-- c2:scenarios -->
 | Scenario | Outcome | Reflux | Recovery % | MJ/kg IPA | VLE extrap. | s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| baseline_marzal | success | 0.330 | 99.53 | 2.682 | yes | 0.18 |
-| baseline_barbieri | success | 0.410 | 99.53 | 2.766 | yes | 0.14 |
-| feed_flow_low | success | 0.330 | 99.53 | 2.682 | yes | 0.17 |
-| feed_flow_high | success | 0.330 | 99.53 | 2.682 | yes | 0.14 |
-| feed_ipa_20 | success | 0.465 | 99.04 | 3.623 | yes | 0.17 |
-| feed_ipa_30 | success | 0.334 | 99.37 | 2.950 | yes | 0.14 |
-| feed_ipa_50 | success | 0.328 | 99.63 | 2.522 | yes | 0.17 |
-| feed_ipa_60 | success | 0.325 | 99.70 | 2.414 | yes | 0.14 |
-| nonvolatile_0 | success | 0.330 | 99.52 | 2.682 | yes | 0.17 |
-| nonvolatile_5 | success | 0.330 | 99.55 | 2.682 | yes | 0.14 |
-| feed_T_cold | success | 0.330 | 99.53 | 2.817 | yes | 0.18 |
-| feed_T_warm | success | 0.330 | 99.53 | 2.544 | yes | 0.13 |
-| p80_barbieri | success | 0.383 | 99.53 | 2.720 | no | 0.18 |
-| p60_barbieri | success | 0.356 | 99.53 | 2.669 | yes | 0.13 |
-| p60_marzal60 | success | 0.380 | 99.53 | 2.696 | no | 0.18 |
-| p80_marzal100 | success | 0.348 | 99.53 | 2.683 | yes | 0.13 |
-| distillate_80 | solver_failure (**not as predicted**) | - | - | - | - | 0.31 |
-| distillate_75 | solver_failure (**not as predicted**) | - | - | - | - | 0.18 |
+| baseline_marzal | success | 0.330 | 99.53 | 2.650 | yes | 0.14 |
+| baseline_barbieri | success | 0.410 | 99.53 | 2.734 | yes | 0.18 |
+| feed_flow_low | success | 0.330 | 99.53 | 2.650 | yes | 0.14 |
+| feed_flow_high | success | 0.330 | 99.53 | 2.650 | yes | 0.18 |
+| feed_ipa_20 | success | 0.464 | 99.04 | 3.590 | yes | 0.14 |
+| feed_ipa_30 | success | 0.334 | 99.37 | 2.919 | yes | 0.19 |
+| feed_ipa_50 | success | 0.328 | 99.63 | 2.490 | yes | 0.14 |
+| feed_ipa_60 | success | 0.325 | 99.70 | 2.382 | yes | 0.18 |
+| nonvolatile_0 | success | 0.330 | 99.52 | 2.651 | yes | 0.14 |
+| nonvolatile_5 | success | 0.330 | 99.55 | 2.650 | yes | 0.18 |
+| feed_T_cold | success | 0.330 | 99.53 | 2.782 | yes | 0.14 |
+| feed_T_warm | success | 0.330 | 99.53 | 2.515 | yes | 0.18 |
+| p80_barbieri | success | 0.383 | 99.53 | 2.688 | no | 0.14 |
+| p60_barbieri | success | 0.356 | 99.53 | 2.637 | yes | 0.18 |
+| p60_marzal60 | success | 0.380 | 99.53 | 2.664 | no | 0.14 |
+| p80_marzal100 | success | 0.348 | 99.53 | 2.651 | yes | 0.18 |
+| distillate_80 | solver_failure (**not as predicted**) | - | - | - | - | 0.25 |
+| distillate_75 | solver_failure (**not as predicted**) | - | - | - | - | 0.19 |
 | distillate_68_too_wet | solver_failure (**not as predicted**) | - | - | - | - | 0.23 |
 | distillate_865_too_dry | dehydrator_out_of_range | 0.771 | - | - | yes | 0.14 |
-| distillate_90_marzal | solver_failure | - | - | - | - | 0.44 |
-| distillate_90_barbieri | solver_failure | - | - | - | - | 0.73 |
-| bottoms_005pct | success | 0.330 | 99.72 | 2.682 | yes | 0.14 |
-| bottoms_1pct | success | 0.330 | 98.50 | 2.683 | yes | 0.18 |
-| short_column | success | 0.379 | 99.53 | 2.734 | yes | 0.12 |
-| tall_column | success | 0.309 | 99.53 | 2.659 | yes | 0.22 |
-| subcooled_feed | success | 0.330 | 99.53 | 2.681 | yes | 0.17 |
-| pervaporation_50mbar | success | 0.330 | 99.43 | 2.685 | yes | 0.13 |
-| product_998 | dehydrator_out_of_range | 0.330 | - | - | yes | 0.18 |
-| combined_stress | success | 0.403 | 99.07 | 3.658 | yes | 0.14 |
+| distillate_90_marzal | solver_failure | - | - | - | - | 0.56 |
+| distillate_90_barbieri | solver_failure | - | - | - | - | 0.54 |
+| bottoms_005pct | success | 0.330 | 99.72 | 2.650 | yes | 0.18 |
+| bottoms_1pct | success | 0.330 | 98.50 | 2.651 | yes | 0.14 |
+| short_column | success | 0.379 | 99.53 | 2.703 | yes | 0.16 |
+| tall_column | success | 0.309 | 99.53 | 2.627 | yes | 0.23 |
+| subcooled_feed | success | 0.330 | 99.53 | 2.650 | yes | 0.14 |
+| pervaporation_50mbar | success | 0.330 | 99.43 | 2.654 | yes | 0.19 |
+| product_998 | dehydrator_out_of_range | 0.330 | - | - | yes | 0.14 |
+| combined_stress | success | 0.403 | 99.07 | 3.622 | yes | 0.18 |
 <!-- /c2:scenarios -->
 
 ### Outcomes that were not predicted
@@ -237,11 +237,11 @@ distillate flow that the balance dictates (added after seeing the failures; it c
 <!-- c2:diagnosis -->
 | Scenario | Target wt% IPA | At reflux 0.05 | At reflux 50 | Target is |
 | --- | ---: | ---: | ---: | ---: |
-| distillate_80 | 80.00 | 80.19 | 80.19 | below the leanest distillate this column gives (lowest reflux) |
-| distillate_75 | 75.00 | 75.17 | 75.17 (rejected by verifier) | below the leanest distillate this column gives (lowest reflux) |
+| distillate_80 | 80.00 | 80.19 | 80.19 (rejected by verifier) | below the leanest distillate this column gives (lowest reflux) |
+| distillate_75 | 75.00 | 75.17 | 75.17 | below the leanest distillate this column gives (lowest reflux) |
 | distillate_68_too_wet | 68.00 | 68.13 | 68.13 (rejected by verifier) | below the leanest distillate this column gives (lowest reflux) |
-| distillate_90_marzal | 90.00 | 81.09 | 87.19 | above the richest distillate this column gives (highest reflux) |
-| distillate_90_barbieri | 90.00 | 79.62 | 88.29 | above the richest distillate this column gives (highest reflux) |
+| distillate_90_marzal | 90.00 | 81.10 | 87.19 | above the richest distillate this column gives (highest reflux) |
+| distillate_90_barbieri | 90.00 | 79.63 | 88.29 | above the richest distillate this column gives (highest reflux) |
 <!-- /c2:diagnosis -->
 
 ## Known limits and open items
@@ -257,7 +257,7 @@ distillate flow that the balance dictates (added after seeing the failures; it c
   380 to 403 K.
 
 <!-- c2:cp-check -->
-Between 353.1 and 403.1 K the model's mean IPA liquid heat capacity is 243 J/mol/K; the measured mean for 21-81 C is 180.3. Using the measured value would lower the dehydrator feed heating by 5.8 kW (1.9 % of total heating).
+Between 353.1 and 403.1 K the mean IPA liquid heat capacity is 218 J/mol/K. The source's stated uncertainty there (3 %) is worth 0.6 kW (0.2 % of total heating).
 <!-- /c2:cp-check -->
 
 - `open`: tray count and feed tray have no source (design assumption, tested at 12 and 40 trays); residue identity;

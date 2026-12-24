@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T04:44:13.819389+00:00",
-  "git_sha": "ebad9b110d2b5c8963948be728f3b5bc028000a8",
+  "timestamp_utc": "2026-12-24T05:35:53.792385+00:00",
+  "git_sha": "b167c4f53d9572049a8f877206b6015da4acd851",
   "source_tree_clean": true,
   "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -24,90 +24,90 @@
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.1089718339499086,
-     "process_s": 1.6026812079362571
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0406525409780443,
+     "process_s": 1.5187576250173151
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.0191502920351923,
-     "process_s": 1.4825252089649439
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0261033340357244,
+     "process_s": 1.4945084168575704
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.030634333146736,
-     "process_s": 1.5005680839531124
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0359781659208238,
+     "process_s": 1.5088961659930646
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.094495875062421,
-     "process_s": 1.60431604180485
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0429925001226366,
+     "process_s": 1.5242986248340458
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.149782083928585,
-     "process_s": 1.6608692919835448
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0549415410496294,
+     "process_s": 1.5444696671329439
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.1641718330793083,
-     "process_s": 1.6564496250357479
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0318712920416147,
+     "process_s": 1.5067627502139658
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.141813457943499,
-     "process_s": 1.6313460839446634
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0387187500018626,
+     "process_s": 1.5124053331092
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.141812624875456,
-     "process_s": 1.6616448750719428
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0574513748288155,
+     "process_s": 1.5327567090280354
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.0678524589166045,
-     "process_s": 1.5322924999054521
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.0487064158078283,
+     "process_s": 1.5259740410838276
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 6.157873067648906e-16,
-     "simulate_s": 1.1886337909381837,
-     "process_s": 1.6769849171396345
+     "worst_balance_residual": 5.203948089148027e-16,
+     "simulate_s": 1.1483954167924821,
+     "process_s": 1.6321780420839787
     }
    ]
   },
@@ -122,90 +122,90 @@
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0677129169926047,
-     "process_s": 1.5617654169909656
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0877684999722987,
+     "process_s": 1.5677265000995249
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0410993748810142,
-     "process_s": 1.5244617499411106
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0351548749022186,
+     "process_s": 1.5065867910161614
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0285916249267757,
-     "process_s": 1.4868853338994086
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0394497918896377,
+     "process_s": 1.511712333187461
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0378004170488566,
-     "process_s": 1.5008422920946032
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0298202498815954,
+     "process_s": 1.499593583168462
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.034773875027895,
-     "process_s": 1.509639082942158
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.038851666962728,
+     "process_s": 1.508343166904524
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0313865831121802,
-     "process_s": 1.5009592920541763
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0321066251490265,
+     "process_s": 1.5053052499424666
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0429340421687812,
-     "process_s": 1.5013128330465406
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.1116487081162632,
+     "process_s": 1.594234500080347
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.042435459094122,
-     "process_s": 1.5149632908869535
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.084912084043026,
+     "process_s": 1.5778810000047088
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0315984999760985,
-     "process_s": 1.4993970419745892
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.0945017498452216,
+     "process_s": 1.5735300830565393
     },
     {
      "status": "success",
      "termination_condition": "optimal",
      "ipopt_iterations": 4,
      "verification_passed": true,
-     "worst_balance_residual": 7.105427357601002e-16,
-     "simulate_s": 1.0184391669463366,
-     "process_s": 1.4792854159604758
+     "worst_balance_residual": 5.082873983389011e-16,
+     "simulate_s": 1.1254650838673115,
+     "process_s": 1.6429718749132007
     }
    ]
   }
