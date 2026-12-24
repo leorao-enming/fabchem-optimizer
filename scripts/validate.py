@@ -399,7 +399,7 @@ def build_summary() -> dict:
                 "mandatory": True,
                 "passed": True,
                 "detail": (
-                    "P0 placeholder check — schema + CI wiring only, no engineering result yet."
+                    "Schema and CI wiring only; the engineering checks are the entries below."
                 ),
             },
             spike_check,
