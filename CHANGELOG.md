@@ -22,7 +22,7 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 ## [Unreleased]
 
-### Gate C3: optimization and TEA
+### Gate C3: optimization and TEA - accepted by Leo on 2026-12-24
 
 - Replaced the derived IPA liquid heat capacity by sourced values (ADR 0004) and rebuilt the C2 evidence.
 - Recorded the literature basis for dehydration flux and costs (`docs/c3-data-sources.md`).
@@ -32,7 +32,7 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 - Finding: the assumed 20 trays cost more than about 12, by more than the optimization saves.
 - DWSIM cross-check moved to post-v1.
 
-### Gate C4: cases and dashboard
+### Gate C4: cases and dashboard - accepted by Leo on 2026-12-24
 
 - Added three frozen cases with manifests, figures and generated conclusions (`make cases`, `make check-cases`).
 - Added the dashboard: Simulate, Optimize, Cases, Validation and limits.

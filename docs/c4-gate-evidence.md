@@ -1,6 +1,6 @@
 # C4 gate evidence: cases and dashboard
 
-**Status: evidence ready, waiting for the owner's decision.**
+**Status: accepted by the owner on 2026-12-24, after the Linux and Docker run passed. Accepting it does not close the points to know below.**
 
 | Requirement (Overview 5.4, 5.6, 9) | Evidence |
 |---|---|

@@ -171,7 +171,7 @@ def render() -> str:
     s1, s12 = vs["optimized"], vs_opt
     return f"""# C3 gate evidence: optimization and screening-level TEA
 
-**Status: evidence ready, waiting for the owner's decision.** Written by `scripts/c3_report.py` from
+**Status: accepted by the owner on 2026-12-24, after the Linux and Docker run passed. Accepting it does not close the open items below.** Written by `scripts/c3_report.py` from
 `evidence/c3-*.json`; a unit test fails if they differ. Rebuild with `make evidence-c3` (needs IPOPT).
 
 Generated at commit `{p["git_sha"][:12]}` (source tree clean: {"yes" if p["source_tree_clean"] else "**no**"}).
@@ -269,7 +269,7 @@ again, tampering rejected. `test_c3_optimize_solver.py`: scan against optimum, d
 - Tray count is scanned, not optimized; the feed tray is not optimized.
 - DWSIM cross-check moved to post-v1 (allowed by the Overview risk table; no .NET or DWSIM here).
 - Heat of mixing, residue identity: as in C2.
-- Linux reference runtime: not run.
+- Committed numbers come from macOS. Linux and the container reproduced them (GitHub Actions run 51530463645), except solver counts that are reported only (ADR 0006).
 """
 
 

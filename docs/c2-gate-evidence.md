@@ -263,5 +263,5 @@ Between 353.1 and 403.1 K the mean IPA liquid heat capacity is 218 J/mol/K. The 
 - `open`: tray count and feed tray have no source (design assumption, tested at 12 and 40 trays); residue identity;
   heat of mixing; pump, vacuum and chiller power; tray efficiency and pressure drop.
 - IPA permeate loss follows the source's assumed IPA flux, not a direct measurement (ADR 0003).
-- Evidence was generated on macOS. The Linux reference runtime was not run for C2.
+- Evidence was generated on macOS. Linux passed the C2 checks later (GitHub Actions run 51530463645).
 - No optimization, TEA, Monte Carlo or DWSIM comparison: out of scope for C2.

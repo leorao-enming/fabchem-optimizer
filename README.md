@@ -121,8 +121,8 @@ not guaranteed there (section 5.6 of the Overview doc).
 | P0 | Repo skeleton, ADR template, CI empty-run | ✅ this commit |
 | C1 | Thermo spike: IPA/water VLE match, NRTL provenance, solver smoke test | Closed out by owner decision (2026-12-24): Gates A and C pass, **Gate B stays FAIL** as a data-quality finding; both Barbieri 2024 and Marzal 1996 are carried as sensitivity inputs. `docs/c1-gate-evidence.md` |
 | C2 | Baseline flowsheet, mass/energy closure | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
-| C3 | Optimization + TEA | Evidence ready, waiting for the owner: `docs/c3-gate-evidence.md`, ADR 0004, ADR 0005 |
-| C4 | Dashboard + 3 cases | Evidence ready, waiting for the owner: `docs/c4-gate-evidence.md` |
+| C3 | Optimization + TEA | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c3-gate-evidence.md`, ADR 0004, ADR 0005 |
+| C4 | Dashboard + 3 cases | ✅ accepted by the owner (2026-12-24): `docs/c4-gate-evidence.md`, ADR 0006 |
 | C5 | v1.0.0 release | Material prepared, **not released**: `docs/c5-gate-evidence.md` |
 
 ## Non-goals (v1)

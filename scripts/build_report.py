@@ -331,7 +331,7 @@ Our cost is above the 162 €/t published for the same process. Our feed holds l
 4. **Cost.** Column cost rests on four published packages. Several ranges in Appendix A are our own judgement and are marked as such.
 5. **Design freedom.** Tray count and pressure were scanned, not optimized; the feed tray was not optimized.
 6. **Physics left out.** Heat of mixing, tray efficiency, pressure drop, heat integration and the identity of the residue.
-7. **Platform.** These results were calculated on macOS. The Linux reference container has run the solver test of an earlier version, not these cases.
+7. **Platform.** These results were calculated on macOS. Linux and the reference container reproduced the costs, energies and compositions. Counts of solves that end at the iteration limit differ slightly between machines.
 
 ## 10. Future work
 

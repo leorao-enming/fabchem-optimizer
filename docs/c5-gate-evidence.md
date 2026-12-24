@@ -14,7 +14,7 @@
 | Demo video, 2-3 minutes | **draft** with computer voice | `docs/demo/` |
 | Resume bullets, introductions, 12 cards | ready | `docs/interview/` |
 | Two rehearsals | **not done**, owner | - |
-| Clean run on Linux and in Docker, CI green | **not passed** | run 51528496988, see "First Linux and Docker run" |
+| Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts; repeat on the release commit | run 51530463645; first run failed, see below |
 | v1.0.0 tag | **not done**, owner | - |
 | DWSIM cross-check | moved to post-v1 | ADR 0005 |
 
@@ -40,3 +40,14 @@ passed, none skipped, and both C1 checks passed. The image built and its smoke t
 - After this run the owner approved ADR 0006: these three counts are now reported only. This relaxes the check; this run stays recorded as failed.
 - The validation summary and the dashboard start were skipped by the failure. The workflow now runs them anyway; the
   job still fails when the comparison fails.
+
+## Later runs (2026-12-24)
+
+| Run | Commit | Comparison rule | Result |
+|---|---|---|---|
+| 51529681129 | `35cda87` | original | comparison failed in both jobs, on the same three counts only; validation and dashboard start passed |
+| 51530463645 | `02f517d` | ADR 0006 | **passed**: 242 tests, C1 checks, 117 KPIs, validation, image build, dashboard start |
+
+- The counts also changed between runs of the same job: the runner gave 8 / 6 / 1 first and 7 / 5 / 0 in the second run (order as in the table above).
+- Tests and validation ran on the Linux runner, not inside the container. The container ran the smoke test, the cases and the dashboard.
+- Validation took 13 to 15 minutes on the runner, against 2 to 7 on macOS.
