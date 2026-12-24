@@ -63,7 +63,15 @@ jobs:
       - name: Build image and run the solver smoke test
         run: docker build -t fabchem . && docker run --rm fabchem
 
+      - name: All tests in the container
+        run: docker run --rm fabchem python -m pytest tests -q -rs
+
+      - name: Validation summary in the container
+        if: ${{ !cancelled() }}
+        run: docker run --rm fabchem python scripts/validate.py
+
       - name: Frozen cases in the container against the committed results
+        if: ${{ !cancelled() }}
         run: docker run --rm fabchem python scripts/reproduce_cases.py --check
 
       - name: Dashboard starts in the container
