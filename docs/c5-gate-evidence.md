@@ -1,6 +1,6 @@
 # C5 gate evidence: release material
 
-**Status: prepared, not released.** Several items need the owner; see `docs/release/v1.0.0-checklist.md`.
+**Status: release commit prepared, waiting for the owner's acceptance and tag.** Two items are moved to after the release by owner decision (2026-12-24) and stay open; see `docs/release/v1.0.0-checklist.md`.
 
 | Requirement (Overview 3, 7, 9) | State | Evidence |
 |---|---|---|
@@ -10,11 +10,11 @@
 | Architecture diagram | ready | `docs/report/figures/architecture.png` |
 | PDF checksum, case manifests | ready | `docs/release/SHA256SUMS`, `cases/*/manifest.json` |
 | Frozen dependencies, license list, SBOM | ready | `requirements.lock`, `docs/release/licenses.md`, `sbom.json` |
-| CHANGELOG, release notes | ready (notes are a draft) | `CHANGELOG.md`, `docs/release/release-notes-draft.md` |
-| Demo video, 2-3 minutes | **draft** with computer voice | `docs/demo/` |
+| CHANGELOG, release notes | ready | `CHANGELOG.md`, `docs/release/release-notes.md` |
+| Demo video, 2-3 minutes | **not finished**: draft with computer voice; moved to after the release | `docs/demo/` |
 | Resume bullets, introductions, 12 cards | ready | `docs/interview/` |
-| Two rehearsals | **not done**, owner | - |
-| Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts; repeat on the release commit | run 51530463645; first run failed, see below |
+| Two rehearsals | **not done**; moved to after the release | - |
+| Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts; repeat on the release commit | run 51534264296; first run failed, see below |
 | v1.0.0 tag | **not done**, owner | - |
 | DWSIM cross-check | moved to post-v1 | ADR 0005 |
 
@@ -47,7 +47,8 @@ passed, none skipped, and both C1 checks passed. The image built and its smoke t
 |---|---|---|---|
 | 51529681129 | `35cda87` | original | comparison failed in both jobs, on the same three counts only; validation and dashboard start passed |
 | 51530463645 | `02f517d` | ADR 0006 | **passed**: 242 tests, C1 checks, 117 KPIs, validation, image build, dashboard start |
+| 51534264296 | `17544c6` | ADR 0006 | **passed**: as before, plus all 242 tests and the validation inside the container (clean clone) |
 
 - The counts also changed between runs of the same job: the runner gave 8 / 6 / 1 first and 7 / 5 / 0 in the second run (order as in the table above).
-- Tests and validation ran on the Linux runner, not inside the container. The container ran the smoke test, the cases and the dashboard.
+- Up to run 51530463645 the container ran only the smoke test, the cases and the dashboard; since run 51534264296 also the tests and the validation.
 - Validation took 13 to 15 minutes on the runner, against 2 to 7 on macOS.

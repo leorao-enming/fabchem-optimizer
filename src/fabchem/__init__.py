@@ -23,4 +23,4 @@ app/ only calls into this package via
 simulate()/optimize(), never touching Pyomo variables directly.
 """
 
-__version__ = "1.0.0rc1"
+__version__ = "1.0.0"

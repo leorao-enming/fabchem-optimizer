@@ -1,6 +1,6 @@
 [project]
 name = "fabchem-optimizer"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Equation-oriented IPA/water recovery-and-dehydration flowsheet (IDAES/Pyomo) with screening-level TEA."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"

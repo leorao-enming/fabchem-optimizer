@@ -38,11 +38,12 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 - Added the dashboard: Simulate, Optimize, Cases, Validation and limits.
 - `make clean` no longer deletes committed evidence.
 
-### Gate C5: release preparation (not released)
+### Gate C5: release preparation (released once the tag `v1.0.0` exists)
 
-- Version 1.0.0rc1. Added report (Markdown, HTML, PDF), checksum, license list, SBOM, draft demo video, interview package, release notes draft and checklist.
+- Version 1.0.0. Added report (Markdown, HTML, PDF), checksum, license list, SBOM, draft demo video, interview package, release notes and checklist.
 - The manual CI workflow also solves the cases on Linux and in the container. The first run failed on three solver counts: see `docs/c5-gate-evidence.md`.
 - Relaxed `make check-cases` for exactly these three counts, approved by the owner (ADR 0006). All other KPIs are compared as before.
+- Moved to after the release by owner decision: the owner's narration for the demo video, the two interview rehearsals.
 
 ### Gate C2: baseline flowsheet - accepted by Leo on 2026-12-24
 

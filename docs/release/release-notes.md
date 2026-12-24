@@ -1,6 +1,6 @@
-# fabchem-optimizer v1.0.0: release notes (draft)
+# fabchem-optimizer v1.0.0: release notes
 
-Not released. The version in the repository is 1.0.0rc1 until the owner tags v1.0.0.
+These notes apply once the tag `v1.0.0` exists.
 
 **What it is.** A screening-level model for recovering 99.5 wt% isopropanol from a wet solvent stream: distillation below the
 azeotrope, then a reduced-order membrane model, with optimization, cost estimate and uncertainty.
@@ -22,6 +22,12 @@ uncertain between 519 and 778 k€/yr (5-95 %).
 - One of four vapor-liquid checks fails (Gate B) and is reported as failed.
 - Membrane model: five published rows, 130 °C, 20 mbar, product up to 99.5 wt% only.
 - 20 trays are assumed; about 12 look cheaper in this cost model.
+- Three solver counts depend on the machine and are reported, not compared (ADR 0006).
 - No plant data. The DWSIM cross-check is postponed to after v1.
+
+**Not finished in this release** (owner decision, 2026-12-24)
+
+- The demo video is a draft with a computer voice. A version with the owner's narration follows later.
+- The two interview rehearsals have not been done.
 
 **Note.** Most of the code was written with an AI assistant under the owner's direction.
