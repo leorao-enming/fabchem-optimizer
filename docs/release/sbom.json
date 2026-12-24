@@ -6,7 +6,7 @@
   "component": {
    "type": "application",
    "name": "fabchem-optimizer",
-   "version": "1.0.0rc1",
+   "version": "1.0.0",
    "licenses": [
     {
      "license": {

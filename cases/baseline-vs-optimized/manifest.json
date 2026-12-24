@@ -1,9 +1,9 @@
 {
- "run_id": "baseline-vs-optimized-20261224T060732Z",
+ "run_id": "baseline-vs-optimized-20261224T074203Z",
  "case_name": "baseline-vs-optimized",
- "timestamp_utc": "2026-12-24T06:07:32.875755+00:00",
- "git_sha": "fa42a1a3b0cce59b4e0ffb38dbd29d759b0f80ff",
- "app_version": "1.0.0rc1",
+ "timestamp_utc": "2026-12-24T07:42:03.651042+00:00",
+ "git_sha": "568b7b956eab8a600441e5f4e39cc4ad3f40105b",
+ "app_version": "1.0.0",
  "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
  "config_hash": "sha256:98e9d2014dcd54e467afe4c27bd7cc12fed667d9cc785853f965bc0795c8ac60",
  "solver": {
@@ -11,7 +11,7 @@
   "version": "3.13.2.0",
   "termination_condition": "optimal"
  },
- "wall_time_s": 8.25,
+ "wall_time_s": 7.95,
  "warnings": [
   "Dehydration unit: reduced-order separator (fitted pervaporation flux law, ADR 0005); not a rigorous adsorption or membrane design.",
   "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
