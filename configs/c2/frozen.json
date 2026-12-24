@@ -1,0 +1,415 @@
+{
+ "purpose": "Gate C2 frozen criteria, committed before any flowsheet result existed. Do not edit to make a result pass; a needed relaxation goes in an ADR and leaves that item incomplete.",
+ "frozen_on": "2026-12-24",
+ "tolerances": {
+  "balance_normalized": 1e-06,
+  "vle_relative": 1e-06,
+  "mole_fraction_sum": 1e-08,
+  "physical_slack": 1e-09,
+  "spec_abs_mass_fraction": 1e-08,
+  "cold_start_kpi_relative_spread": 1e-06,
+  "note": "balance_normalized: total mass, each component and energy, every unit, every column stage and the whole flowsheet. Strict '<'. Distillate and every stage vapor must have IPA fraction strictly below the model azeotrope of the same parameter set and pressure (no slack)."
+ },
+ "normalization": {
+  "total_mass": "|in - out| / total mass in to the unit",
+  "component": "|in - out| / that component's mass in to the unit; if the component does not enter, |out| / total mass in",
+  "energy": "|H_in + Q - H_out| / max(sum|Q|, sum|H_in|, sum|H_out|), enthalpy zero = pure liquids at 298.15 K"
+ },
+ "cold_starts": {
+  "n": 10,
+  "sets": [
+   "marzal1996_100kpa",
+   "barbieri2024"
+  ],
+  "definition": "each start is a new Python process that receives only the scenario; no saved state"
+ },
+ "solver": {
+  "name": "ipopt",
+  "tol": 1e-10,
+  "max_iter": 500,
+  "reflux_ratio_bounds": [
+   0.05,
+   50.0
+  ]
+ },
+ "scenario_bounds": {
+  "feed_kg_h": [
+   100.0,
+   3500.0
+  ],
+  "ipa_wt": [
+   0.2,
+   0.6
+  ],
+  "nonvolatile_wt": [
+   0.0,
+   0.05
+  ],
+  "feed_T_K": [
+   283.15,
+   313.15
+  ],
+  "column_pressure_kPa": [
+   60.0,
+   101.325
+  ],
+  "n_trays": [
+   10,
+   40
+  ],
+  "feed_subcooling_K": [
+   0.0,
+   30.0
+  ],
+  "distillate_ipa_wt": [
+   0.65,
+   0.9
+  ],
+  "bottoms_ipa_wt": [
+   0.0005,
+   0.02
+  ],
+  "product_ipa_wt": [
+   0.99,
+   0.999
+  ]
+ },
+ "nrtl_applicability": {
+  "note": "Isobaric pressures the authors regressed on, and the temperature span of those data (data/vle/*.csv, pure end points included). A run is labelled extrapolated if the column pressure or any stage temperature is outside.",
+  "barbieri2024": {
+   "pressure_kPa": [
+    60.0,
+    80.0
+   ],
+   "temperature_K": [
+    340.92,
+    366.57
+   ]
+  },
+  "marzal1996_60kpa": {
+   "pressure_kPa": [
+    60.0,
+    60.0
+   ],
+   "temperature_K": [
+    340.52,
+    359.14
+   ]
+  },
+  "marzal1996_100kpa": {
+   "pressure_kPa": [
+    100.0,
+    100.0
+   ],
+   "temperature_K": [
+    352.65,
+    372.78
+   ]
+  }
+ },
+ "dehydrator": {
+  "source": "Khan et al., Membranes 15 (2025) 224, doi:10.3390/membranes15080224, Tables 2 and 9",
+  "operating_T_K": 403.15,
+  "product_water_wt": 0.005,
+  "cases": {
+   "20mbar": {
+    "feed_water_wt": [
+     0.15,
+     0.2,
+     0.25,
+     0.3
+    ],
+    "permeate_water_wt": [
+     0.9877,
+     0.9906,
+     0.9925,
+     0.9937
+    ],
+    "permeate_condensate_T_K": 290.15
+   },
+   "50mbar": {
+    "feed_water_wt": [
+     0.15
+    ],
+    "permeate_water_wt": [
+     0.9819
+    ],
+    "permeate_condensate_T_K": 305.15
+   }
+  },
+  "range_edge_slack": 1e-06,
+  "flagged_extrapolation_feed_water_wt": [
+   0.1,
+   0.3
+  ],
+  "note": "'reject' (default): outside the tabulated feed-water range or product spec the unit returns dehydrator_out_of_range. 'flag': used only by the parameter comparison below; linear extension of the nearest segment, result labelled extrapolated."
+ },
+ "parameter_comparison": {
+  "sets": [
+   "marzal1996_100kpa",
+   "barbieri2024"
+  ],
+  "design_mode": "baseline scenario for both sets (distillate and bottoms compositions fixed): purity and recovery are then fixed by specification, so the parameter effect appears in reflux and energy",
+  "rating_mode": "both sets run at the reflux ratio and distillate mass flow obtained by the marzal1996_100kpa design run (column_spec=operation, dehydrator_out_of_range=flag): the parameter effect appears in distillate purity, recovery and energy"
+ },
+ "failure_types": [
+  "input_out_of_bounds",
+  "solver_failure",
+  "dehydrator_out_of_range",
+  "verification_failure"
+ ],
+ "baseline": {
+  "feed_kg_h": 1000.0,
+  "ipa_wt": 0.4,
+  "water_wt": 0.58,
+  "nonvolatile_wt": 0.02,
+  "feed_T_K": 298.15,
+  "column_pressure_kPa": 101.325,
+  "nrtl_set": "marzal1996_100kpa",
+  "n_trays": 20,
+  "feed_tray": 15,
+  "feed_subcooling_K": 0.0,
+  "column_spec": "composition",
+  "distillate_ipa_wt": 0.85,
+  "bottoms_ipa_wt": 0.002,
+  "reflux_ratio": null,
+  "distillate_kg_h": null,
+  "product_ipa_wt": 0.995,
+  "pervaporation_case": "20mbar",
+  "dehydrator_out_of_range": "reject"
+ },
+ "scenarios": [
+  {
+   "name": "baseline_marzal",
+   "overrides": {},
+   "expected": "success"
+  },
+  {
+   "name": "baseline_barbieri",
+   "overrides": {
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_flow_low",
+   "overrides": {
+    "feed_kg_h": 100.0
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_flow_high",
+   "overrides": {
+    "feed_kg_h": 3500.0
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_ipa_20",
+   "overrides": {
+    "ipa_wt": 0.2,
+    "water_wt": 0.78,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_ipa_30",
+   "overrides": {
+    "ipa_wt": 0.3,
+    "water_wt": 0.68,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_ipa_50",
+   "overrides": {
+    "ipa_wt": 0.5,
+    "water_wt": 0.48,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_ipa_60",
+   "overrides": {
+    "ipa_wt": 0.6,
+    "water_wt": 0.38,
+    "nonvolatile_wt": 0.02
+   },
+   "expected": "success"
+  },
+  {
+   "name": "nonvolatile_0",
+   "overrides": {
+    "ipa_wt": 0.4,
+    "water_wt": 0.6,
+    "nonvolatile_wt": 0.0
+   },
+   "expected": "success"
+  },
+  {
+   "name": "nonvolatile_5",
+   "overrides": {
+    "ipa_wt": 0.4,
+    "water_wt": 0.55,
+    "nonvolatile_wt": 0.05
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_T_cold",
+   "overrides": {
+    "feed_T_K": 283.15
+   },
+   "expected": "success"
+  },
+  {
+   "name": "feed_T_warm",
+   "overrides": {
+    "feed_T_K": 313.15
+   },
+   "expected": "success"
+  },
+  {
+   "name": "p80_barbieri",
+   "overrides": {
+    "column_pressure_kPa": 80.0,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success"
+  },
+  {
+   "name": "p60_barbieri",
+   "overrides": {
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "success"
+  },
+  {
+   "name": "p60_marzal60",
+   "overrides": {
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "marzal1996_60kpa"
+   },
+   "expected": "success"
+  },
+  {
+   "name": "p80_marzal100",
+   "overrides": {
+    "column_pressure_kPa": 80.0
+   },
+   "expected": "success"
+  },
+  {
+   "name": "distillate_80",
+   "overrides": {
+    "distillate_ipa_wt": 0.8
+   },
+   "expected": "success"
+  },
+  {
+   "name": "distillate_75",
+   "overrides": {
+    "distillate_ipa_wt": 0.75
+   },
+   "expected": "success"
+  },
+  {
+   "name": "distillate_68_too_wet",
+   "overrides": {
+    "distillate_ipa_wt": 0.68
+   },
+   "expected": "dehydrator_out_of_range"
+  },
+  {
+   "name": "distillate_865_too_dry",
+   "overrides": {
+    "distillate_ipa_wt": 0.865
+   },
+   "expected": "dehydrator_out_of_range"
+  },
+  {
+   "name": "distillate_90_marzal",
+   "overrides": {
+    "distillate_ipa_wt": 0.9
+   },
+   "expected": "solver_failure"
+  },
+  {
+   "name": "distillate_90_barbieri",
+   "overrides": {
+    "distillate_ipa_wt": 0.9,
+    "nrtl_set": "barbieri2024"
+   },
+   "expected": "solver_failure"
+  },
+  {
+   "name": "bottoms_005pct",
+   "overrides": {
+    "bottoms_ipa_wt": 0.0005
+   },
+   "expected": "success"
+  },
+  {
+   "name": "bottoms_1pct",
+   "overrides": {
+    "bottoms_ipa_wt": 0.01
+   },
+   "expected": "success"
+  },
+  {
+   "name": "short_column",
+   "overrides": {
+    "n_trays": 12,
+    "feed_tray": 9
+   },
+   "expected": "success"
+  },
+  {
+   "name": "tall_column",
+   "overrides": {
+    "n_trays": 40,
+    "feed_tray": 30
+   },
+   "expected": "success"
+  },
+  {
+   "name": "subcooled_feed",
+   "overrides": {
+    "feed_subcooling_K": 20.0
+   },
+   "expected": "success"
+  },
+  {
+   "name": "pervaporation_50mbar",
+   "overrides": {
+    "pervaporation_case": "50mbar"
+   },
+   "expected": "success"
+  },
+  {
+   "name": "product_998",
+   "overrides": {
+    "product_ipa_wt": 0.998
+   },
+   "expected": "dehydrator_out_of_range"
+  },
+  {
+   "name": "combined_stress",
+   "overrides": {
+    "ipa_wt": 0.2,
+    "water_wt": 0.75,
+    "nonvolatile_wt": 0.05,
+    "column_pressure_kPa": 60.0,
+    "nrtl_set": "barbieri2024",
+    "feed_T_K": 283.15
+   },
+   "expected": "success"
+  }
+ ],
+ "scenario_note": "'expected' is a prediction written before the runs. A mismatch is reported, not corrected."
+}

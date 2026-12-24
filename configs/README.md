@@ -8,4 +8,5 @@ parameter sets under evaluation (each tagged with its literature source and
 declared applicability range — section 5.5).
 
 Nothing here is generated — these are the frozen inputs that `make cases` reads.
-Empty at P0; first configs land with Gate C1 (model-basis memo + thermo spike).
+`c2/frozen.json`: Gate C2 tolerances, baseline, scenario list and parameter applicability, committed
+before the first flowsheet run.
