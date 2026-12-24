@@ -1,0 +1,315 @@
+{
+ "name": "cost-basis-2024-eur-v1",
+ "frozen_on": "2026-12-24",
+ "currency": "EUR",
+ "base_year": 2024,
+ "class": "screening-level TEA; not a Class 3 or industrial estimate",
+ "main_source": "Khan et al. 2025, Membranes 15, 224 (doi:10.3390/membranes15080224) and its supplement; same process type and 1000 kg/h scale",
+ "conversion": {
+  "note": "All base values are already 2024 EUR. CEPCI and the exchange rate are used only to restate older published totals for comparison.",
+  "cepci": {
+   "2004": 444.2,
+   "2024": 800.3,
+   "source": "Khan et al. 2025, Membranes 15, 224, section 3.1"
+  },
+  "usd_per_eur_2024": 1.0824,
+  "usd_source": "ECB reference rates, annual average, series EXR.A.USD.EUR.SP00.A"
+ },
+ "values": {
+  "operating_hours": {
+   "value": 8000.0,
+   "unit": "h/yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7"
+  },
+  "wacc": {
+   "value": 0.048,
+   "unit": "1/yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 5"
+  },
+  "plant_life": {
+   "value": 25.0,
+   "unit": "yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 5"
+  },
+  "chiller_life": {
+   "value": 20.0,
+   "unit": "yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 6"
+  },
+  "membrane_life": {
+   "value": 5.0,
+   "unit": "yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7"
+  },
+  "offsites": {
+   "value": 0.3,
+   "unit": "of installed cost",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 5"
+  },
+  "engineering": {
+   "value": 0.3,
+   "unit": "of installed + offsites",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 5"
+  },
+  "contingency": {
+   "value": 0.1,
+   "unit": "of installed + offsites",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 5"
+  },
+  "capex_factor": {
+   "value": 1.0,
+   "unit": "-",
+   "source": "multiplier on all installed cost; 1 = the source's estimate"
+  },
+  "insurance_maintenance": {
+   "value": 0.04,
+   "unit": "of total plant cost per yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7 (1.5 % + 2.5 %)"
+  },
+  "labor": {
+   "value": 120000.0,
+   "unit": "EUR/yr",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7 (2 persons x 60,000)"
+  },
+  "steam_price": {
+   "value": 35.0,
+   "unit": "EUR/t",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7, 8.75 bar 175 C"
+  },
+  "steam_latent": {
+   "value": 2031.7,
+   "unit": "kJ/kg",
+   "source": "NIST WebBook SRD 69, saturated water at 175 C, interpolated"
+  },
+  "electricity_price": {
+   "value": 60.0,
+   "unit": "EUR/MWh",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7"
+  },
+  "cooling_water_price": {
+   "value": 0.32,
+   "unit": "EUR/m3",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7"
+  },
+  "cooling_water_heat": {
+   "value": 41.8,
+   "unit": "MJ/m3",
+   "source": "15 to 25 C (Khan et al. 2025, Membranes 15, 224), enthalpies NIST WebBook SRD 69"
+  },
+  "waste_price": {
+   "value": 3.2,
+   "unit": "EUR/m3",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7; applied to permeate and bottoms at 1000 kg/m3"
+  },
+  "ipa_price": {
+   "value": 1730.0,
+   "unit": "EUR/t",
+   "source": "Khan et al. 2025, Membranes 15, 224, Table 7; values lost IPA only, never revenue"
+  },
+  "chiller_cop": {
+   "value": 3.4,
+   "unit": "-",
+   "source": "Khan et al. 2025, Membranes 15, 224, section 2.2.2"
+  },
+  "module_price": {
+   "value": 21124.0,
+   "unit": "EUR/m2",
+   "source": "mean of three values derived from Khan et al. 2025, Membranes 15, 224, Tables S6-S8 (module cost / area = 21,268, 21,021, 21,082)"
+  },
+  "membrane_share": {
+   "value": 0.354,
+   "unit": "of module price",
+   "source": "inferred: reproduces the D-PV annual capital of Table S11; the unused D-PV-D and PV cases then agree within 0.01 %"
+  },
+  "column_fixed": {
+   "value": 70088.0,
+   "unit": "EUR",
+   "source": "least squares on the four 10-stage column costs of Tables S5-S7 against overhead vapor (errors -7 to +6 %)"
+  },
+  "column_per_vapor": {
+   "value": 24.029,
+   "unit": "EUR/(kg/h)",
+   "source": "same fit"
+  },
+  "column_stage_exponent": {
+   "value": 0.5,
+   "unit": "-",
+   "source": "cost x (stages/10)^m; the source's 20-stage and 28-stage columns give m = 0.06 and 0.93, so 0.5 is the middle of a wide range"
+  },
+  "flux_factor": {
+   "value": 1.0,
+   "unit": "-",
+   "source": "multiplier on the fitted water flux law"
+  }
+ },
+ "equipment": {
+  "note": "Khan et al. 2025, Membranes 15, 224, Tables 6 and S6. cost = reference cost x (capacity / reference capacity)^exponent; installed = cost x install factor",
+  "column": {
+   "install": 4.0
+  },
+  "pump": {
+   "cost": 6200.0,
+   "capacity": 587.0,
+   "unit": "kg/h",
+   "exponent": 0.6,
+   "install": 4.0
+  },
+  "heater": {
+   "cost": 9900.0,
+   "capacity": 587.0,
+   "unit": "kg/h",
+   "exponent": 0.68,
+   "install": 3.5,
+   "note": "also used for the feed preheater, which the source does not have"
+  },
+  "interstage_heater": {
+   "cost": 9900.0,
+   "capacity": 87.0,
+   "unit": "kg/h permeate",
+   "exponent": 0.68,
+   "install": 3.5
+  },
+  "permeate_condenser": {
+   "cost": 10900.0,
+   "capacity": 87.0,
+   "unit": "kg/h permeate",
+   "exponent": 0.68,
+   "install": 3.5
+  },
+  "module": {
+   "install": 2.0
+  },
+  "vacuum_pump": {
+   "cost": 60600.0,
+   "capacity": 18.5,
+   "unit": "kg/h air per kPa",
+   "exponent": 0.75,
+   "install": 1.7
+  },
+  "chiller": {
+   "cost": 17655.0,
+   "capacity": 42.0,
+   "unit": "kW",
+   "exponent": 0.6,
+   "install": 1.6
+  }
+ },
+ "vacuum": {
+  "note": "Khan et al. 2025, Membranes 15, 224, Eqs. 2-4 (after Seider et al.): W[lb/h] = 5 + (0.0298 + 0.03088 ln P - 0.0005733 (ln P)^2) V^0.66, P torr, V ft3; Bkw = 3.974 (W/P)^0.963. Used below SF = 1, as in the source. This reading reproduces the source's pump size (1.26 against 1.3), cost and electricity (163 against 164 MWh/yr).",
+  "module_volume_m3_per_m2": 0.03
+ },
+ "not_included": [
+  "feed pump power (about 0.1 kW)",
+  "revenue",
+  "tax",
+  "working capital",
+  "start-up",
+  "evacuation before start"
+ ],
+ "distributions": {
+  "note": "triangular [low, mode, high] unless stated. 'source' = range published; 'assumption' = our judgement, no published range found. Independent draws.",
+  "steam_price": {
+   "tri": [
+    20.0,
+    35.0,
+    56.0
+   ],
+   "basis": "assumption: gas-price driven; the source calls the gas price highly uncertain; Do Thi et al. 2025 use 14.05 EUR/GJ, about 28.5 EUR/t"
+  },
+  "electricity_price": {
+   "tri": [
+    40.0,
+    60.0,
+    120.0
+   ],
+   "basis": "assumption"
+  },
+  "cooling_water_price": {
+   "tri": [
+    0.05,
+    0.32,
+    0.5
+   ],
+   "basis": "assumption"
+  },
+  "capex_factor": {
+   "tri": [
+    0.7,
+    1.0,
+    1.5
+   ],
+   "basis": "assumption: customary range for a study estimate; includes price-index and currency error"
+  },
+  "module_price": {
+   "tri": [
+    8450.0,
+    21124.0,
+    33798.0
+   ],
+   "basis": "source: +/-60 % (Khan et al. 2025, Membranes 15, 224, section 2.3.1)"
+  },
+  "membrane_life": {
+   "tri": [
+    1.0,
+    5.0,
+    10.0
+   ],
+   "basis": "source: 1-10 yr (Khan et al. 2025, Membranes 15, 224, section 3.4)"
+  },
+  "flux_factor": {
+   "tri": [
+    0.7,
+    1.0,
+    1.1
+   ],
+   "basis": "from data: the flux law is 15-39 % above the measured permeances of Table S15"
+  },
+  "column_stage_exponent": {
+   "uniform": [
+    0.06,
+    0.93
+   ],
+   "basis": "from data: the two values the source's taller columns give"
+  },
+  "wacc": {
+   "tri": [
+    0.03,
+    0.048,
+    0.09
+   ],
+   "basis": "upper end = the source's equity discount rate; lower end assumption"
+  },
+  "operating_hours": {
+   "tri": [
+    7000.0,
+    8000.0,
+    8400.0
+   ],
+   "basis": "assumption"
+  },
+  "labor": {
+   "tri": [
+    90000.0,
+    120000.0,
+    150000.0
+   ],
+   "basis": "assumption: +/-25 %"
+  },
+  "waste_price": {
+   "tri": [
+    1.6,
+    3.2,
+    6.4
+   ],
+   "basis": "assumption: factor of two"
+  },
+  "ipa_price": {
+   "tri": [
+    1000.0,
+    1730.0,
+    2200.0
+   ],
+   "basis": "assumption"
+  }
+ }
+}

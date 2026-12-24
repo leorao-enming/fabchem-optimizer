@@ -75,10 +75,21 @@ Limits:
 - **Cost data (Tables S5-S8, S11):** equipment costs in euro and annualized cost, WACC 4.8 %. D-PV: 162 €/t IPA.
 - Their NRTL parameters (Table S3) state a range of 25-100 °C, below the 130 °C membrane temperature.
 
-## 4. Still open
+## 4. Second reading (same day)
+
+- **Khan et al., Membranes 15 (2025) 367** (doi:10.3390/membranes15120367, read in full through Europe PMC): repeats the
+  IPA fluxes, adds the exact condition of the Table S15 point (114.7 °C, 18.7 mbar). No temperature series.
+- **Do Thi, Haaz, Toth, Results in Engineering 25 (2025) 104058** (doi:10.1016/j.rineng.2025.104058, open access, read
+  in full): PERVAP 4100 polymer membrane, IPA/water, 1-10 wt% water, 70-90 °C, 3 mbar. Table 5, Model II:
+  water D 4.58e-4 kmol/m²/h, E 59,828 kJ/kmol; IPA D 1.68e-4, E 41,178. Total annual cost of its
+  distillation-pervaporation plant: 294,000 €/yr for 1000 kg/h of 50 wt% IPA, without labor, membrane at 2007 prices.
+  It also quotes Van Hoof et al. 2004: 65.85 €/t for the ceramic-membrane hybrid, 130.04 €/t for azeotropic distillation.
+- **Klinov et al. 2017**: Unpaywall lists no open copy. Not read; not needed while the membrane stays at 130 °C.
+- **Membrane temperature** therefore stays fixed: the only published activation energies found are for another membrane.
+- **Cost basis**: built from Khan et al., see `configs/cost_basis.json` and ADR 0005.
+
+## 5. Still open
 
 - Monograph 6 coefficients not compared with the original page.
-- Membrane temperature dependence. Best lead: Klinov, Akberov, Fazlyev, Farakhov, J. Membr. Sci. 524 (2017) 321-333,
-  doi:10.1016/j.memsci.2016.11.057 (HybSi, ethanol and isopropanol, solution-diffusion model). Paywalled, not read.
-- PERVAP 4100HF paper (ScienceDirect S1026918523000562): site refused access, not read.
+- HybSi temperature dependence.
 - Residue identity and heat of mixing: not searched.
