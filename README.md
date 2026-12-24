@@ -12,6 +12,10 @@ independent verifier. No optimization or cost model exists yet. Nothing in this 
 treated as a released result until a `v1.0.0` tag exists.
 
 <!-- c2:readme -->
+- Baseline (Marzal 1996 set, 1 atm): 400.1 kg/h at 99.5 wt% IPA, overall IPA recovery 99.53 %, 296.6 kW heating (2.68 MJ per kg IPA).
+- Worst normalized mass/component/energy residual over units, column stages and the whole flowsheet: 6.2e-16 (limit 1e-6).
+- Cold starts: 10/10, 10/10 for the two parameter sets. Scenarios: 23/30 succeed; the others are kept as failures.
+- Switching to the Barbieri 2024 set changes total heating by +9.3 kW (+3.1 %). At 1 atm both sets are outside their fitted pressure, so both runs are labelled extrapolated.
 <!-- /c2:readme -->
 
 The dehydration step is a **reduced-order model** (literature pervaporation split), not a rigorous

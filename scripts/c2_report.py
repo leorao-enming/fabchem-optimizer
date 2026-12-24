@@ -199,7 +199,8 @@ def readme(base: dict, cold: dict, scen: dict, comp: dict) -> str:
     k, v = base["results"][M]["kpis"], base["results"][M]["verification"]
     x = scen["summary"]
     d = comp["design"]["kpis"]["total_heating_kW"]
-    worst = max(max(g.values()) for g in [*v["unit_residuals"].values(), v["overall_residuals"]])
+    groups = [*v["unit_residuals"].values(), v["overall_residuals"], v["column_stage_residuals"]]
+    worst = max(max(g.values()) for g in groups)
     starts = ", ".join(f"{s['n_success']}/{s['n']}" for s in cold["sets"].values())
     return "\n".join(
         [
@@ -207,7 +208,8 @@ def readme(base: dict, cold: dict, scen: dict, comp: dict) -> str:
             f"{k['product_ipa_wt_pct']:.1f} wt% IPA, overall IPA recovery "
             f"{k['overall_ipa_recovery_pct']:.2f} %, {k['total_heating_kW']:.1f} kW heating "
             f"({k['heating_MJ_per_kg_ipa']:.2f} MJ per kg IPA).",
-            f"- Worst normalized mass/component/energy residual: {worst:.1e} (limit 1e-6).",
+            f"- Worst normalized mass/component/energy residual over units, column stages and the "
+            f"whole flowsheet: {worst:.1e} (limit 1e-6).",
             f"- Cold starts: {starts} for the two parameter sets. "
             f"Scenarios: {x['n_success']}/{x['n']} succeed; the others are kept as failures.",
             f"- Switching to the Barbieri 2024 set changes total heating by "

@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T04:33:41.559636+00:00",
-  "git_sha": "b803cf23a98f2c237ac4bac2d897664aae257458",
+  "timestamp_utc": "2026-12-24T04:35:43.375296+00:00",
+  "git_sha": "f0e5c505e23ab902e14bae74209bdb06d48382fb",
   "source_tree_clean": true,
   "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -681,7 +681,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set marzal1996_100kpa is used outside its fitted range."
    ],
-   "wall_time_s": 1.494076083181426
+   "wall_time_s": 1.5737483748234808
   },
   "barbieri2024": {
    "status": "success",
@@ -1352,7 +1352,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set barbieri2024 is used outside its fitted range."
    ],
-   "wall_time_s": 0.1681780000217259
+   "wall_time_s": 0.16800229088403285
   }
  }
 }

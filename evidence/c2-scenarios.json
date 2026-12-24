@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "timestamp_utc": "2026-12-24T04:33:41.559636+00:00",
-  "git_sha": "b803cf23a98f2c237ac4bac2d897664aae257458",
+  "timestamp_utc": "2026-12-24T04:35:43.375296+00:00",
+  "git_sha": "f0e5c505e23ab902e14bae74209bdb06d48382fb",
   "source_tree_clean": true,
   "config_hash": "sha256:8011c46014e8915563e67f999c65cddd9db18ebd2cb396b998c300bde37a05d8",
   "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
@@ -25,17 +25,17 @@
   "wall_time_s": {
    "all": {
     "n": 30,
-    "min": 0.11690750019624829,
-    "median": 0.17326629150193185,
-    "p95": 0.3887122875079513,
-    "max": 0.6905256670434028
+    "min": 0.12653920892626047,
+    "median": 0.17160362552385777,
+    "p95": 0.3684454457717948,
+    "max": 0.7695924160070717
    },
    "success": {
     "n": 23,
-    "min": 0.11690750019624829,
-    "median": 0.14042400009930134,
-    "p95": 0.17673151267226786,
-    "max": 0.22128895903006196
+    "min": 0.12653920892626047,
+    "median": 0.14848529105074704,
+    "p95": 0.1821062329225242,
+    "max": 0.22808029199950397
    }
   },
   "timing_note": "single process, one warm-up run discarded; model build + solve + check"
@@ -52,7 +52,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.157873067648906e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17228125012479722,
+   "wall_time_s": 0.17334262491203845,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -81,7 +81,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 7.105427357601002e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.14042400009930134,
+   "wall_time_s": 0.13329545897431672,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
@@ -110,7 +110,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 3.765043832260062e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17344087501987815,
+   "wall_time_s": 0.1709262919612229,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.2,
@@ -139,7 +139,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 8.24872510397888e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13716166582889855,
+   "wall_time_s": 0.1348014168906957,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -170,7 +170,7 @@
    "ipopt_iterations": 5,
    "worst_balance_residual": 5.684341886080802e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17590641719289124,
+   "wall_time_s": 0.17404762492515147,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.20000000000000004,
@@ -201,7 +201,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 4.1631979381165235e-15,
    "vle_extrapolated": true,
-   "wall_time_s": 0.1332479170523584,
+   "wall_time_s": 0.1344880829565227,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
@@ -232,7 +232,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 9.094947017729283e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17309170798398554,
+   "wall_time_s": 0.17523795808665454,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.2,
@@ -263,7 +263,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.307939467780551e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.1349161248654127,
+   "wall_time_s": 0.13317724992521107,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
@@ -294,7 +294,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.205859709835702e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17364908405579627,
+   "wall_time_s": 0.17228095908649266,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.2,
@@ -325,7 +325,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 5.123752156740064e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13570566708222032,
+   "wall_time_s": 0.13382874988019466,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.2,
@@ -354,7 +354,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.157873067648906e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.1765876249410212,
+   "wall_time_s": 0.1743097088765353,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -383,7 +383,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.157873067648906e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13476316700689495,
+   "wall_time_s": 0.13522649998776615,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -413,7 +413,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 4.10375316172547e-16,
    "vle_extrapolated": false,
-   "wall_time_s": 0.17374604102224112,
+   "wall_time_s": 0.17024262505583465,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -443,7 +443,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 5.075583910879633e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13627383392304182,
+   "wall_time_s": 0.13671283307485282,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -473,7 +473,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 7.105427357601002e-16,
    "vle_extrapolated": false,
-   "wall_time_s": 0.17364062508568168,
+   "wall_time_s": 0.17782408418133855,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -502,7 +502,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 4.566878267949091e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13752804207615554,
+   "wall_time_s": 0.13570720795542002,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
@@ -531,8 +531,27 @@
    "ipopt_iterations": 85,
    "worst_balance_residual": null,
    "vle_extrapolated": null,
-   "wall_time_s": 0.2748384999576956,
-   "kpis": {}
+   "wall_time_s": 0.2761202920228243,
+   "kpis": {},
+   "diagnosis": {
+    "target_distillate_ipa_wt_pct": 80.0,
+    "distillate_kg_h": 498.796992481203,
+    "at_reflux_bounds": {
+     "reflux_0.05": {
+      "status": "success",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 80.19073028284672,
+      "detail": ""
+     },
+     "reflux_50": {
+      "status": "success",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 80.19294542612295,
+      "detail": ""
+     }
+    },
+    "conclusion": "below the leanest distillate this column gives (lowest reflux)"
+   }
   },
   {
    "name": "distillate_75",
@@ -547,8 +566,27 @@
    "ipopt_iterations": 58,
    "worst_balance_residual": null,
    "vle_extrapolated": null,
-   "wall_time_s": 0.17435645801015198,
-   "kpis": {}
+   "wall_time_s": 0.17642870801500976,
+   "kpis": {},
+   "diagnosis": {
+    "target_distillate_ipa_wt_pct": 75.0,
+    "distillate_kg_h": 532.1390374331551,
+    "at_reflux_bounds": {
+     "reflux_0.05": {
+      "status": "success",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 75.16813090037817,
+      "detail": ""
+     },
+     "reflux_50": {
+      "status": "verification_failure",
+      "column_verified": false,
+      "distillate_ipa_wt_pct": 75.1683247868199,
+      "detail": "failed: balance:column_stages, vle"
+     }
+    },
+    "conclusion": "below the leanest distillate this column gives (lowest reflux)"
+   }
   },
   {
    "name": "distillate_68_too_wet",
@@ -563,8 +601,27 @@
    "ipopt_iterations": 72,
    "worst_balance_residual": null,
    "vle_extrapolated": null,
-   "wall_time_s": 0.2254191250540316,
-   "kpis": {}
+   "wall_time_s": 0.22986054187640548,
+   "kpis": {},
+   "diagnosis": {
+    "target_distillate_ipa_wt_pct": 68.0,
+    "distillate_kg_h": 587.0796460176991,
+    "at_reflux_bounds": {
+     "reflux_0.05": {
+      "status": "dehydrator_out_of_range",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 68.13383052310571,
+      "detail": "distillate water 31.87 wt% outside the tabulated 15-30 wt% (20mbar)"
+     },
+     "reflux_50": {
+      "status": "verification_failure",
+      "column_verified": false,
+      "distillate_ipa_wt_pct": 68.13385588661582,
+      "detail": "distillate water 31.87 wt% outside the tabulated 15-30 wt% (20mbar); failed: balance:column_stages, vle"
+     }
+    },
+    "conclusion": "below the leanest distillate this column gives (lowest reflux)"
+   }
   },
   {
    "name": "distillate_865_too_dry",
@@ -579,7 +636,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 9.947598300641404e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13103741593658924,
+   "wall_time_s": 0.14161608391441405,
    "kpis": {
     "distillate_ipa_wt_pct": 86.49999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999993,
@@ -601,8 +658,27 @@
    "ipopt_iterations": 252,
    "worst_balance_residual": null,
    "vle_extrapolated": null,
-   "wall_time_s": 0.4818817500490695,
-   "kpis": {}
+   "wall_time_s": 0.44398420793004334,
+   "kpis": {},
+   "diagnosis": {
+    "target_distillate_ipa_wt_pct": 90.0,
+    "distillate_kg_h": 443.25167037861917,
+    "at_reflux_bounds": {
+     "reflux_0.05": {
+      "status": "success",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 81.09247547407345,
+      "detail": ""
+     },
+     "reflux_50": {
+      "status": "dehydrator_out_of_range",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 87.19369284265392,
+      "detail": "distillate water 12.81 wt% outside the tabulated 15-30 wt% (20mbar)"
+     }
+    },
+    "conclusion": "above the richest distillate this column gives (highest reflux)"
+   }
   },
   {
    "name": "distillate_90_barbieri",
@@ -618,8 +694,27 @@
    "ipopt_iterations": 384,
    "worst_balance_residual": null,
    "vle_extrapolated": null,
-   "wall_time_s": 0.6905256670434028,
-   "kpis": {}
+   "wall_time_s": 0.7695924160070717,
+   "kpis": {},
+   "diagnosis": {
+    "target_distillate_ipa_wt_pct": 90.0,
+    "distillate_kg_h": 443.25167037861917,
+    "at_reflux_bounds": {
+     "reflux_0.05": {
+      "status": "success",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 79.623597642413,
+      "detail": ""
+     },
+     "reflux_50": {
+      "status": "dehydrator_out_of_range",
+      "column_verified": true,
+      "distillate_ipa_wt_pct": 88.2864723613199,
+      "detail": "distillate water 11.71 wt% outside the tabulated 15-30 wt% (20mbar)"
+     }
+    },
+    "conclusion": "above the richest distillate this column gives (highest reflux)"
+   }
   },
   {
    "name": "bottoms_005pct",
@@ -634,7 +729,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 1.3208068465749086e-13,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17674750019796193,
+   "wall_time_s": 0.14848529105074704,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.04999999999999999,
@@ -663,7 +758,7 @@
    "ipopt_iterations": 3,
    "worst_balance_residual": 5.418308368521897e-15,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13405287498608232,
+   "wall_time_s": 0.18244608282111585,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.9999999999999998,
@@ -693,7 +788,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 3.939043088295266e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.11690750019624829,
+   "wall_time_s": 0.12653920892626047,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -723,7 +818,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 5.702693997402479e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.22128895903006196,
+   "wall_time_s": 0.22808029199950397,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -752,7 +847,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 2.1302177903816705e-14,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17403133306652308,
+   "wall_time_s": 0.17904758383519948,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
@@ -781,7 +876,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.157873067648906e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.13624083390459418,
+   "wall_time_s": 0.1378497499972582,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -810,7 +905,7 @@
    "ipopt_iterations": 4,
    "worst_balance_residual": 6.157873067648906e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.17668679193593562,
+   "wall_time_s": 0.18050008383579552,
    "kpis": {
     "distillate_ipa_wt_pct": 85.0,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999996,
@@ -837,7 +932,7 @@
    "ipopt_iterations": 5,
    "worst_balance_residual": 4.667221548964636e-16,
    "vle_extrapolated": true,
-   "wall_time_s": 0.1346199580002576,
+   "wall_time_s": 0.13732541701756418,
    "kpis": {
     "distillate_ipa_wt_pct": 84.99999999999999,
     "bottoms_ipa_wt_pct_volatile_basis": 0.19999999999999998,
