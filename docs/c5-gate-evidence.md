@@ -37,6 +37,6 @@ passed, none skipped, and both C1 checks passed. The image built and its smoke t
   isolated.
 - The point 20 wt% IPA, 10 EUR/t steam has no result on macOS but is solved in the container. The missing point is a
   solver failure, not proof that the design is infeasible.
-- The comparison rule was **not** changed. Whether these counts should be compared exactly is the owner's decision.
+- After this run the owner approved ADR 0006: these three counts are now reported only. This relaxes the check; this run stays recorded as failed.
 - The validation summary and the dashboard start were skipped by the failure. The workflow now runs them anyway; the
   job still fails when the comparison fails.

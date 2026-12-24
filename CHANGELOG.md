@@ -41,7 +41,8 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 ### Gate C5: release preparation (not released)
 
 - Version 1.0.0rc1. Added report (Markdown, HTML, PDF), checksum, license list, SBOM, draft demo video, interview package, release notes draft and checklist.
-- The manual CI workflow also solves the cases on Linux and in the container. First run: see `docs/c5-gate-evidence.md`.
+- The manual CI workflow also solves the cases on Linux and in the container. The first run failed on three solver counts: see `docs/c5-gate-evidence.md`.
+- Relaxed `make check-cases` for exactly these three counts, approved by the owner (ADR 0006). All other KPIs are compared as before.
 
 ### Gate C2: baseline flowsheet - accepted by Leo on 2026-12-24
 

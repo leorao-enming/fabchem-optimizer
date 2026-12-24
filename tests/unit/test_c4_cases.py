@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from reproduce_cases import CASES, config_hash  # noqa: E402
+from reproduce_cases import CASES, REPORT_ONLY, compare, config_hash  # noqa: E402
 
 from fabchem import tea, verify  # noqa: E402
 from fabchem.scenario import frozen, frozen_c3  # noqa: E402
@@ -69,3 +69,43 @@ def test_reoptimizing_never_costs_more():
             assert p["optimized_tac_with_loss_EUR_yr"] <= p["kept_tac_with_loss_EUR_yr"] * (
                 1 + 1e-9
             )
+
+
+def _kpis(name: str) -> dict:
+    path = ROOT / "cases" / name / "manifest.json"
+    return json.loads(path.read_text(encoding="utf-8"))["kpis"]
+
+
+def test_only_three_counts_are_report_only():
+    assert set(REPORT_ONLY) == {
+        "verified_starts",
+        "map_iteration_limit",
+        "surface_points_without_result",
+    }
+
+
+def test_report_only_counts_are_printed_but_do_not_fail(capsys):
+    k = _kpis("stress-scenarios")
+    k = {**k, "map_iteration_limit": 5, "surface_points_without_result": 0}
+    assert compare("stress-scenarios", k)
+    assert capsys.readouterr().out.count("reported only (ADR 0006)") == 2
+
+
+def test_verified_starts_must_reach_the_frozen_minimum():
+    k = _kpis("baseline-vs-optimized")
+    assert compare("baseline-vs-optimized", {**k, "verified_starts": 5})
+    assert not compare("baseline-vs-optimized", {**k, "verified_starts": 4})
+
+
+@pytest.mark.parametrize("name", list(CASES))
+def test_every_other_kpi_still_fails_the_comparison(name):
+    k = _kpis(name)
+    loose = {*REPORT_ONLY, "worst_unit_or_overall_residual", "optimum_range_EUR_yr"}
+    for key, value in k.items():
+        if key in loose:
+            continue
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            changed = "changed"
+        else:
+            changed = value + 1 if isinstance(value, int) else value * 1.001 + 1e-3
+        assert not compare(name, {**k, key: changed}), key

@@ -385,10 +385,21 @@ def write_case(name: str, out: dict[str, Any], wall: float) -> None:
     (folder / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+# Counts of solves that end at the iteration limit. They depend on the machine, so they are printed but do
+# not decide the comparison (ADR 0006). Do not add a KPI here without a new decision of the owner.
+REPORT_ONLY = ("verified_starts", "map_iteration_limit", "surface_points_without_result")
+
+
 def compare(name: str, kpis: dict[str, Any], tol: float = 1e-5) -> bool:
-    """Fresh KPIs against the committed manifest. Residuals are compared with their limit."""
+    """Fresh KPIs against the committed manifest. Residuals are compared with their limit.
+
+    KPIs in REPORT_ONLY are printed when they differ. `verified_starts` must still reach the frozen C3 minimum.
+    """
     path = ROOT / "cases" / name / "manifest.json"
     old = json.loads(path.read_text(encoding="utf-8"))["kpis"]
+    criteria = json.loads((ROOT / "configs/c3/frozen.json").read_text(encoding="utf-8"))
+    minimum = criteria["optimization"]["min_verified_starts"]
+    reported = []
     bad = [f"{k}: only in one of the two" for k in old.keys() ^ kpis.keys()]
     for k in old.keys() & kpis.keys():
         a, b = old[k], kpis[k]
@@ -396,6 +407,10 @@ def compare(name: str, kpis: dict[str, Any], tol: float = 1e-5) -> bool:
             ok = b < 1e-6
         elif k == "optimum_range_EUR_yr":
             ok = b < 1.0  # EUR/yr; solver noise, zero up to rounding
+        elif k in REPORT_ONLY:
+            ok = k != "verified_starts" or b >= minimum
+            if a != b:
+                reported.append(f"{k}: committed {a}, now {b}")
         elif isinstance(a, float) and isinstance(b, float):
             ok = abs(a - b) <= tol * max(abs(a), 1e-3)
         else:
@@ -405,6 +420,8 @@ def compare(name: str, kpis: dict[str, Any], tol: float = 1e-5) -> bool:
     print(f"{name}: {len(old)} KPIs, {len(bad)} differ")
     for line in sorted(bad):
         print("  ", line)
+    for line in sorted(reported):
+        print("   reported only (ADR 0006):", line)
     return not bad
 
 
