@@ -155,8 +155,11 @@ def _make_two_phase(st: Any) -> None:
     st.two_phase = Constraint(expr=st._temperature_equilibrium == st.temperature)
 
 
-def build(sc: Scenario, start: Profile, feed: ColumnFeed) -> Any:
-    """Build the model with `start` as initial values. Square: zero degrees of freedom."""
+def build(sc: Scenario, start: Profile, feed: ColumnFeed, release: bool = False) -> Any:
+    """Build the model with `start` as initial values.
+
+    Square (zero degrees of freedom) unless `release`: then the two product compositions and
+    the feed subcooling are left free for the optimizer."""
     from idaes.core import FlowsheetBlock
     from pyomo.environ import (
         ConcreteModel,
@@ -194,6 +197,9 @@ def build(sc: Scenario, start: Profile, feed: ColumnFeed) -> Any:
     t_feed_bubble = bubble(feed.z, P, nrtl)[0]
     fs.T_feed_bubble = Var(initialize=t_feed_bubble, bounds=t_bounds)
     fs.T_column_feed = Var(initialize=t_feed_bubble - sc.feed_subcooling_K, bounds=t_bounds)
+    fs.subcooling = Var(initialize=sc.feed_subcooling_K)
+    if not release:
+        fs.subcooling.fix()
     fs.Q_reboiler = Var(initialize=4e5)  # W, volatile part only
     fs.Q_condenser = Var(initialize=-4e5)  # W, heat added (negative)
 
@@ -248,9 +254,7 @@ def build(sc: Scenario, start: Profile, feed: ColumnFeed) -> Any:
 
     # Preheater outlet: saturated liquid at column pressure, minus the specified subcooling.
     fs.feed_bubble = Constraint(expr=_bubble_expr(z, fs.T_feed_bubble, P, nrtl) == 1.0)
-    fs.feed_temperature = Constraint(
-        expr=fs.T_column_feed == fs.T_feed_bubble - sc.feed_subcooling_K
-    )
+    fs.feed_temperature = Constraint(expr=fs.T_column_feed == fs.T_feed_bubble - fs.subcooling)
     h_f = sum(z[c] * enthalpy.h_liq(c, fs.T_column_feed, exp) for c in COMPONENTS)
 
     def material(_b: Any, i: int, c: str) -> Any:
@@ -277,6 +281,8 @@ def build(sc: Scenario, start: Profile, feed: ColumnFeed) -> Any:
 
     fs.energy = Constraint(fs.stages, rule=energy)
 
+    if release:
+        return m
     if sc.column_spec == "composition":
         assert sc.distillate_ipa_wt is not None and sc.bottoms_ipa_wt is not None
         fs.spec_distillate = Constraint(expr=x_d["ipa"] == mole_fraction(sc.distillate_ipa_wt))
@@ -318,7 +324,7 @@ def _init_stage(
                 st.Gij_coeff[c, cj].set_value(terms["G"][i, j])
 
 
-def solve(m: Any) -> dict[str, Any]:
+def solve(m: Any, tol: float | None = None) -> dict[str, Any]:
     """One IPOPT solve. Loads the solution only if the solver reports optimal, which is
     still not a statement that the answer is right (that is `fabchem.verify`)."""
     import idaes  # noqa: F401  (puts the IDAES extensions directory on PATH)
@@ -329,7 +335,7 @@ def solve(m: Any) -> dict[str, Any]:
     solver = SolverFactory(cfg["name"])
     if not solver.available(exception_flag=False):
         raise RuntimeError("IPOPT not found: run `idaes get-extensions` (docs/adr/0001)")
-    solver.options.update({"tol": cfg["tol"], "max_iter": cfg["max_iter"]})
+    solver.options.update({"tol": tol or cfg["tol"], "max_iter": cfg["max_iter"]})
     info: dict[str, Any] = {
         "name": cfg["name"],
         "version": ".".join(str(v) for v in solver.version()),

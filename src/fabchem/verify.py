@@ -259,7 +259,94 @@ def _column_internals(col: dict, streams: dict, sc: dict) -> dict[str, Any]:
     }
 
 
-def verify(result: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+def membrane_area(s: dict[str, Any], key: str, law: dict[str, Any]) -> float:
+    """Area from the reported streams: composite Simpson rule on the flux law in w/(1-w)."""
+    T, vac, p = law["operating_T_K"], law["vacuum_kPa"], law["parameters"][key]
+    d, r = s["dehydrator_feed"]["kg_h"], s["product"]["kg_h"]
+    hi, lo = d["water"] / d["ipa"], r["water"] / r["ipa"]
+
+    def inverse_flux(ratio: float) -> float:
+        n_i, n_w = 1.0 / MW["ipa"], ratio / MW["water"]
+        k = k_values(n_i / (n_i + n_w), T, 1e3, key)[1]  # relative to 1 kPa
+        w = ratio / (1.0 + ratio)
+        return 1.0 / (p["Q5"] * math.pow(w / 0.05, p["n"]) * (n_w / (n_i + n_w) * k - vac))
+
+    n = 4000
+    step = (hi - lo) / n
+    total = inverse_flux(lo) + inverse_flux(hi)
+    total += sum((4 if i % 2 else 2) * inverse_flux(lo + i * step) for i in range(1, n))
+    per_ipa = total * step / 3.0  # m2 per kg/h IPA for the removal at constant IPA
+    average = (hi - lo) / per_ipa
+    return s["permeate_condensate"]["kg_h"]["water"] / average
+
+
+def recost(result: dict[str, Any], basis: dict[str, Any], vac_kPa: float) -> dict[str, float]:
+    """Annual cost written out again from the reported streams and duties."""
+    v = {k: x["value"] for k, x in basis["values"].items()}
+    v.update(result["scenario"].get("cost_overrides", {}))
+    e, s, d = basis["equipment"], result["streams"], result["duties_kW"]
+    area = result["dehydrator"]["area_m2"]
+    top = s["distillate"]["total_kg_h"]
+    perm = s["permeate_vapor"]["total_kg_h"]
+    chill = abs(d["permeate_condenser"])
+
+    def buy(name: str, size: float) -> float:
+        c = e[name]
+        return c["cost"] * math.exp(c["exponent"] * math.log(size / c["capacity"])) * c["install"]
+
+    torr = vac_kPa * 7.500616827
+    lp = math.log(torr)
+    leak = 5 + (0.0298 + 0.03088 * lp - 0.0005733 * lp * lp) * math.pow(
+        basis["vacuum"]["module_volume_m3_per_m2"] * area * 35.3147, 0.66
+    )
+    base = v["column_fixed"] + v["column_per_vapor"] * top * (1 + result["column"]["reflux_ratio"])
+    n_stages = result["scenario"]["n_trays"] + 2
+    ordinary = (
+        base * math.pow(n_stages / 10, v["column_stage_exponent"]) * e["column"]["install"]
+        + buy("heater", result["scenario"]["feed_kg_h"])
+        + buy("pump", top)
+        + buy("heater", top)
+        + buy("interstage_heater", perm)
+        + buy("permeate_condenser", perm)
+        + buy("vacuum_pump", leak * 0.45359237 / vac_kPa)
+    )
+    chiller, module = buy("chiller", chill), v["module_price"] * area * e["module"]["install"]
+    up = (1 + v["offsites"]) * (1 + v["engineering"] + v["contingency"]) * v["capex_factor"]
+
+    def annuity(years: float) -> float:
+        return 1.0 / sum((1 + v["wacc"]) ** -t for t in range(1, round(years) + 1))
+
+    a25, a20, a5 = (annuity(v[k]) for k in ("plant_life", "chiller_life", "membrane_life"))
+    share = v["membrane_share"]
+    capital = up * (ordinary * a25 + chiller * a20 + module * (a25 + share * (a5 - a25)))
+    heat = sum(q for q in d.values() if q > 0)
+    kWh = chill / v["chiller_cop"] + 3.974 * math.pow(leak / torr, 0.963)
+    hourly = (
+        heat * 3600 / v["steam_latent"] / 1000 * v["steam_price"]
+        + kWh / 1000 * v["electricity_price"]
+        + abs(d["condenser"]) * 3.6 / v["cooling_water_heat"] * v["cooling_water_price"]
+        + (s["bottoms"]["total_kg_h"] + perm) / 1000 * v["waste_price"]
+    )
+    operating = (
+        hourly * v["operating_hours"]
+        + v["labor"]
+        + v["insurance_maintenance"] * up * (ordinary + chiller + module)
+    )
+    lost = s["feed"]["kg_h"]["ipa"] - s["product"]["kg_h"]["ipa"]
+    loss = lost / 1000 * v["operating_hours"] * v["ipa_price"]
+    return {
+        "capital_EUR_yr": capital,
+        "operating_EUR_yr": operating,
+        "tac_with_loss_EUR_yr": capital + operating + loss,
+    }
+
+
+def verify(
+    result: dict[str, Any],
+    cfg: dict[str, Any],
+    c3: dict[str, Any] | None = None,
+    basis: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Recompute everything from the reported numbers and compare with frozen tolerances."""
     tol = cfg["tolerances"]
     sc, streams, duties = result["scenario"], result["streams"], result["duties_kW"]
@@ -336,6 +423,17 @@ def verify(result: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     check("column_specification", err, spec)
     if complete:
         check("product_purity", abs(w_ipa(streams["product"]) - sc["product_ipa_wt"]), spec)
+
+    if complete and sc.get("basis") == "c3":
+        assert c3 is not None and basis is not None
+        law, area = c3["dehydrator"], result["dehydrator"]["area_m2"]
+        limit = c3["tolerances"]["area_relative"]
+        check("membrane_area", abs(membrane_area(streams, sc["nrtl_set"], law) / area - 1), limit)
+        ipa = streams["permeate_vapor"]["kg_h"]["ipa"]
+        check("membrane_ipa_flux", abs(ipa / area / law["ipa_flux_kg_m2_h"] - 1), limit)
+        cost = recost(result, basis, law["vacuum_kPa"])
+        off = max(abs(cost[k] / result["cost"][k] - 1) for k in cost)
+        check("cost", off, c3["tolerances"]["cost_relative"])
 
     az = azeotrope(sc["column_pressure_kPa"] * 1e3, sc["nrtl_set"])
     top = max(s["y"]["ipa"] for s in col["stages"])

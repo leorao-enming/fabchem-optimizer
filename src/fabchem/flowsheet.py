@@ -16,10 +16,10 @@ import math
 import time
 from typing import Any
 
-from fabchem import column
+from fabchem import column, dehydration, tea
 from fabchem.enthalpy import CP_NONVOLATILE, IPA_DHVAP_RANGE, h_liq, h_nonvolatile, h_vap
 from fabchem.ipa_water import COMPONENTS, MW, NRTL_SETS
-from fabchem.scenario import RunResult, Scenario, frozen
+from fabchem.scenario import RunResult, Scenario, frozen, frozen_c3
 from fabchem.verify import verify
 
 DEHYDRATOR_LABEL = (
@@ -76,10 +76,24 @@ def permeate_water_fraction(feed_water: float, case: str, mode: str) -> tuple[fl
     return ys[k] + (ys[k + 1] - ys[k]) * (w - xs[k]) / (xs[k + 1] - xs[k]), not inside
 
 
+def _flux_law(sc: Scenario, w_d: float, w_p: float) -> tuple[float, float]:
+    """(average water flux, permeate water mass fraction) for basis "c3" (ADR 0005)."""
+    lo, hi = frozen_c3()["dehydrator"]["local_water_wt_range"]
+    if w_p < lo * (1 - 1e-9) or w_d > hi or w_p >= w_d:
+        raise DehydratorOutOfRange(
+            f"water {100 * w_d:.2f} -> {100 * w_p:.2f} wt% outside the {100 * lo:g}-{100 * hi:g} "
+            "wt% covered by the flux data"
+        )
+    flux = dehydration.average_flux(w_d, w_p, sc.nrtl_set, math.exp, math.log)
+    return flux, dehydration.permeate_water(flux)
+
+
 def _dehydrate(sc: Scenario, res: RunResult) -> bool:
     """Add the dehydration streams and duties. Returns True if extrapolated."""
     cfg = frozen()["dehydrator"]
-    if abs((1.0 - sc.product_ipa_wt) - cfg["product_water_wt"]) > cfg["range_edge_slack"]:
+    if sc.basis == "c2" and (
+        abs((1.0 - sc.product_ipa_wt) - cfg["product_water_wt"]) > cfg["range_edge_slack"]
+    ):
         raise DehydratorOutOfRange(
             f"product {100 * sc.product_ipa_wt:g} wt% IPA: performance data exist only for "
             f"{100 * (1 - cfg['product_water_wt']):g} wt%"
@@ -87,11 +101,17 @@ def _dehydrate(sc: Scenario, res: RunResult) -> bool:
     d = res.streams["distillate"]
     ipa, water = d["kg_h"]["ipa"], d["kg_h"]["water"]
     w_d, w_p = water / (ipa + water), 1.0 - sc.product_ipa_wt
-    w_perm, extrapolated = permeate_water_fraction(
-        w_d, sc.pervaporation_case, sc.dehydrator_out_of_range
-    )
+    flux, extrapolated = None, False
+    if sc.basis == "c3":
+        flux, w_perm = _flux_law(sc, w_d, w_p)
+    else:
+        w_perm, extrapolated = permeate_water_fraction(
+            w_d, sc.pervaporation_case, sc.dehydrator_out_of_range
+        )
     perm = (ipa + water) * (w_d - w_p) / (w_perm - w_p)
     perm_ipa, perm_w = perm * (1.0 - w_perm), perm * w_perm
+    if flux is not None:
+        res.dehydrator = {"water_flux_kg_m2_h": flux, "area_m2": perm_w / flux}
     T, T_cond = cfg["operating_T_K"], cfg["cases"][sc.pervaporation_case]["permeate_condensate_T_K"]
     p_vac = float(sc.pervaporation_case.removesuffix("mbar")) / 10.0
     s = res.streams
@@ -207,6 +227,22 @@ def _overall_kpis(res: RunResult) -> None:
     )
 
 
+def _add_cost(res: RunResult) -> None:
+    q = tea.quantities(res.to_dict())
+    v = tea.base_values(res.scenario["cost_overrides"])
+    c = res.cost = {"basis": tea.cost_basis()["name"], "quantities": q, **tea.annual_cost(q, v)}
+    ipa_t_yr = res.streams["product"]["total_kg_h"] * v["operating_hours"] / 1e3
+    res.kpis.update(
+        membrane_area_m2=res.dehydrator["area_m2"],
+        capital_EUR_yr=c["capital_EUR_yr"],
+        operating_EUR_yr=c["operating_EUR_yr"],
+        ipa_loss_EUR_yr=c["ipa_loss_EUR_yr"],
+        tac_EUR_yr=c["tac_EUR_yr"],
+        tac_with_loss_EUR_yr=c["tac_with_loss_EUR_yr"],
+        lcos_EUR_t=c["tac_EUR_yr"] / ipa_t_yr,
+    )
+
+
 def simulate(scenario: Scenario) -> RunResult:
     """Run one scenario from a cold start. Never raises for an infeasible or failed case."""
     t0 = time.perf_counter()
@@ -241,6 +277,8 @@ def _run(sc: Scenario, res: RunResult) -> None:
     try:
         extrapolated = _dehydrate(sc, res)
         _overall_kpis(res)
+        if sc.basis == "c3":
+            _add_cost(res)
         res.warnings.append(f"Dehydration unit: {DEHYDRATOR_LABEL}.")
         res.warnings.append(
             f"IPA heat of vaporization extrapolated from {IPA_DHVAP_RANGE[1]:g} K to "
@@ -255,7 +293,7 @@ def _run(sc: Scenario, res: RunResult) -> None:
     if extrapolated:
         res.warnings.append("Dehydration performance extrapolated below 15 wt% feed water.")
 
-    res.verification = verify(res.to_dict(), frozen())
+    res.verification = verify(res.to_dict(), frozen(), frozen_c3(), tea.cost_basis())
     if not res.verification["passed"]:
         failed = [c["name"] for c in res.verification["checks"] if not c["passed"]]
         res.detail = "; ".join([*filter(None, [res.detail]), "failed: " + ", ".join(failed)])

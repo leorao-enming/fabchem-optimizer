@@ -13,12 +13,26 @@ from pathlib import Path
 from typing import Any
 
 FROZEN_PATH = Path(__file__).resolve().parents[2] / "configs" / "c2" / "frozen.json"
+FROZEN_C3_PATH = Path(__file__).resolve().parents[2] / "configs" / "c3" / "frozen.json"
 
 
 @lru_cache(maxsize=1)
 def frozen() -> dict[str, Any]:
     """The frozen Gate C2 configuration. Treat as read-only."""
     return json.loads(FROZEN_PATH.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def frozen_c3() -> dict[str, Any]:
+    """The frozen Gate C3 configuration. Treat as read-only."""
+    return json.loads(FROZEN_C3_PATH.read_text(encoding="utf-8"))
+
+
+def tea_override_problems(overrides: dict[str, float]) -> list[str]:
+    from fabchem.tea import base_values  # tea reads this module's configuration
+
+    out = [f"unknown cost value {k!r}" for k in overrides if k not in base_values()]
+    return out + [f"cost value {k}={v} is negative" for k, v in overrides.items() if not v >= 0]
 
 
 @dataclass(frozen=True)
@@ -44,6 +58,8 @@ class Scenario:
     product_ipa_wt: float
     pervaporation_case: str
     dehydrator_out_of_range: str = "reject"  # "flag" only for the parameter comparison
+    basis: str = "c2"  # "c2": tabulated dehydration, no cost; "c3": flux law and cost
+    cost_overrides: dict[str, float] = field(default_factory=dict)  # values of cost_basis.json
 
     @classmethod
     def baseline(cls, **overrides: Any) -> Scenario:
@@ -51,8 +67,11 @@ class Scenario:
 
     def problems(self) -> list[str]:
         """Reasons this input is outside the frozen bounds (empty if acceptable)."""
+        if self.basis not in ("c2", "c3"):
+            return [f"unknown basis={self.basis!r}"]
         out = []
-        for name, (lo, hi) in frozen()["scenario_bounds"].items():
+        cfg = frozen_c3() if self.basis == "c3" else frozen()
+        for name, (lo, hi) in cfg["scenario_bounds"].items():
             v = getattr(self, name)
             if v is None:
                 continue
@@ -66,6 +85,12 @@ class Scenario:
             out.append(f"nrtl_set={self.nrtl_set!r} has no frozen applicability range")
         if self.pervaporation_case not in frozen()["dehydrator"]["cases"]:
             out.append(f"unknown pervaporation_case={self.pervaporation_case!r}")
+        out += tea_override_problems(self.cost_overrides)
+        if self.basis == "c3":
+            if self.nrtl_set not in cfg["dehydrator"]["parameters"]:
+                out.append(f"no flux law for nrtl_set={self.nrtl_set!r}")
+            if self.pervaporation_case != "20mbar" or self.dehydrator_out_of_range != "reject":
+                out.append("basis 'c3' supports only 20mbar and dehydrator_out_of_range='reject'")
         if self.dehydrator_out_of_range not in ("reject", "flag"):
             out.append("dehydrator_out_of_range must be 'reject' or 'flag'")
         if self.column_spec == "composition":
@@ -100,6 +125,8 @@ class RunResult:
     streams: dict[str, dict[str, Any]] = field(default_factory=dict)
     duties_kW: dict[str, float] = field(default_factory=dict)
     column: dict[str, Any] = field(default_factory=dict)
+    dehydrator: dict[str, float] = field(default_factory=dict)
+    cost: dict[str, Any] = field(default_factory=dict)
     kpis: dict[str, float] = field(default_factory=dict)
     applicability: dict[str, Any] = field(default_factory=dict)
     solver: dict[str, Any] = field(default_factory=dict)
