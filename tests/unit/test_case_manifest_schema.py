@@ -1,10 +1,5 @@
-"""Proves the case-manifest evidence pipeline (schema + a conformant record)
-end to end before any real case exists — cases land at Gate C4. Mirrors what
-scripts/validate.py already does for validation-summary.schema.json at P0.
-
-Delete the "no real case exists" assumption once Gate C4 lands and this
-fixture is replaced by a real make-cases-produced manifest.
-"""
+"""The case-manifest schema accepts a hand-written fixture and rejects an incomplete one.
+The real manifests are checked in test_c4_cases.py."""
 
 import json
 from pathlib import Path

@@ -146,7 +146,7 @@ def show_run(r: dict[str, Any]) -> None:
 def page_simulate() -> None:
     st.header("Simulate one design")
     st.write("Distillation up to just below the azeotrope, then a membrane removes the last water.")
-    with st.form("simulate"):
+    with st.form("simulate_form"):
         fields = feed_inputs("s_")
         a, b, c = st.columns(3)
         fields["distillate_ipa_wt"] = (
@@ -181,7 +181,7 @@ def page_optimize() -> None:
         "Chooses distillate and bottoms composition, feed subcooling and product purity (at least "
         "the target), with at least 99 % IPA recovery. Eight starting points, about 5 seconds."
     )
-    with st.form("optimize"):
+    with st.form("optimize_form"):
         fields = feed_inputs("o_")
         objective = OBJECTIVES[st.selectbox("Minimize", list(OBJECTIVES), key="o_objective")]
         go = st.form_submit_button("Run optimization", type="primary")

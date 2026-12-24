@@ -746,7 +746,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set marzal1996_100kpa is used outside its fitted range."
    ],
-   "wall_time_s": 0.8976052501238883
+   "wall_time_s": 1.0858210839796811
   },
   "barbieri2024": {
    "status": "success",
@@ -1494,7 +1494,7 @@
     "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
     "NRTL set barbieri2024 is used outside its fitted range."
    ],
-   "wall_time_s": 0.1669655421283096
+   "wall_time_s": 0.15012933406978846
   }
  }
 }
