@@ -64,6 +64,13 @@ at 298.15 K, 75.3326 J/mol/K (NIST) = 4.1816 kJ/kg/K.
 - Above 380 K the IPA dHvap correlation is extrapolated (dehydrator only, 403.15 K); results
   carry a warning.
 
+## Note added after the runs (2026-12-24; decision unchanged)
+
+The derived IPA liquid heat capacity is close to measurements below 354 K but too high near
+403 K, so dehydrator feed heating is overestimated by about 2 % of total heating at most. The size is
+computed in `evidence/c2-baseline.json` (`ipa_cp_check`) and shown in `docs/c2-gate-evidence.md`.
+C3 should replace it with a sourced liquid heat capacity up to 403 K before costing energy.
+
 ## Rollback trigger
 
 If any stage fails the two-phase check, or balances cannot be closed below 1e-6 without changing

@@ -249,6 +249,13 @@ distillate flow that the balance dictates (added after seeing the failures; it c
   1e-10, so the relative IPA balance fails. Those runs are outside the frozen list. The tolerance was not changed.
 - The baseline distillate sits on the edge of the dehydration data (15 wt% water). Anything drier
   has no source data and is returned as `dehydrator_out_of_range`.
+- **IPA enthalpy above 380 K is too steep** (dehydrator feed heater). The heat of vaporization is extrapolated from
+  380 to 403 K there. True heat capacity rises with temperature, so the figure below is an upper
+  estimate of the bias. Both parameter sets carry nearly the same bias, so it largely cancels in their comparison.
+
+<!-- c2:cp-check -->
+<!-- /c2:cp-check -->
+
 - `open`: tray count and feed tray have no source (design assumption, tested at 12 and 40 trays); residue identity;
   heat of mixing; pump, vacuum and chiller power; tray efficiency and pressure drop.
 - IPA permeate loss follows the source's assumed IPA flux, not a direct measurement (ADR 0003).

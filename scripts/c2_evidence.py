@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import platform
 import statistics
 import subprocess
@@ -29,7 +30,9 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
+from fabchem.enthalpy import h_liq
 from fabchem.flowsheet import DEHYDRATOR_LABEL, simulate
+from fabchem.ipa_water import MW
 from fabchem.scenario import FROZEN_PATH, RunResult, Scenario, frozen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +73,23 @@ def worst_residual(r: RunResult) -> float | None:
         return None
     groups = [*v["unit_residuals"].values(), v["overall_residuals"], v["column_stage_residuals"]]
     return max(max(g.values()) for g in groups)
+
+
+def ipa_cp_check(r: RunResult) -> dict:
+    """Size of the known weakness of the IPA liquid enthalpy above its correlation range:
+    dehydrator feed heating with the model against a constant measured heat capacity."""
+    cp = 180.3  # J/mol/K, mean 21-81 C, Swietoslawski & Zielenkiewicz 1958 (NIST WebBook)
+    cold, hot = r.streams["distillate"], r.streams["dehydrator_feed"]
+    dT = hot["T_K"] - cold["T_K"]
+    dh = h_liq("ipa", hot["T_K"], math.exp) - h_liq("ipa", cold["T_K"], math.exp)
+    excess = hot["kg_h"]["ipa"] / MW["ipa"] / 3600.0 * (dh - cp * dT) / 1e3
+    return {
+        "measured_mean_cp_J_mol_K": cp,
+        "model_mean_cp_J_mol_K": dh / dT,
+        "T_range_K": [cold["T_K"], hot["T_K"]],
+        "excess_heating_kW": excess,
+        "excess_pct_of_total_heating": 100 * excess / r.kpis["total_heating_kW"],
+    }
 
 
 def cold_start(sc: Scenario) -> tuple[RunResult, float]:
@@ -288,6 +308,7 @@ def main() -> int:
         {
             "provenance": meta,
             "dehydrator": DEHYDRATOR_LABEL,
+            "ipa_cp_check": {k: ipa_cp_check(r) for k, r in design.items() if r.ok},
             "results": {k: r.to_dict() for k, r in design.items()},
         },
     )

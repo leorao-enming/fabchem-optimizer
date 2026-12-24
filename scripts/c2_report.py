@@ -225,6 +225,7 @@ def blocks() -> dict[str, str]:
     )
     res = base["results"]
     p = base["provenance"]
+    cp = base["ipa_cp_check"][M]
     duties = [[k, *(f"{res[s]['duties_kW'][k]:.3f}" for s in (M, B))] for k in res[M]["duties_kW"]]
     margins = [
         [
@@ -248,6 +249,11 @@ def blocks() -> dict[str, str]:
         "azeotrope": table(
             ["Baseline", "Distillate wt% IPA", "Model azeotrope wt% IPA", "Margin"], margins
         ),
+        "cp-check": f"Between {cp['T_range_K'][0]:.1f} and {cp['T_range_K'][1]:.1f} K the model's "
+        f"mean IPA liquid heat capacity is {cp['model_mean_cp_J_mol_K']:.0f} J/mol/K; the measured "
+        f"mean for 21-81 C is {cp['measured_mean_cp_J_mol_K']:.1f}. Using the measured value would "
+        f"lower the dehydrator feed heating by {cp['excess_heating_kW']:.1f} kW "
+        f"({cp['excess_pct_of_total_heating']:.1f} % of total heating).",
         "cold": cold_starts(cold),
         "design": comparison(comp["design"]),
         "rating": comparison(comp["rating"]),
