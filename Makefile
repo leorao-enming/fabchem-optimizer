@@ -1,4 +1,4 @@
-.PHONY: setup lock test validate cases app report clean
+.PHONY: setup lock test validate evidence-c2 cases app report clean
 
 VENV := .venv
 ifeq ($(OS),Windows_NT)
@@ -26,6 +26,11 @@ test:
 
 validate:
 	$(PY) scripts/validate.py
+
+# Gate C2 evidence JSON + the generated tables in docs and README (needs IPOPT)
+evidence-c2:
+	$(PY) scripts/c2_evidence.py
+	$(PY) scripts/c2_report.py
 
 cases:
 	$(PY) scripts/reproduce_cases.py

@@ -2,8 +2,7 @@
 
 Checks:
 - evidence_pipeline_smoke (mandatory): still the P0 placeholder - proves schema + CI
-  wiring only. Thermo validation lands in C1, balance checks in C2, optimization
-  checks in C3; each must replace/extend this as its Gate lands.
+  wiring only. Optimization checks land in C3.
 - c0_flash_spike (NOT mandatory): the ADR 0001 solver-feasibility spike
   (scripts/c0_flash_spike.py). Non-mandatory on purpose: it needs the IDAES binary
   extensions (`idaes get-extensions`), which CI does not install - when IPOPT is
@@ -15,8 +14,14 @@ Checks:
   T-dependent NRTL property package checked against the independent reference, and its
   initializer on 140 phase states. They verify the implementation; they are not the C1
   VLE gate (that is scripts/c1_nrtl_crosscheck.py and docs/model-basis-memo.md).
+- c2_frozen_config, c2_reverification, c2_cold_starts, c2_scenarios, c2_parameter_comparison
+  (mandatory, no solver needed): the committed Gate C2 evidence (evidence/c2-*.json) belongs to
+  the frozen configuration, and every stored result is verified again from its numbers alone.
+- c2_live_baseline (mandatory when IPOPT is available, otherwise recorded as NOT RUN): solves
+  the baseline again with both parameter sets and compares it with the committed evidence.
 """
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -144,9 +149,139 @@ def _c1_detail(name: str, path: Path) -> str:
     )
 
 
+def _check(name: str, passed: bool, detail: str, mandatory: bool = True, **extra: float) -> dict:
+    return {
+        "name": name,
+        "mandatory": mandatory,
+        "passed": bool(passed),
+        "detail": detail,
+        **extra,
+    }
+
+
+def _worst(verification: dict) -> float:
+    groups = [
+        *verification["unit_residuals"].values(),
+        verification["overall_residuals"],
+        verification["column_stage_residuals"],
+    ]
+    return max(max(g.values()) for g in groups)
+
+
+def run_c2_checks(ipopt_available: bool) -> list[dict]:
+    """Gate C2, from the committed evidence files plus one live solve per parameter set."""
+    from fabchem.flowsheet import simulate
+    from fabchem.scenario import FROZEN_PATH, Scenario, frozen
+    from fabchem.verify import verify
+
+    cfg = frozen()
+    limit = cfg["tolerances"]["balance_normalized"]
+    try:
+        base, cold, scen, full, comp = (
+            json.loads((ROOT / "evidence" / f"c2-{n}.json").read_text(encoding="utf-8"))
+            for n in (
+                "baseline",
+                "cold-starts",
+                "scenarios",
+                "scenario-results",
+                "parameter-comparison",
+            )
+        )
+    except (OSError, ValueError) as exc:
+        return [_check("c2_evidence", False, f"unreadable ({exc}); run `make evidence-c2`")]
+
+    digest = "sha256:" + hashlib.sha256(FROZEN_PATH.read_bytes()).hexdigest()
+    same = all(f["provenance"]["config_hash"] == digest for f in (base, cold, scen, full, comp))
+    checks = [_check("c2_frozen_config", same, f"evidence generated from {digest[:23]}...")]
+
+    stored = [
+        *base["results"].values(),
+        *full["results"].values(),
+        *(r for mode in ("design", "rating") for r in comp[mode]["results"].values()),
+    ]
+    solved = [r for r in stored if r["column"]]
+    again = [verify(r, cfg) for r in solved]
+    worst = max(_worst(v) for v in again)
+    checks.append(
+        _check(
+            "c2_reverification",
+            all(v["passed"] for v in again) and worst < limit,
+            f"{sum(v['passed'] for v in again)}/{len(again)} stored solutions pass again, "
+            f"from JSON alone; worst normalized mass/component/energy residual {worst:.1e}",
+            tolerance=limit,
+            observed=worst,
+        )
+    )
+
+    sets = cold["sets"]
+    enough = all(s["n"] == cfg["cold_starts"]["n"] for s in sets.values())
+    checks.append(
+        _check(
+            "c2_cold_starts",
+            enough
+            and set(sets) == set(cfg["cold_starts"]["sets"])
+            and all(s["passed"] and s["n_success"] == s["n"] for s in sets.values()),
+            ", ".join(f"{k} {s['n_success']}/{s['n']}" for k, s in sets.items()),
+        )
+    )
+
+    # Failures are allowed here (they are results); dropping or relabelling a scenario is not.
+    s = scen["summary"]
+    listed = [r["name"] for r in scen["scenarios"]] == [x["name"] for x in cfg["scenarios"]]
+    consistent = all(full["results"][r["name"]]["status"] == r["status"] for r in scen["scenarios"])
+    checks.append(
+        _check(
+            "c2_scenarios",
+            listed
+            and consistent
+            and s["n"] >= 20
+            and s["outcomes"]["verification_failure"] == 0
+            and s["outcomes"]["success"] == s["n_success"],
+            f"{s['n_success']}/{s['n']} succeeded; "
+            + ", ".join(f"{k} {v}" for k, v in s["outcomes"].items() if k != "success")
+            + f"; median {s['wall_time_s']['all']['median']:.2f} s",
+        )
+    )
+
+    d = {m: comp[m]["kpis"]["total_heating_kW"]["difference"] for m in ("design", "rating")}
+    checks.append(
+        _check(
+            "c2_parameter_comparison",
+            all(x == "success" for m in d for x in comp[m]["status"].values()),
+            "Barbieri minus Marzal(100) total heating: "
+            + ", ".join(f"{m} {v:+.2f} kW" for m, v in d.items() if v is not None),
+        )
+    )
+
+    if not ipopt_available:
+        checks.append(
+            _check("c2_live_baseline", False, "NOT RUN: ipopt unavailable.", mandatory=False)
+        )
+        return checks
+    spread = 0.0
+    ok = True
+    for key, ref in base["results"].items():
+        r = simulate(Scenario.baseline(nrtl_set=key))
+        ok = ok and r.ok
+        if r.ok:
+            spread = max(spread, *(abs(r.kpis[k] / v - 1.0) for k, v in ref["kpis"].items()))
+    tol = cfg["tolerances"]["cold_start_kpi_relative_spread"]
+    checks.append(
+        _check(
+            "c2_live_baseline",
+            ok and spread < tol,
+            f"fresh solve of both baselines vs committed evidence, worst KPI difference {spread:.1e}",
+            tolerance=tol,
+            observed=spread,
+        )
+    )
+    return checks
+
+
 def build_summary() -> dict:
     spike_check, solver = run_flash_spike()
     c1_checks = run_c1_checks(solver is not None)
+    c2_checks = run_c2_checks(solver is not None)
     summary = {
         "run_id": f"validate-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}",
         "timestamp_utc": datetime.now(UTC).isoformat(),
@@ -163,10 +298,12 @@ def build_summary() -> dict:
             },
             spike_check,
             *c1_checks,
+            *c2_checks,
         ],
         "warnings": [
-            "C1 property model (T-dependent NRTL, sourced parameter sets) exists; the C1 Gate "
-            "is still open. No flowsheet or optimization checks exist yet (C2-C3).",
+            "Gate C1: Gate B stays FAIL (docs/c1-gate-evidence.md, owner decision 2026-12-24).",
+            "Gate C2 evidence awaits owner acceptance. The dehydration unit is a reduced-order "
+            "model, not a rigorous adsorption or membrane design. No optimization or TEA (C3).",
             "NRTL parameters in the C0 spike are unsourced placeholders, not IPA/water data.",
         ],
     }
