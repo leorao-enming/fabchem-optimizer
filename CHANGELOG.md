@@ -22,6 +22,11 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 ## [Unreleased]
 
+### Gate C3: optimization and TEA
+
+- Replaced the derived IPA liquid heat capacity by sourced values (ADR 0004) and rebuilt the C2 evidence.
+- Recorded the literature basis for dehydration flux and costs (`docs/c3-data-sources.md`).
+
 ### Gate C2: baseline flowsheet - accepted by Leo on 2026-12-24
 
 - Recorded the owner decision on C1: closed out, Gate B stays FAIL, both NRTL sets are used for

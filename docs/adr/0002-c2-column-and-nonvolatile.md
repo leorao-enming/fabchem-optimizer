@@ -70,6 +70,7 @@ The derived IPA liquid heat capacity is close to measurements below 354 K but to
 403 K, so dehydrator feed heating is overestimated by about 2 % of total heating at most. The size is
 computed in `evidence/c2-baseline.json` (`ipa_cp_check`) and shown in `docs/c2-gate-evidence.md`.
 C3 should replace it with a sourced liquid heat capacity up to 403 K before costing energy.
+**Done in ADR 0004**, which replaces the last two IPA rows of the enthalpy table.
 
 ## Rollback trigger
 

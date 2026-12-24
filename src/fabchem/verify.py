@@ -54,6 +54,8 @@ def _through(T: float, pts: tuple[tuple[float, float], ...]) -> float:
     return total
 
 
+# IPA liquid heat capacity, J/mol/K, Zabransky et al. (ADR 0004)
+_IPA_CP = ((280.0, 141.829), (320.0, 173.206), (360.0, 205.951), (405.0, 233.880))
 _W_LIQ = ((283.15, 0.757024), (343.15, 5.27965), (403.15, 9.84325))
 _W_VAP = ((283.15, 45.3842), (343.15, 47.3098), (403.15, 49.0030))
 
@@ -67,10 +69,10 @@ def molar_enthalpy(c: str, phase: str, T: float) -> float:
     """kJ/mol relative to the pure liquid at 298.15 K."""
     if c == "water":
         return _through(T, _W_LIQ if phase == "liquid" else _W_VAP) - _through(T0, _W_LIQ)
-    # trapezoid = exact integral of the linear ideal-gas Cp
-    cp = 89.32 + (112.15 - 89.32) * (T - T0) / (400.0 - T0)
-    gas = _dhvap_ipa(T0) + 0.5 * (89.32 + cp) * (T - T0) / 1000.0
-    return gas if phase == "vapor" else gas - _dhvap_ipa(T)
+    # Simpson's rule is exact for the cubic heat capacity (ADR 0004)
+    cp = [_through(t, _IPA_CP) for t in (T0, 0.5 * (T0 + T), T)]
+    liquid = (T - T0) * (cp[0] + 4.0 * cp[1] + cp[2]) / 6000.0
+    return liquid if phase == "liquid" else liquid + _dhvap_ipa(T)
 
 
 def k_values(x_ipa: float, T: float, P: float, nrtl_key: str) -> tuple[float, float]:

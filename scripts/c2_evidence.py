@@ -76,19 +76,18 @@ def worst_residual(r: RunResult) -> float | None:
 
 
 def ipa_cp_check(r: RunResult) -> dict:
-    """Size of the known weakness of the IPA liquid enthalpy above its correlation range:
-    dehydrator feed heating with the model against a constant measured heat capacity."""
-    cp = 180.3  # J/mol/K, mean 21-81 C, Swietoslawski & Zielenkiewicz 1958 (NIST WebBook)
+    """Mean IPA liquid heat capacity over the dehydrator feed heater, and what a 3 % error in it
+    (the stated uncertainty class of the source above 360 K) is worth."""
     cold, hot = r.streams["distillate"], r.streams["dehydrator_feed"]
     dT = hot["T_K"] - cold["T_K"]
     dh = h_liq("ipa", hot["T_K"], math.exp) - h_liq("ipa", cold["T_K"], math.exp)
-    excess = hot["kg_h"]["ipa"] / MW["ipa"] / 3600.0 * (dh - cp * dT) / 1e3
+    kW = 0.03 * hot["kg_h"]["ipa"] / MW["ipa"] / 3600.0 * dh / 1e3
     return {
-        "measured_mean_cp_J_mol_K": cp,
         "model_mean_cp_J_mol_K": dh / dT,
         "T_range_K": [cold["T_K"], hot["T_K"]],
-        "excess_heating_kW": excess,
-        "excess_pct_of_total_heating": 100 * excess / r.kpis["total_heating_kW"],
+        "source_uncertainty": 0.03,
+        "uncertainty_kW": kW,
+        "uncertainty_pct_of_total_heating": 100 * kW / r.kpis["total_heating_kW"],
     }
 
 

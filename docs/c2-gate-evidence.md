@@ -2,6 +2,7 @@
 
 **Status: accepted by Leo on 2026-12-24.** Accepted with the limits and open items listed at the end of this page;
 they stay open and are not resolved by the acceptance.
+The numbers below changed slightly after acceptance because one property was replaced (see the last section).
 
 Every number between `c2:` markers is written by `scripts/c2_report.py` from `evidence/c2-*.json`;
 a unit test fails if they differ. Rebuild with `make evidence-c2` (needs IPOPT).
@@ -250,9 +251,10 @@ distillate flow that the balance dictates (added after seeing the failures; it c
   1e-10, so the relative IPA balance fails. Those runs are outside the frozen list. The tolerance was not changed.
 - The baseline distillate sits on the edge of the dehydration data (15 wt% water). Anything drier
   has no source data and is returned as `dehydrator_out_of_range`.
-- **IPA enthalpy above 380 K is too steep** (dehydrator feed heater). The heat of vaporization is extrapolated from
-  380 to 403 K there. True heat capacity rises with temperature, so the figure below is an upper
-  estimate of the bias. Both parameter sets carry nearly the same bias, so it largely cancels in their comparison.
+- **IPA liquid heat capacity was replaced after acceptance** (2026-12-24, ADR 0004). The accepted version (`fcce279`)
+  was 6-18 % too high and reported 296.6 kW total heating. All tables on this page were regenerated with
+  the sourced values; the frozen criteria were not touched. The heat of vaporization is still extrapolated from
+  380 to 403 K.
 
 <!-- c2:cp-check -->
 Between 353.1 and 403.1 K the model's mean IPA liquid heat capacity is 243 J/mol/K; the measured mean for 21-81 C is 180.3. Using the measured value would lower the dehydrator feed heating by 5.8 kW (1.9 % of total heating).

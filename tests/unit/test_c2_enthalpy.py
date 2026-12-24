@@ -32,9 +32,26 @@ def test_ipa_heat_of_vaporization_matches_tabulated_boiling_point_value():
 
 
 def test_ipa_liquid_heat_capacity_is_near_measured_values():
-    # derived, not fitted; NIST WebBook lists 149.75-180.3 J/mol/K near 298 K
-    cp = (h_liq("ipa", 299.15, math.exp) - h_liq("ipa", 297.15, math.exp)) / 2
-    assert 149.0 < cp < 181.0
+    # mean 294-354 K, Swietoslawski & Zielenkiewicz 1958: 180.3 J/mol/K. One of the points in the
+    # evaluation behind the recommended values, so this checks the transcription, not the data.
+    cp = (h_liq("ipa", 354.15, math.exp) - h_liq("ipa", 294.15, math.exp)) / 60
+    assert cp == pytest.approx(180.3, rel=0.02)
+
+
+def _recommended_cp(T):
+    """Zabransky et al., saturation heat capacity of 2-propanol (docs/c3-data-sources.md)."""
+    a = (
+        (112.291, -104.539, 35.3482, -3.62854)
+        if T <= 360
+        else (-126.606, 94.5415, -19.9519, 1.49184)
+    )
+    return 8.31451 * sum(k * (T / 100) ** i for i, k in enumerate(a))
+
+
+@pytest.mark.parametrize("T", range(281, 405, 4))
+def test_ipa_liquid_heat_capacity_follows_recommended_values(T):
+    cp = (h_liq("ipa", T + 0.5, math.exp) - h_liq("ipa", T - 0.5, math.exp)) / 1.0
+    assert cp == pytest.approx(_recommended_cp(T), rel=0.004)
 
 
 @pytest.mark.parametrize("comp", ["ipa", "water"])
