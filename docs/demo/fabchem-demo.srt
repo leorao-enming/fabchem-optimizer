@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:18,990
+Factories that clean with isopropanol are left with a wet solvent. Distillation alone cannot dry it, because the mixture has an azeotrope near eighty-seven percent. This project combines a column with a membrane, and asks which operating point is cheapest, and how sure we can be.
+
+2
+00:00:18,990 --> 00:00:42,680
+The column is one equation system, built with IDAES and Pyomo, and solved with IPOPT. The membrane is a simple flux law, fitted to published data. The cost model uses published prices. A solver can say optimal and still be wrong. So a separate verifier, which uses only basic math, checks every result before it counts.
+
+3
+00:00:42,680 --> 00:00:54,350
+This is the dashboard. The form opens with the frozen baseline case: feed, trays, purity, steam price, and the thermodynamic data set.
+
+4
+00:00:54,350 --> 00:01:07,820
+One click solves it in about a second. The process recovers 99.5 percent of the isopropanol, and needs 293 kilowatts of heat. Below are all the streams.
+
+5
+00:01:07,820 --> 00:01:18,160
+Steam, labor and the membrane modules dominate the cost. All independent checks passed, and the known limits are printed below the result.
+
+6
+00:01:18,160 --> 00:01:30,310
+The optimizer starts from eight different points. It makes a leaner distillate and loses less isopropanol in the waste water. Three limits are active, and the page names them.
+
+7
+00:01:30,310 --> 00:01:38,560
+7 of 8 starts reach the same verified optimum. One did not converge, and it stays in the table.
+
+8
+00:01:38,560 --> 00:01:49,260
+What if I ask the column for ninety percent? That is beyond the azeotrope. The model says that there is no solution, and shows no invented number.
+
+9
+00:01:49,260 --> 00:01:56,690
+The stress case maps this. Only 32 of 99 combinations give a valid design.
+
+10
+00:01:56,690 --> 00:02:18,150
+The optimum saves about 14 thousand euros a year, or 2.3 percent. The cost itself is far more uncertain than that. But on equal assumptions, the optimized design was cheaper in every one of five thousand random draws. Against a published Aspen Plus study, energy use agrees within five percent.
+
+11
+00:02:18,150 --> 00:02:33,120
+There are limits. No plant data. One of four vapor-liquid checks failed, and is reported as failed. The membrane model rests on five data rows. And a shorter column looks cheaper still. That is the next step.

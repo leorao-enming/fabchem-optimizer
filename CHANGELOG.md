@@ -26,6 +26,22 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 
 - Replaced the derived IPA liquid heat capacity by sourced values (ADR 0004) and rebuilt the C2 evidence.
 - Recorded the literature basis for dehydration flux and costs (`docs/c3-data-sources.md`).
+- Froze criteria, starting points and cost basis before any result (ADR 0005).
+- Added the membrane flux law, cost model, Monte Carlo and `optimize(scenario, objective)`; the verifier also recalculates membrane area and cost.
+- Result: 7 of 8 starts reach the same optimum, 13.8 k€/yr (2.3 %) below the baseline. All eight published quantities are within the frozen tolerance.
+- Finding: the assumed 20 trays cost more than about 12, by more than the optimization saves.
+- DWSIM cross-check moved to post-v1.
+
+### Gate C4: cases and dashboard
+
+- Added three frozen cases with manifests, figures and generated conclusions (`make cases`, `make check-cases`).
+- Added the dashboard: Simulate, Optimize, Cases, Validation and limits.
+- `make clean` no longer deletes committed evidence.
+
+### Gate C5: release preparation (not released)
+
+- Version 1.0.0rc1. Added report (Markdown, HTML, PDF), checksum, license list, SBOM, draft demo video, interview package, release notes draft and checklist.
+- The manual CI workflow also solves the cases on Linux and in the container. **Not run yet.**
 
 ### Gate C2: baseline flowsheet - accepted by Leo on 2026-12-24
 

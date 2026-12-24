@@ -10,3 +10,5 @@ declared applicability range — section 5.5).
 Nothing here is generated — these are the frozen inputs that `make cases` reads.
 `c2/frozen.json`: Gate C2 tolerances, baseline, scenario list and parameter applicability, committed
 before the first flowsheet run.
+`c3/frozen.json`: Gate C3 criteria, bounds, starting points. `cost_basis.json`: every cost value with source and range.
+`cases/*.json`: inputs of the three cases. All were committed before the first run that used them.

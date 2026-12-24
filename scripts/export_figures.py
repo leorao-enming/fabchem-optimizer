@@ -1,16 +1,27 @@
-"""Export case figures (cases/<case>/figures/) for report and demo-video use.
+"""Collect the case figures and draw the architecture diagram into docs/report/figures/."""
 
-P0 stub: no cases or figures exist yet. This will iterate cases/<case-name>/
-and copy/re-render the frozen figures into a report-ready location (or
-regenerate them from the case's stored data if regeneration is cheaper than
-storing rasters) — never hand-edited afterward.
-"""
+from __future__ import annotations
 
+import shutil
 import sys
+from pathlib import Path
+
+from case_figures import architecture
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "report" / "figures"
 
 
 def main() -> int:
-    print("no case figures to export yet — figures land with Gate C4/C5")
+    OUT.mkdir(parents=True, exist_ok=True)
+    architecture(OUT)
+    pictures = sorted(ROOT.glob("cases/*/figures/*.png"))
+    if not pictures:
+        print("no case figures: run `make cases` first", file=sys.stderr)
+        return 1
+    for p in pictures:
+        shutil.copyfile(p, OUT / p.name)
+    print(f"{len(pictures) + 1} figures in {OUT.relative_to(ROOT)}")
     return 0
 
 

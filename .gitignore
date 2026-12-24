@@ -18,6 +18,8 @@ evidence/*.json
 !evidence/c2-*.json
 # Same for C3: `make evidence-c3`
 !evidence/c3-*.json
+# C1 gates as data for the report: `python scripts/c1_gates_evidence.py`
+!evidence/c1-gates.json
 cases/*/results/
 
 # IDAES/Pyomo scratch

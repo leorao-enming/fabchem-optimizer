@@ -1,4 +1,4 @@
-.PHONY: setup lock test validate evidence-c2 evidence-c3 cases app report clean
+.PHONY: setup lock test validate evidence-c2 evidence-c3 cases app check-cases report release-files demo clean
 
 VENV := .venv
 ifeq ($(OS),Windows_NT)
@@ -43,8 +43,22 @@ cases:
 app:
 	$(PY) -m streamlit run app/main.py
 
+# Solve the cases again and compare with the committed KPIs; writes nothing
+check-cases:
+	$(PY) scripts/reproduce_cases.py --check
+
 report:
+	$(PY) scripts/export_figures.py
 	$(PY) scripts/build_report.py
+
+# Report PDF with checksum (needs Chrome), license list, SBOM
+release-files: report
+	$(PY) scripts/build_report.py --pdf
+	$(PY) scripts/release_inventory.py
+
+# Draft demo video from the running app (macOS: Chrome, node, ffmpeg, say)
+demo:
+	$(PY) scripts/build_demo.py
 
 clean:
 	rm -rf $(VENV) .pytest_cache .mypy_cache .ruff_cache

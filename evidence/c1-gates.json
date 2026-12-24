@@ -1,0 +1,44 @@
+{
+ "limits": {
+  "mad_T_K": 0.6,
+  "mad_y_ipa": 0.03
+ },
+ "gates": [
+  {
+   "gate": "A",
+   "parameters": "Barbieri 2024",
+   "data": "Marzal 1996, 60 kPa",
+   "points": 24,
+   "mad_T_K": 0.24527499970914116,
+   "mad_y_ipa": 0.006043425215746759,
+   "passed": true
+  },
+  {
+   "gate": "B",
+   "parameters": "Marzal 1996 (60 kPa)",
+   "data": "Barbieri 2024, 60 kPa",
+   "points": 18,
+   "mad_T_K": 0.8281115278010103,
+   "mad_y_ipa": 0.03852206985645417,
+   "passed": false
+  },
+  {
+   "gate": "C1",
+   "parameters": "Marzal 1996 (100 kPa)",
+   "data": "Lin & Tu 2014, 101.3 kPa",
+   "points": 15,
+   "mad_T_K": 0.2429716548869995,
+   "mad_y_ipa": 0.007220990588150998,
+   "passed": true
+  },
+  {
+   "gate": "C2",
+   "parameters": "Barbieri 2024 (extrapolated)",
+   "data": "Lin & Tu 2014, 101.3 kPa",
+   "points": 15,
+   "mad_T_K": 0.41585228607055646,
+   "mad_y_ipa": 0.01193306202800913,
+   "passed": true
+  }
+ ]
+}

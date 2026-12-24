@@ -40,6 +40,9 @@ jobs:
       - name: C1 initializer check (140 states)
         run: python scripts/c1_tdep_init_check.py
 
+      - name: Frozen cases solved again on Linux and compared with the committed results
+        run: python scripts/reproduce_cases.py --check
+
       - name: Validation summary (includes the ADR 0001 spike)
         run: python scripts/validate.py
 
@@ -58,3 +61,12 @@ jobs:
 
       - name: Build image and run the solver smoke test
         run: docker build -t fabchem . && docker run --rm fabchem
+
+      - name: Frozen cases in the container against the committed results
+        run: docker run --rm fabchem python scripts/reproduce_cases.py --check
+
+      - name: Dashboard starts in the container
+        run: |
+          docker run -d --name app -p 8501:8501 fabchem python -m streamlit run app/main.py --server.headless true --server.address 0.0.0.0
+          for i in $(seq 30); do curl -fs http://localhost:8501/_stcore/health && exit 0; sleep 1; done
+          docker logs app; exit 1
