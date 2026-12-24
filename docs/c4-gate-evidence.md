@@ -4,7 +4,7 @@
 
 | Requirement (Overview 5.4, 5.6, 9) | Evidence |
 |---|---|
-| Three cases with frozen input | `configs/cases/*.json`, committed in `34aa4c1` before any case run; hash in each manifest |
+| Three cases with frozen input | `configs/cases/*.json`, committed in `153baac` before any case run; hash in each manifest |
 | Machine-readable results, figures, conclusion | `cases/<case>/`: `results.json`, `results.csv`, `manifest.json`, `figures/`, `README.md`; `make cases` |
 | Baseline: streams, closure, purity, recovery, energy, cost | `cases/validated-baseline/` |
 | Optimum: every decision, active limits, energy, cost and loss difference | `cases/baseline-vs-optimized/` |

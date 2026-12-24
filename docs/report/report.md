@@ -227,7 +227,7 @@ Our cost is above the 162 €/t published for the same process. Our feed holds l
 ## 9. Limitations
 
 1. **No plant data.** Agreement with another simulation is not agreement with reality.
-2. **Membrane.** Two parameters on five rows, one temperature, one vacuum level. Two rows at 50 mbar were predicted 19-34 % too high. Fouling, ageing and module hydraulics are not modelled.
+2. **Membrane.** Two parameters on five rows, one temperature, one vacuum level. Published rows at 50 mbar, not used in the fit, are predicted 19-34 % too high. Fouling, ageing and module hydraulics are not modelled.
 3. **Vapor-liquid data.** One of four checks failed. Both sets are used outside their fitted pressure at 1 atm.
 4. **Cost.** Column cost rests on four published packages. Several ranges in Appendix A are our own judgement and are marked as such.
 5. **Design freedom.** Tray count and pressure were scanned, not optimized; the feed tray was not optimized.
@@ -306,9 +306,9 @@ Ranges used in the Monte Carlo runs (low / most likely / high, or low / high):
 
 | Case | Run | Commit | Input hash |
 | --- | --- | --- | --- |
-| validated-baseline | validated-baseline-20261224T055448Z | da5055c79f41 | eb0d7fb1058a |
-| baseline-vs-optimized | baseline-vs-optimized-20261224T055456Z | da5055c79f41 | 98e9d2014dcd |
-| stress-scenarios | stress-scenarios-20261224T055647Z | da5055c79f41 | 2f87845340a7 |
+| validated-baseline | validated-baseline-20261224T060724Z | fa42a1a3b0cc | eb0d7fb1058a |
+| baseline-vs-optimized | baseline-vs-optimized-20261224T060732Z | fa42a1a3b0cc | 98e9d2014dcd |
+| stress-scenarios | stress-scenarios-20261224T060925Z | fa42a1a3b0cc | 2f87845340a7 |
 
 Case results quoted in the text, with their key in `cases/<case>/manifest.json`:
 

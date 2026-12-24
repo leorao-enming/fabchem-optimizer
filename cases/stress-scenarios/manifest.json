@@ -1,8 +1,8 @@
 {
- "run_id": "stress-scenarios-20261224T055647Z",
+ "run_id": "stress-scenarios-20261224T060925Z",
  "case_name": "stress-scenarios",
- "timestamp_utc": "2026-12-24T05:56:47.588330+00:00",
- "git_sha": "da5055c79f410f1505dc87b7c00829d725c634b5",
+ "timestamp_utc": "2026-12-24T06:09:25.448925+00:00",
+ "git_sha": "fa42a1a3b0cce59b4e0ffb38dbd29d759b0f80ff",
  "app_version": "1.0.0rc1",
  "dependency_lock_hash": "sha256:a4cbfc17b4e1279cb4d6a1fbfb56f472b3df814888761e7671ba6a67f334e1c3",
  "config_hash": "sha256:2f87845340a73499ddd48a009f2f4a83816f4ddbf8cd8238fa9c9988208cf9ac",
@@ -11,7 +11,7 @@
   "version": "3.13.2.0",
   "termination_condition": "optimal"
  },
- "wall_time_s": 110.55,
+ "wall_time_s": 112.35,
  "warnings": [
   "Dehydration unit: reduced-order separator (fitted pervaporation flux law, ADR 0005); not a rigorous adsorption or membrane design.",
   "IPA heat of vaporization extrapolated from 380 K to 403.15 K in the dehydration unit.",
