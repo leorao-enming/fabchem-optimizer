@@ -1,6 +1,6 @@
 # C5 gate evidence: release material
 
-**Status: release commit prepared, waiting for the owner's acceptance and tag.** Two items are moved to after the release by owner decision (2026-12-24) and stay open; see `docs/release/v1.0.0-checklist.md`.
+**Status: accepted by the owner on 2026-12-24, after the Linux and Docker run of the release passed.** Two items are moved to after the release by owner decision (2026-12-24) and stay open; see `docs/release/v1.0.0-checklist.md`.
 
 | Requirement (Overview 3, 7, 9) | State | Evidence |
 |---|---|---|
@@ -14,8 +14,8 @@
 | Demo video, 2-3 minutes | **not finished**: silent draft with text; the narrated version is moved to after the release | `docs/demo/` |
 | Resume bullets, introductions, 12 cards | ready | `docs/interview/` |
 | Two rehearsals | **not done**; moved to after the release | - |
-| Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts; repeat on the release commit | run 51534264296; first run failed, see below |
-| v1.0.0 tag | **not done**, owner | - |
+| Clean run on Linux and in Docker, CI green | passed after ADR 0006 relaxed three counts | run 51544693168; first run failed, see below |
+| v1.0.0 tag | set on the merge commit of pull request 6 | GitHub release `v1.0.0` |
 | DWSIM cross-check | moved to post-v1 | ADR 0005 |
 
 ## First Linux and Docker run (2026-12-24)
@@ -48,6 +48,8 @@ passed, none skipped, and both C1 checks passed. The image built and its smoke t
 | 51529681129 | `35cda87` | original | comparison failed in both jobs, on the same three counts only; validation and dashboard start passed |
 | 51530463645 | `02f517d` | ADR 0006 | **passed**: 242 tests, C1 checks, 117 KPIs, validation, image build, dashboard start |
 | 51534264296 | `17544c6` | ADR 0006 | **passed**: as before, plus all 242 tests and the validation inside the container (clean clone) |
+| 51539952119 | `93899f4` | ADR 0006 | **passed**: version 1.0.0 |
+| 51544693168 | `c7bd9e3` | ADR 0006 | **passed**: with the silent demo video. After it only the acceptance and release text changed |
 
 - The counts also changed between runs of the same job: the runner gave 8 / 6 / 1 first and 7 / 5 / 0 in the second run (order as in the table above).
 - Up to run 51530463645 the container ran only the smoke test, the cases and the dashboard; since run 51534264296 also the tests and the validation.

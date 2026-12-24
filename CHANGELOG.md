@@ -20,7 +20,7 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
   `pip install -e . --no-deps`. Removes the Dockerfile "no lock file" TODO. The Docker image
   is still not built.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-24
 
 ### Gate C3: optimization and TEA - accepted by Leo on 2026-12-24
 
@@ -38,7 +38,7 @@ only at real release Gates (C5 = v1.0.0), not for intermediate work.
 - Added the dashboard: Simulate, Optimize, Cases, Validation and limits.
 - `make clean` no longer deletes committed evidence.
 
-### Gate C5: release preparation (released once the tag `v1.0.0` exists)
+### Gate C5: release - accepted by Leo on 2026-12-24
 
 - Version 1.0.0. Added report (Markdown, HTML, PDF), checksum, license list, SBOM, draft demo video, interview package, release notes and checklist.
 - The manual CI workflow also solves the cases on Linux and in the container. The first run failed on three solver counts: see `docs/c5-gate-evidence.md`.

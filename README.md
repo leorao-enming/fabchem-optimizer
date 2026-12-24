@@ -6,7 +6,7 @@ This project models the process (IDAES, Pyomo, IPOPT), optimizes the operating p
 
 ![Process](docs/report/figures/stream-diagram.png)
 
-**Version 1.0.0; released once the tag `v1.0.0` exists.** C1 is closed with Gate B kept as FAIL; C2, C3 and C4 are accepted.
+**Version 1.0.0, released on 2026-12-24.** C1 is closed with Gate B kept as FAIL; C2 to C5 are accepted.
 The demo video is a silent draft with text, and the interview rehearsals are planned for after the release.
 
 ## Results
@@ -123,7 +123,7 @@ not guaranteed there (section 5.6 of the Overview doc).
 | C2 | Baseline flowsheet, mass/energy closure | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c2-gate-evidence.md`, ADR 0002, ADR 0003 |
 | C3 | Optimization + TEA | ✅ accepted by the owner (2026-12-24); limits and open items in `docs/c3-gate-evidence.md`, ADR 0004, ADR 0005 |
 | C4 | Dashboard + 3 cases | ✅ accepted by the owner (2026-12-24): `docs/c4-gate-evidence.md`, ADR 0006 |
-| C5 | v1.0.0 release | Release commit prepared, waiting for the owner's acceptance and tag: `docs/c5-gate-evidence.md` |
+| C5 | v1.0.0 release | ✅ accepted by the owner (2026-12-24); narrated video and rehearsals still open: `docs/c5-gate-evidence.md` |
 
 ## Non-goals (v1)
 

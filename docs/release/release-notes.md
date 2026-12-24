@@ -1,6 +1,6 @@
 # fabchem-optimizer v1.0.0: release notes
 
-These notes apply once the tag `v1.0.0` exists.
+Released on 2026-12-24.
 
 **What it is.** A screening-level model for recovering 99.5 wt% isopropanol from a wet solvent stream: distillation below the
 azeotrope, then a reduced-order membrane model, with optimization, cost estimate and uncertainty.
